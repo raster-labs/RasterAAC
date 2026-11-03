@@ -1,0 +1,4 @@
+interface:
+  display_name: "Avaz Container Operations"
+  short_description: "Plan Docker isolation and database recovery"
+  default_prompt: "Use $avaz-container-operations for the authorized Avaz task in this workspace."

@@ -1,0 +1,652 @@
+{
+  "schemaVersion": 1,
+  "source": "private-extracted/avaz_settings.json",
+  "sourceSha256": "d0ca85b1902872e23041740645c5249fcbf77f43717564858819c47864e9986a",
+  "fieldCount": 41,
+  "settingsDatabaseRowCount": 0,
+  "snapshotZipTimestampRaw": "2026-11-03 13:49:50",
+  "timestampCaution": "ZIP DOS timestamp has no timezone. This backup predates later tablet inspection; matches corroborate mapping but mismatch would not itself prove a bug.",
+  "sensitiveHandling": "No account, email, device or token fields appear among the 41 keys. Navigation label from nested favorite payload redacted. Custom media/history not emitted.",
+  "defaultStatus": "All fresh-install defaults unknown; current backup values only.",
+  "fields": [
+    {
+      "sourceKey": "vocab_type",
+      "sourceJsonType": "string",
+      "observedValue": "normal",
+      "valueRepresentation": "raw",
+      "proposedReactPath": "vocabulary.kind",
+      "normalization": "opaque-string",
+      "confidence": "INFERRED",
+      "notes": "Value normal observed; complete vocabulary type enumeration unresolved.",
+      "legacyAnalogue": null,
+      "defaultStatus": "unknown; snapshot value only"
+    },
+    {
+      "sourceKey": "navbar_on",
+      "sourceJsonType": "boolean",
+      "observedValue": true,
+      "valueRepresentation": "raw",
+      "proposedReactPath": "navigation.sidebar.enabled",
+      "normalization": "boolean",
+      "confidence": "CONFIRMED_UI",
+      "notes": "Sidebar visible in01/30.",
+      "legacyAnalogue": null,
+      "defaultStatus": "unknown; snapshot value only"
+    },
+    {
+      "sourceKey": "core_words_on",
+      "sourceJsonType": "boolean",
+      "observedValue": true,
+      "valueRepresentation": "raw",
+      "proposedReactPath": "navigation.sidebar.buttons.coreWords",
+      "normalization": "boolean",
+      "confidence": "CONFIRMED_UI",
+      "notes": "Core words button visible.",
+      "legacyAnalogue": null,
+      "defaultStatus": "unknown; snapshot value only"
+    },
+    {
+      "sourceKey": "prediction_delay_on",
+      "sourceJsonType": "integer",
+      "observedValue": 0,
+      "valueRepresentation": "raw",
+      "proposedReactPath": "prediction.delaySettingRaw",
+      "normalization": "raw-integer",
+      "confidence": "PARTIAL_AOT",
+      "notes": "AOT getter returns stored integer directly. No enum conversion. Units and runtime scheduling effect remain unresolved.",
+      "legacyAnalogue": null,
+      "defaultStatus": "unknown; snapshot value only",
+      "aotEvidence": {
+        "file": "avaz_settings/src/data/settings/keyboard_settings_data.dart",
+        "method": "_ getPredictionDelay(/* No info */) {",
+        "sourceLines": [
+          576,
+          619
+        ],
+        "address": "0xbc1b18",
+        "excerptFile": "keyboard-settings.txt"
+      }
+    },
+    {
+      "sourceKey": "is_auto_clear_message_box_on",
+      "sourceJsonType": "boolean",
+      "observedValue": false,
+      "valueRepresentation": "raw",
+      "proposedReactPath": "composition.autoClearEnabled",
+      "normalization": "boolean",
+      "confidence": "CONFIRMED_UI",
+      "notes": "OFF in07; trigger timing remains untested.",
+      "legacyAnalogue": "is_auto_clear_message_box_on",
+      "defaultStatus": "unknown; snapshot value only"
+    },
+    {
+      "sourceKey": "navbar_position",
+      "sourceJsonType": "integer",
+      "observedValue": 2,
+      "valueRepresentation": "raw",
+      "proposedReactPath": "navigation.sidebar.position",
+      "normalization": "enum-confirmed-AOT",
+      "confidence": "CONFIRMED_AOT",
+      "notes": "Exact numeric mapping confirmed by AOT getter/converter and enum object names. Runtime timing is not implied.",
+      "legacyAnalogue": null,
+      "defaultStatus": "unknown; snapshot value only",
+      "storageCodes": {
+        "1": "left",
+        "2": "right"
+      },
+      "normalizedObservedValue": "right",
+      "aotEvidence": {
+        "file": "avaz_settings/src/data/settings/navbar_settings_data.dart",
+        "method": "_ getNavbarPosition(/* No info */) {",
+        "sourceLines": [
+          1899,
+          1960
+        ],
+        "address": "0xbc0814",
+        "excerptFile": "navbar-enum.txt"
+      }
+    },
+    {
+      "sourceKey": "go_back_on",
+      "sourceJsonType": "boolean",
+      "observedValue": true,
+      "valueRepresentation": "raw",
+      "proposedReactPath": "navigation.sidebar.buttons.back",
+      "normalization": "boolean",
+      "confidence": "CONFIRMED_UI",
+      "notes": "Go back button visible.",
+      "legacyAnalogue": null,
+      "defaultStatus": "unknown; snapshot value only"
+    },
+    {
+      "sourceKey": "search_on",
+      "sourceJsonType": "boolean",
+      "observedValue": true,
+      "valueRepresentation": "raw",
+      "proposedReactPath": "navigation.sidebar.buttons.search",
+      "normalization": "boolean",
+      "confidence": "CONFIRMED_UI",
+      "notes": "Search button visible.",
+      "legacyAnalogue": null,
+      "defaultStatus": "unknown; snapshot value only"
+    },
+    {
+      "sourceKey": "zoom_speed",
+      "sourceJsonType": "integer",
+      "observedValue": 2,
+      "valueRepresentation": "raw",
+      "proposedReactPath": "layout.wordZoom",
+      "normalization": "enum-confirmed-AOT",
+      "confidence": "CONFIRMED_AOT",
+      "notes": "Exact numeric mapping confirmed by AOT getter/converter and enum object names. Runtime timing is not implied.",
+      "legacyAnalogue": "ZPICMODEENLARGEIMAGE",
+      "defaultStatus": "unknown; snapshot value only",
+      "storageCodes": {
+        "0": "none",
+        "1": "slow",
+        "2": "medium",
+        "3": "fast"
+      },
+      "normalizedObservedValue": "medium",
+      "aotEvidence": {
+        "file": "avaz_settings/src/constants/picture_settings/zoom_behaviour.dart",
+        "method": "static _ intToZoomBehaviour(/* No info */) {",
+        "sourceLines": [
+          234,
+          322
+        ],
+        "address": "0xbc022c",
+        "excerptFile": "zoom.txt"
+      }
+    },
+    {
+      "sourceKey": "spell_check_on",
+      "sourceJsonType": "boolean",
+      "observedValue": true,
+      "valueRepresentation": "raw",
+      "proposedReactPath": "keyboard.spellCheckEnabled",
+      "normalization": "boolean",
+      "confidence": "INFERRED",
+      "notes": "Name suggests spelling support; no runtime spell-check test.",
+      "legacyAnalogue": null,
+      "defaultStatus": "unknown; snapshot value only"
+    },
+    {
+      "sourceKey": "caption_position",
+      "sourceJsonType": "integer",
+      "observedValue": 1,
+      "valueRepresentation": "raw",
+      "proposedReactPath": "layout.captionPosition",
+      "normalization": "enum-confirmed-AOT",
+      "confidence": "CONFIRMED_AOT",
+      "notes": "Exact numeric mapping confirmed by AOT getter/converter and enum object names. Runtime timing is not implied.",
+      "legacyAnalogue": "ZTEXTMODEQUICKRESPONSE",
+      "defaultStatus": "unknown; snapshot value only",
+      "storageCodes": {
+        "0": "above",
+        "1": "below"
+      },
+      "normalizedObservedValue": "below",
+      "aotEvidence": {
+        "file": "avaz_settings/src/data/settings/picture_settings_data.dart",
+        "method": "_ getCaptionPosition(/* No info */) {",
+        "sourceLines": [
+          1071,
+          1131
+        ],
+        "address": "0xbc03f4",
+        "excerptFile": "picture-enums.txt"
+      }
+    },
+    {
+      "sourceKey": "mistake_on",
+      "sourceJsonType": "boolean",
+      "observedValue": false,
+      "valueRepresentation": "raw",
+      "proposedReactPath": "navigation.sidebar.buttons.mistake",
+      "normalization": "boolean",
+      "confidence": "CONFIRMED_UI",
+      "notes": "False; no mistake button visible on sidebar.",
+      "legacyAnalogue": null,
+      "defaultStatus": "unknown; snapshot value only"
+    },
+    {
+      "sourceKey": "previous_page_on",
+      "sourceJsonType": "boolean",
+      "observedValue": true,
+      "valueRepresentation": "raw",
+      "proposedReactPath": "navigation.sidebar.buttons.previousPage",
+      "normalization": "boolean",
+      "confidence": "CONFIRMED_UI",
+      "notes": "True shows Up button, but page availability disables it.",
+      "legacyAnalogue": null,
+      "defaultStatus": "unknown; snapshot value only"
+    },
+    {
+      "sourceKey": "picture_per_screen",
+      "sourceJsonType": "integer",
+      "observedValue": 40,
+      "valueRepresentation": "raw",
+      "proposedReactPath": "layout.defaultPicturesPerScreen",
+      "normalization": "integer",
+      "confidence": "CONFIRMED_UI",
+      "notes": "40selected10; twelve supported presets observed10/11. Global choice can be overridden per folder.",
+      "legacyAnalogue": "ZPICMODESIZE",
+      "defaultStatus": "unknown; snapshot value only"
+    },
+    {
+      "sourceKey": "share_messages_on",
+      "sourceJsonType": "boolean",
+      "observedValue": true,
+      "valueRepresentation": "raw",
+      "proposedReactPath": "composition.shareEnabled",
+      "normalization": "boolean",
+      "confidence": "CONFIRMED_UI",
+      "notes": "Share appears with nonempty composition33/38.",
+      "legacyAnalogue": null,
+      "defaultStatus": "unknown; snapshot value only"
+    },
+    {
+      "sourceKey": "root_identifier",
+      "sourceJsonType": "integer",
+      "observedValue": 46500,
+      "valueRepresentation": "raw",
+      "proposedReactPath": "navigation.homeFolderId",
+      "normalization": "foreign-id",
+      "confidence": "CONFIRMED_DB",
+      "notes": "46500 resolves ZPAGESET.ZID with grid40,typeD,parent10008; not ZROOTPAGE.ZPAGESET_ID. Configured home differs from structural root.",
+      "legacyAnalogue": null,
+      "defaultStatus": "unknown; snapshot value only"
+    },
+    {
+      "sourceKey": "keyboard_zoom_speed",
+      "sourceJsonType": "integer",
+      "observedValue": 0,
+      "valueRepresentation": "raw",
+      "proposedReactPath": "keyboard.keyZoom",
+      "normalization": "enum-confirmed-AOT",
+      "confidence": "CONFIRMED_AOT",
+      "notes": "Exact numeric mapping confirmed by AOT getter/converter and enum object names. Runtime timing is not implied.",
+      "legacyAnalogue": null,
+      "defaultStatus": "unknown; snapshot value only",
+      "storageCodes": {
+        "0": "none",
+        "1": "slow",
+        "2": "medium",
+        "3": "fast"
+      },
+      "normalizedObservedValue": "none",
+      "aotEvidence": {
+        "file": "avaz_settings/src/constants/picture_settings/zoom_behaviour.dart",
+        "method": "static _ intToZoomBehaviour(/* No info */) {",
+        "sourceLines": [
+          234,
+          322
+        ],
+        "address": "0xbc022c",
+        "excerptFile": "zoom.txt"
+      }
+    },
+    {
+      "sourceKey": "message_box_on",
+      "sourceJsonType": "boolean",
+      "observedValue": true,
+      "valueRepresentation": "raw",
+      "proposedReactPath": "composition.visible",
+      "normalization": "boolean",
+      "confidence": "CONFIRMED_UI",
+      "notes": "ON in07.",
+      "legacyAnalogue": "ZPICMODEMSGBOX",
+      "defaultStatus": "unknown; snapshot value only"
+    },
+    {
+      "sourceKey": "favourites_folder_data",
+      "sourceJsonType": "string",
+      "observedValue": {
+        "folderId": 48827,
+        "linkedPagesetId": null,
+        "tagName": "[navigation-label-redacted]"
+      },
+      "valueRepresentation": "parsed-and-redacted",
+      "proposedReactPath": "navigation.favouriteTarget",
+      "normalization": "nested-json-string",
+      "confidence": "CONFIRMED_DB",
+      "notes": "Must parse JSON inside string. folderId48827 resolves folder at grid40,parent46500; linkedPagesetId is null in sample. Label omitted from public mapping.",
+      "legacyAnalogue": null,
+      "defaultStatus": "unknown; snapshot value only"
+    },
+    {
+      "sourceKey": "mistake_button_audio_type",
+      "sourceJsonType": "string",
+      "observedValue": "original",
+      "valueRepresentation": "raw",
+      "proposedReactPath": "navigation.mistakeButton.audioTypeRaw",
+      "normalization": "opaque-string",
+      "confidence": "INFERRED",
+      "notes": "Value original observed; full enum unresolved.",
+      "legacyAnalogue": null,
+      "defaultStatus": "unknown; snapshot value only"
+    },
+    {
+      "sourceKey": "next_page_on",
+      "sourceJsonType": "boolean",
+      "observedValue": true,
+      "valueRepresentation": "raw",
+      "proposedReactPath": "navigation.sidebar.buttons.nextPage",
+      "normalization": "boolean",
+      "confidence": "CONFIRMED_UI",
+      "notes": "True shows Down button, but page availability disables it.",
+      "legacyAnalogue": null,
+      "defaultStatus": "unknown; snapshot value only"
+    },
+    {
+      "sourceKey": "is_grammar_on",
+      "sourceJsonType": "boolean",
+      "observedValue": true,
+      "valueRepresentation": "raw",
+      "proposedReactPath": "language.grammarEnabled",
+      "normalization": "boolean",
+      "confidence": "PARTIAL",
+      "notes": "True and morphology row appears34; do not equate directly to legacy mask bit without consumer evidence.",
+      "legacyAnalogue": "ZSHOWMORPHOLOGY bitfield (not direct equivalence)",
+      "defaultStatus": "unknown; snapshot value only"
+    },
+    {
+      "sourceKey": "prediction_on",
+      "sourceJsonType": "boolean",
+      "observedValue": true,
+      "valueRepresentation": "raw",
+      "proposedReactPath": "prediction.enabled",
+      "normalization": "boolean",
+      "confidence": "CONFIRMED_UI",
+      "notes": "ON in16.",
+      "legacyAnalogue": "ZTEXTMODEPREDICTIONPICTURES bit16 (legacy source named prediction_layout)",
+      "defaultStatus": "unknown; snapshot value only"
+    },
+    {
+      "sourceKey": "keyboard_layout",
+      "sourceJsonType": "string",
+      "observedValue": "en_qwe",
+      "valueRepresentation": "raw",
+      "proposedReactPath": "keyboard.layoutId",
+      "normalization": "asset-key",
+      "confidence": "CONFIRMED_UI",
+      "notes": "en_qwe matches QWERTY31/35 and bundled en_qwe.json.",
+      "legacyAnalogue": "ZTEXTMODELAYOUT",
+      "defaultStatus": "unknown; snapshot value only"
+    },
+    {
+      "sourceKey": "favourites_on",
+      "sourceJsonType": "boolean",
+      "observedValue": true,
+      "valueRepresentation": "raw",
+      "proposedReactPath": "navigation.sidebar.buttons.favourite",
+      "normalization": "boolean",
+      "confidence": "CONFIRMED_UI",
+      "notes": "Favourite button visible.",
+      "legacyAnalogue": null,
+      "defaultStatus": "unknown; snapshot value only"
+    },
+    {
+      "sourceKey": "page_swipe_on",
+      "sourceJsonType": "boolean",
+      "observedValue": true,
+      "valueRepresentation": "raw",
+      "proposedReactPath": "navigation.swipeEnabled",
+      "normalization": "boolean",
+      "confidence": "CONFIRMED_UI",
+      "notes": "ON in13.",
+      "legacyAnalogue": null,
+      "defaultStatus": "unknown; snapshot value only"
+    },
+    {
+      "sourceKey": "mistake_button_audio_data",
+      "sourceJsonType": "null",
+      "observedValue": null,
+      "valueRepresentation": "raw",
+      "proposedReactPath": "navigation.mistakeButton.audioDataRaw",
+      "normalization": "nullable-opaque",
+      "confidence": "UNRESOLVED",
+      "notes": "Null in sample; non-null serialization cannot be inferred.",
+      "legacyAnalogue": null,
+      "defaultStatus": "unknown; snapshot value only"
+    },
+    {
+      "sourceKey": "auto_home_on",
+      "sourceJsonType": "boolean",
+      "observedValue": false,
+      "valueRepresentation": "raw",
+      "proposedReactPath": "navigation.autoHomeEnabled",
+      "normalization": "boolean",
+      "confidence": "CONFIRMED_UI",
+      "notes": "OFF in13.",
+      "legacyAnalogue": "ZPICMODEAUTOHOME",
+      "defaultStatus": "unknown; snapshot value only"
+    },
+    {
+      "sourceKey": "tts_speak_action_keys",
+      "sourceJsonType": "boolean",
+      "observedValue": true,
+      "valueRepresentation": "raw",
+      "proposedReactPath": "speech.speakActionKeys",
+      "normalization": "boolean",
+      "confidence": "CONFIRMED_UI",
+      "notes": "ON in19.",
+      "legacyAnalogue": "ZAUDIOSPEAKACTIONKEYS",
+      "defaultStatus": "unknown; snapshot value only"
+    },
+    {
+      "sourceKey": "home_on",
+      "sourceJsonType": "boolean",
+      "observedValue": true,
+      "valueRepresentation": "raw",
+      "proposedReactPath": "navigation.sidebar.buttons.home",
+      "normalization": "boolean",
+      "confidence": "CONFIRMED_UI",
+      "notes": "Home button visible.",
+      "legacyAnalogue": null,
+      "defaultStatus": "unknown; snapshot value only"
+    },
+    {
+      "sourceKey": "phonetic_prediction_on",
+      "sourceJsonType": "boolean",
+      "observedValue": true,
+      "valueRepresentation": "raw",
+      "proposedReactPath": "prediction.phoneticEnabled",
+      "normalization": "boolean",
+      "confidence": "CONFIRMED_UI",
+      "notes": "ON in16; algorithm not recovered.",
+      "legacyAnalogue": "ZTEXTMODEPREDICTIONPICTURES bit8",
+      "defaultStatus": "unknown; snapshot value only"
+    },
+    {
+      "sourceKey": "alert_on",
+      "sourceJsonType": "boolean",
+      "observedValue": false,
+      "valueRepresentation": "raw",
+      "proposedReactPath": "navigation.sidebar.buttons.alert",
+      "normalization": "boolean",
+      "confidence": "PARTIAL",
+      "notes": "False and no sidebar alert button; keyboard alert remains visible31/35, so do not globally disable keyboard alert.",
+      "legacyAnalogue": null,
+      "defaultStatus": "unknown; snapshot value only"
+    },
+    {
+      "sourceKey": "current_word_prediction_on",
+      "sourceJsonType": "boolean",
+      "observedValue": true,
+      "valueRepresentation": "raw",
+      "proposedReactPath": "prediction.currentWordEnabled",
+      "normalization": "boolean",
+      "confidence": "CONFIRMED_UI",
+      "notes": "ON in16.",
+      "legacyAnalogue": "ZTEXTMODEPREDICTIONPICTURES bit4",
+      "defaultStatus": "unknown; snapshot value only"
+    },
+    {
+      "sourceKey": "next_word_prediction_on",
+      "sourceJsonType": "boolean",
+      "observedValue": true,
+      "valueRepresentation": "raw",
+      "proposedReactPath": "prediction.nextWordEnabled",
+      "normalization": "boolean",
+      "confidence": "CONFIRMED_UI",
+      "notes": "ON in16.",
+      "legacyAnalogue": "ZTEXTMODEPREDICTIONPICTURES bit2",
+      "defaultStatus": "unknown; snapshot value only"
+    },
+    {
+      "sourceKey": "app_language",
+      "sourceJsonType": "string",
+      "observedValue": "en_in",
+      "valueRepresentation": "raw",
+      "proposedReactPath": "vocabulary.sourceLocale",
+      "normalization": "locale-key",
+      "confidence": "CONFIRMED_DB",
+      "notes": "en_in source locale; web BCP47 representation may be en-IN while retaining raw key for assets/import.",
+      "legacyAnalogue": null,
+      "defaultStatus": "unknown; snapshot value only"
+    },
+    {
+      "sourceKey": "tts_what_to_speak",
+      "sourceJsonType": "integer",
+      "observedValue": 1,
+      "valueRepresentation": "raw",
+      "proposedReactPath": "speech.selectionPolicy",
+      "normalization": "enum-confirmed-AOT",
+      "confidence": "CONFIRMED_AOT",
+      "notes": "Exact numeric mapping confirmed by AOT getter/converter and enum object names. Runtime timing is not implied.",
+      "legacyAnalogue": "ZAUDIOSPEAKONSELECTION",
+      "defaultStatus": "unknown; snapshot value only",
+      "storageCodes": {
+        "0": "message-box-only",
+        "1": "everything",
+        "2": "words-only"
+      },
+      "normalizedObservedValue": "everything",
+      "aotEvidence": {
+        "file": "avaz_settings/src/data/settings/audio_settings_data.dart",
+        "method": "_ getSpeakBehaviour(/* No info */) {",
+        "sourceLines": [
+          177,
+          249
+        ],
+        "address": "0xb68f18",
+        "excerptFile": "audio-settings.txt"
+      }
+    },
+    {
+      "sourceKey": "pics_in_message_box_on",
+      "sourceJsonType": "boolean",
+      "observedValue": true,
+      "valueRepresentation": "raw",
+      "proposedReactPath": "composition.showPictures",
+      "normalization": "boolean",
+      "confidence": "CONFIRMED_UI",
+      "notes": "ON in07; pictorial token preserved in keyboard35.",
+      "legacyAnalogue": "ZPICMODEMSGBOXPICTURES",
+      "defaultStatus": "unknown; snapshot value only"
+    },
+    {
+      "sourceKey": "is_advanced_grammar_on",
+      "sourceJsonType": "boolean",
+      "observedValue": false,
+      "valueRepresentation": "raw",
+      "proposedReactPath": "language.advancedGrammarEnabled",
+      "normalization": "boolean",
+      "confidence": "PARTIAL",
+      "notes": "False while basic morphology row exists34; meaning of advanced not identified.",
+      "legacyAnalogue": "ZSHOWMORPHOLOGY bitfield (not direct equivalence)",
+      "defaultStatus": "unknown; snapshot value only"
+    },
+    {
+      "sourceKey": "caption_size",
+      "sourceJsonType": "integer",
+      "observedValue": 2,
+      "valueRepresentation": "raw",
+      "proposedReactPath": "layout.captionSize",
+      "normalization": "enum-confirmed-AOT",
+      "confidence": "CONFIRMED_AOT",
+      "notes": "Exact numeric mapping confirmed by AOT getter/converter and enum object names. Runtime timing is not implied.",
+      "legacyAnalogue": "ZPICMODECAPTIONSIZE",
+      "defaultStatus": "unknown; snapshot value only",
+      "storageCodes": {
+        "0": "none",
+        "1": "small",
+        "2": "medium",
+        "3": "large",
+        "4": "caption-only"
+      },
+      "normalizedObservedValue": "medium",
+      "aotEvidence": {
+        "file": "avaz_settings/src/data/settings/picture_settings_data.dart",
+        "method": "_ getCaptionSize(/* No info */) {",
+        "sourceLines": [
+          992,
+          1070
+        ],
+        "address": "0xbc0318",
+        "excerptFile": "picture-enums.txt"
+      }
+    },
+    {
+      "sourceKey": "color_coding",
+      "sourceJsonType": "integer",
+      "observedValue": 1,
+      "valueRepresentation": "raw",
+      "proposedReactPath": "layout.colourCoding",
+      "normalization": "enum-confirmed-AOT",
+      "confidence": "CONFIRMED_AOT",
+      "notes": "Exact numeric mapping confirmed by AOT getter/converter and enum object names. Runtime timing is not implied.",
+      "legacyAnalogue": "ZPICMODEADDSHORTCUT",
+      "defaultStatus": "unknown; snapshot value only",
+      "storageCodes": {
+        "0": "none",
+        "1": "solid",
+        "2": "stripe"
+      },
+      "normalizedObservedValue": "solid",
+      "aotEvidence": {
+        "file": "avaz_settings/src/data/settings/picture_settings_data.dart",
+        "method": "_ getColorCoding(/* No info */) {",
+        "sourceLines": [
+          841,
+          904
+        ],
+        "address": "0xbc00ac",
+        "excerptFile": "picture-enums.txt"
+      }
+    },
+    {
+      "sourceKey": "picture_prediction_on",
+      "sourceJsonType": "boolean",
+      "observedValue": true,
+      "valueRepresentation": "raw",
+      "proposedReactPath": "prediction.showPictures",
+      "normalization": "boolean",
+      "confidence": "CONFIRMED_UI",
+      "notes": "ON in16 and illustrated suggestions35.",
+      "legacyAnalogue": "ZTEXTMODEPREDICTIONPICTURES bit1",
+      "defaultStatus": "unknown; snapshot value only"
+    }
+  ],
+  "notContainedInExport": [
+    "TTS provider/voice ID and voice rate/pitch",
+    "Touch accommodation enable/hold/release durations",
+    "Theme",
+    "Account/profile identity and authentication state",
+    "Purchase/entitlement state",
+    "Complete prediction-delay enum or duration semantics",
+    "Per-folder grid/auto-back/arrangement: stored in vocabulary DB, not this global JSON"
+  ],
+  "uiCrossCheck": "Current snapshot values align with observed sidebar/right,40pps,captionBelow,messagebox/picturesON,autoClearOFF,autoHomeOFF,swipeON,all5predictionON,SpeakEverything/actionKeysON. Voice/touch are runtime-only and cannot be reconstructed from this file.",
+  "cautions": [
+    "alert_on=false must not disable keyboard alert key visible in runtime.",
+    "previous_page_on/next_page_on describe visibility, distinct from disabled state due pagination.",
+    "favourites_folder_data is double-encoded JSON, not already an object.",
+    "root_identifier maps configured home ZPAGESET.ZID, not ZROOTPAGE directly.",
+    "Legacy misleadingZfield names are migration lineage, not active settings schema.",
+    "Resolved enum mappings come from this app AOT; keep raw imported values for lossless round trips. Additional voice/touch keys are schema discoveries without exported current values."
+  ],
+  "aotSupplement": "settings-aot-findings.json"
+}

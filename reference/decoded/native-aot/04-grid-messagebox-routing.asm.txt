@@ -1,0 +1,3197 @@
+# Sanitized annotated ARM64 AOT excerpts (not original Dart source)
+# Original generated lines are prefixed L<number>; AOT virtual addresses are retained.
+# Known embedded backup key is redacted. Only allowlisted model/activation/audio/archive snippets included.
+
+## GridItemTapped mode routing
+Source: asm/avaz_pictures_grid/src/bloc/picture_grid/picture_grid_bloc.dart
+Original generated lines: 18036-18092
+
+L18036:   [closure] void <anonymous closure>(dynamic, GridItemTapped, Emitter<PictureGridState>) {
+L18037:     // ** addr: 0xcb179c, size: 0x8c
+L18038:     // 0xcb179c: EnterFrame
+L18039:     //     0xcb179c: stp             fp, lr, [SP, #-0x10]!
+L18040:     //     0xcb17a0: mov             fp, SP
+L18041:     // 0xcb17a4: ldr             x0, [fp, #0x20]
+L18042:     // 0xcb17a8: ArrayLoad: r1 = r0[0]  ; List_4
+L18043:     //     0xcb17a8: ldur            w1, [x0, #0x17]
+L18044:     // 0xcb17ac: DecompressPointer r1
+L18045:     //     0xcb17ac: add             x1, x1, HEAP, lsl #32
+L18046:     // 0xcb17b0: CheckStackOverflow
+L18047:     //     0xcb17b0: ldr             x16, [THR, #0x48]  ; THR::stack_limit
+L18048:     //     0xcb17b4: cmp             SP, x16
+L18049:     //     0xcb17b8: b.ls            #0xcb1820
+L18050:     // 0xcb17bc: ldr             x2, [fp, #0x18]
+L18051:     // 0xcb17c0: LoadField: r0 = r2->field_b
+L18052:     //     0xcb17c0: ldur            w0, [x2, #0xb]
+L18053:     // 0xcb17c4: DecompressPointer r0
+L18054:     //     0xcb17c4: add             x0, x0, HEAP, lsl #32
+L18055:     // 0xcb17c8: r16 = Instance_HomeScreenModes
+L18056:     //     0xcb17c8: add             x16, PP, #0x19, lsl #12  ; [pp+0x19220] Obj!HomeScreenModes@fb8f91
+L18057:     //     0xcb17cc: ldr             x16, [x16, #0x220]
+L18058:     // 0xcb17d0: cmp             w0, w16
+L18059:     // 0xcb17d4: b.ne            #0xcb1800
+L18060:     // 0xcb17d8: LoadField: r0 = r2->field_f
+L18061:     //     0xcb17d8: ldur            w0, [x2, #0xf]
+L18062:     // 0xcb17dc: DecompressPointer r0
+L18063:     //     0xcb17dc: add             x0, x0, HEAP, lsl #32
+L18064:     // 0xcb17e0: tbz             w0, #4, #0xcb1800
+L18065:     // 0xcb17e4: LoadField: r0 = r1->field_f
+L18066:     //     0xcb17e4: ldur            w0, [x1, #0xf]
+L18067:     // 0xcb17e8: DecompressPointer r0
+L18068:     //     0xcb17e8: add             x0, x0, HEAP, lsl #32
+L18069:     // 0xcb17ec: mov             x1, x0
+L18070:     // 0xcb17f0: ldr             x3, [fp, #0x10]
+L18071:     // 0xcb17f4: r0 = _mapGridTappedToGridStateForEditMode()
+L18072:     //     0xcb17f4: bl              #0xcb5294  ; [package:avaz_pictures_grid/src/bloc/picture_grid/picture_grid_bloc.dart] PictureGridBloc::_mapGridTappedToGridStateForEditMode
+L18073:     // 0xcb17f8: r0 = Null
+L18074:     //     0xcb17f8: mov             x0, NULL
+L18075:     // 0xcb17fc: b               #0xcb1814
+L18076:     // 0xcb1800: LoadField: r0 = r1->field_f
+L18077:     //     0xcb1800: ldur            w0, [x1, #0xf]
+L18078:     // 0xcb1804: DecompressPointer r0
+L18079:     //     0xcb1804: add             x0, x0, HEAP, lsl #32
+L18080:     // 0xcb1808: mov             x1, x0
+L18081:     // 0xcb180c: ldr             x3, [fp, #0x10]
+L18082:     // 0xcb1810: r0 = _mapGridItemTappedToGridState()
+L18083:     //     0xcb1810: bl              #0xcb1828  ; [package:avaz_pictures_grid/src/bloc/picture_grid/picture_grid_bloc.dart] PictureGridBloc::_mapGridItemTappedToGridState
+L18084:     // 0xcb1814: LeaveFrame
+L18085:     //     0xcb1814: mov             SP, fp
+L18086:     //     0xcb1818: ldp             fp, lr, [SP], #0x10
+L18087:     // 0xcb181c: ret
+L18088:     //     0xcb181c: ret             
+L18089:     // 0xcb1820: r0 = StackOverflowSharedWithoutFPURegs()
+L18090:     //     0xcb1820: bl              #0x117bda8  ; StackOverflowSharedWithoutFPURegsStub
+L18091:     // 0xcb1824: b               #0xcb17bc
+L18092:   }
+
+## Normal tap handler
+Source: asm/avaz_pictures_grid/src/bloc/picture_grid/picture_grid_bloc.dart
+Original generated lines: 18093-19871
+
+L18093:   _ _mapGridItemTappedToGridState(/* No info */) async {
+L18094:     // ** addr: 0xcb1828, size: 0x12c8
+L18095:     // 0xcb1828: EnterFrame
+L18096:     //     0xcb1828: stp             fp, lr, [SP, #-0x10]!
+L18097:     //     0xcb182c: mov             fp, SP
+L18098:     // 0xcb1830: AllocStack(0x158)
+L18099:     //     0xcb1830: sub             SP, SP, #0x158
+L18100:     // 0xcb1834: SetupParameters(PictureGridBloc this /* r1 => r3, fp-0xe0 */, dynamic _ /* r3 => r1, fp-0xe8 */)
+L18101:     //     0xcb1834: stur            NULL, [fp, #-8]
+L18102:     //     0xcb1838: stur            x1, [fp, #-0xd8]
+L18103:     //     0xcb183c: mov             x16, x3
+L18104:     //     0xcb1840: mov             x3, x1
+L18105:     //     0xcb1844: mov             x1, x16
+L18106:     //     0xcb1848: stur            x2, [fp, #-0xe0]
+L18107:     //     0xcb184c: stur            x1, [fp, #-0xe8]
+L18108:     // 0xcb1850: CheckStackOverflow
+L18109:     //     0xcb1850: ldr             x16, [THR, #0x48]  ; THR::stack_limit
+L18110:     //     0xcb1854: cmp             SP, x16
+L18111:     //     0xcb1858: b.ls            #0xcb2ac0
+L18112:     // 0xcb185c: InitAsync() -> Future<void?>
+L18113:     //     0xcb185c: ldr             x0, [PP, #0x388]  ; [pp+0x388] TypeArguments: <void?>
+L18114:     //     0xcb1860: bl              #0x6ff9e0  ; InitAsyncStub
+L18115:     // 0xcb1864: ldur            x1, [fp, #-0xd8]
+L18116:     // 0xcb1868: ldur            x0, [fp, #-0xe0]
+L18117:     // 0xcb186c: r1 = 1
+L18118:     //     0xcb186c: mov             x1, #1
+L18119:     // 0xcb1870: r0 = AllocateContext()
+L18120:     //     0xcb1870: bl              #0x117abac  ; AllocateContextStub
+L18121:     // 0xcb1874: mov             x2, x0
+L18122:     // 0xcb1878: ldur            x0, [fp, #-0xe0]
+L18123:     // 0xcb187c: r17 = -264
+L18124:     //     0xcb187c: mov             x17, #-0x108
+L18125:     // 0xcb1880: str             x2, [fp, x17]
+L18126:     // 0xcb1884: LoadField: r3 = r0->field_7
+L18127:     //     0xcb1884: ldur            w3, [x0, #7]
+L18128:     // 0xcb1888: DecompressPointer r3
+L18129:     //     0xcb1888: add             x3, x3, HEAP, lsl #32
+L18130:     // 0xcb188c: stur            x3, [fp, #-0x100]
+L18131:     // 0xcb1890: LoadField: r4 = r3->field_7
+L18132:     //     0xcb1890: ldur            w4, [x3, #7]
+L18133:     // 0xcb1894: DecompressPointer r4
+L18134:     //     0xcb1894: add             x4, x4, HEAP, lsl #32
+L18135:     // 0xcb1898: stur            x4, [fp, #-0xf8]
+L18136:     // 0xcb189c: StoreField: r2->field_f = r4
+L18137:     //     0xcb189c: stur            w4, [x2, #0xf]
+L18138:     // 0xcb18a0: ldur            x5, [fp, #-0xd8]
+L18139:     // 0xcb18a4: LoadField: r6 = r5->field_4f
+L18140:     //     0xcb18a4: ldur            w6, [x5, #0x4f]
+L18141:     // 0xcb18a8: DecompressPointer r6
+L18142:     //     0xcb18a8: add             x6, x6, HEAP, lsl #32
+L18143:     // 0xcb18ac: stur            x6, [fp, #-0xf0]
+L18144:     // 0xcb18b0: cmp             w6, NULL
+L18145:     // 0xcb18b4: b.eq            #0xcb18c0
+L18146:     // 0xcb18b8: mov             x1, x6
+L18147:     // 0xcb18bc: r0 = cancel()
+L18148:     //     0xcb18bc: bl              #0x6e68a8  ; [dart:isolate] _Timer::cancel
+L18149:     // 0xcb18c0: ldur            x1, [fp, #-0xf8]
+L18150:     // 0xcb18c4: r0 = tagName()
+L18151:     //     0xcb18c4: bl              #0x710754  ; [package:avaz_vocabulary/src/model/vocabulary/vocabulary_item.dart] VocabularyItem::tagName
+L18152:     // 0xcb18c8: mov             x1, x0
+L18153:     // 0xcb18cc: r2 = "Join In"
+L18154:     //     0xcb18cc: add             x2, PP, #0x19, lsl #12  ; [pp+0x19228] "Join In"
+L18155:     //     0xcb18d0: ldr             x2, [x2, #0x228]
+L18156:     // 0xcb18d4: r4 = const [0, 0x2, 0, 0x2, null]
+L18157:     //     0xcb18d4: ldr             x4, [PP, #0x430]  ; [pp+0x430] List(5) [0, 0x2, 0, 0x2, Null]
+L18158:     // 0xcb18d8: r0 = startsWith()
+L18159:     //     0xcb18d8: bl              #0x6ee590  ; [dart:core] _StringBase::startsWith
+L18160:     // 0xcb18dc: tbnz            w0, #4, #0xcb1960
+L18161:     // 0xcb18e0: ldur            x1, [fp, #-0xf8]
+L18162:     // 0xcb18e4: r0 = tagName()
+L18163:     //     0xcb18e4: bl              #0x710754  ; [package:avaz_vocabulary/src/model/vocabulary/vocabulary_item.dart] VocabularyItem::tagName
+L18164:     // 0xcb18e8: r1 = LoadClassIdInstr(r0)
+L18165:     //     0xcb18e8: ldur            x1, [x0, #-1]
+L18166:     //     0xcb18ec: ubfx            x1, x1, #0xc, #0x14
+L18167:     // 0xcb18f0: mov             x16, x0
+L18168:     // 0xcb18f4: mov             x0, x1
+L18169:     // 0xcb18f8: mov             x1, x16
+L18170:     // 0xcb18fc: r2 = "Join In"
+L18171:     //     0xcb18fc: add             x2, PP, #0x19, lsl #12  ; [pp+0x19228] "Join In"
+L18172:     //     0xcb1900: ldr             x2, [x2, #0x228]
+L18173:     // 0xcb1904: r0 = GDT[cid_x0 + -0xffe]()
+L18174:     //     0xcb1904: sub             lr, x0, #0xffe
+L18175:     //     0xcb1908: ldr             lr, [x21, lr, lsl #3]
+L18176:     //     0xcb190c: blr             lr
+L18177:     // 0xcb1910: mov             x2, x0
+L18178:     // 0xcb1914: LoadField: r0 = r2->field_b
+L18179:     //     0xcb1914: ldur            w0, [x2, #0xb]
+L18180:     // 0xcb1918: r1 = LoadInt32Instr(r0)
+L18181:     //     0xcb1918: sbfx            x1, x0, #1, #0x1f
+L18182:     // 0xcb191c: mov             x0, x1
+L18183:     // 0xcb1920: r1 = 1
+L18184:     //     0xcb1920: mov             x1, #1
+L18185:     // 0xcb1924: cmp             x1, x0
+L18186:     // 0xcb1928: b.hs            #0xcb2ac8
+L18187:     // 0xcb192c: LoadField: r0 = r2->field_f
+L18188:     //     0xcb192c: ldur            w0, [x2, #0xf]
+L18189:     // 0xcb1930: DecompressPointer r0
+L18190:     //     0xcb1930: add             x0, x0, HEAP, lsl #32
+L18191:     // 0xcb1934: LoadField: r1 = r0->field_13
+L18192:     //     0xcb1934: ldur            w1, [x0, #0x13]
+L18193:     // 0xcb1938: DecompressPointer r1
+L18194:     //     0xcb1938: add             x1, x1, HEAP, lsl #32
+L18195:     // 0xcb193c: r0 = trim()
+L18196:     //     0xcb193c: bl              #0x713d44  ; [dart:core] _StringBase::trim
+L18197:     // 0xcb1940: ldur            x1, [fp, #-0xd8]
+L18198:     // 0xcb1944: mov             x2, x0
+L18199:     // 0xcb1948: stur            x0, [fp, #-0xf0]
+L18200:     // 0xcb194c: r0 = startJoinIn()
+L18201:     //     0xcb194c: bl              #0xcb4ff4  ; [package:avaz_pictures_grid/src/bloc/picture_grid/picture_grid_bloc.dart] PictureGridBloc::startJoinIn
+L18202:     // 0xcb1950: mov             x1, x0
+L18203:     // 0xcb1954: r17 = -272
+L18204:     //     0xcb1954: mov             x17, #-0x110
+L18205:     // 0xcb1958: str             x1, [fp, x17]
+L18206:     // 0xcb195c: r0 = Await()
+L18207:     //     0xcb195c: bl              #0x6ff788  ; AwaitStub
+L18208:     // 0xcb1960: r17 = -264
+L18209:     //     0xcb1960: mov             x17, #-0x108
+L18210:     // 0xcb1964: ldr             x0, [fp, x17]
+L18211:     // 0xcb1968: r1 = Null
+L18212:     //     0xcb1968: mov             x1, NULL
+L18213:     // 0xcb196c: r2 = 20
+L18214:     //     0xcb196c: mov             x2, #0x14
+L18215:     // 0xcb1970: r0 = AllocateArray()
+L18216:     //     0xcb1970: bl              #0x117bc9c  ; AllocateArrayStub
+L18217:     // 0xcb1974: mov             x2, x0
+L18218:     // 0xcb1978: stur            x2, [fp, #-0xf0]
+L18219:     // 0xcb197c: r16 = "identifier"
+L18220:     //     0xcb197c: add             x16, PP, #0x15, lsl #12  ; [pp+0x15f28] "identifier"
+L18221:     //     0xcb1980: ldr             x16, [x16, #0xf28]
+L18222:     // 0xcb1984: StoreField: r2->field_f = r16
+L18223:     //     0xcb1984: stur            w16, [x2, #0xf]
+L18224:     // 0xcb1988: r17 = -264
+L18225:     //     0xcb1988: mov             x17, #-0x108
+L18226:     // 0xcb198c: ldr             x3, [fp, x17]
+L18227:     // 0xcb1990: LoadField: r4 = r3->field_f
+L18228:     //     0xcb1990: ldur            w4, [x3, #0xf]
+L18229:     // 0xcb1994: DecompressPointer r4
+L18230:     //     0xcb1994: add             x4, x4, HEAP, lsl #32
+L18231:     // 0xcb1998: LoadField: r0 = r4->field_7
+L18232:     //     0xcb1998: ldur            w0, [x4, #7]
+L18233:     // 0xcb199c: DecompressPointer r0
+L18234:     //     0xcb199c: add             x0, x0, HEAP, lsl #32
+L18235:     // 0xcb19a0: cmp             w0, NULL
+L18236:     // 0xcb19a4: b.ne            #0xcb19b0
+L18237:     // 0xcb19a8: r0 = Null
+L18238:     //     0xcb19a8: mov             x0, NULL
+L18239:     // 0xcb19ac: b               #0xcb19c8
+L18240:     // 0xcb19b0: LoadField: r5 = r0->field_7
+L18241:     //     0xcb19b0: ldur            x5, [x0, #7]
+L18242:     // 0xcb19b4: r0 = BoxInt64Instr(r5)
+L18243:     //     0xcb19b4: sbfiz           x0, x5, #1, #0x1f
+L18244:     //     0xcb19b8: cmp             x5, x0, asr #1
+L18245:     //     0xcb19bc: b.eq            #0xcb19c8
+L18246:     //     0xcb19c0: bl              #0x117bf28  ; AllocateMintSharedWithoutFPURegsStub
+L18247:     //     0xcb19c4: stur            x5, [x0, #7]
+L18248:     // 0xcb19c8: cmp             w0, NULL
+L18249:     // 0xcb19cc: b.eq            #0xcb19e4
+L18250:     // 0xcb19d0: r1 = LoadInt32Instr(r0)
+L18251:     //     0xcb19d0: sbfx            x1, x0, #1, #0x1f
+L18252:     //     0xcb19d4: tbz             w0, #0, #0xcb19dc
+L18253:     //     0xcb19d8: ldur            x1, [x0, #7]
+L18254:     // 0xcb19dc: mov             x6, x1
+L18255:     // 0xcb19e0: b               #0xcb19e8
+L18256:     // 0xcb19e4: r6 = -1
+L18257:     //     0xcb19e4: mov             x6, #-1
+L18258:     // 0xcb19e8: ldur            x5, [fp, #-0xd8]
+L18259:     // 0xcb19ec: r0 = BoxInt64Instr(r6)
+L18260:     //     0xcb19ec: sbfiz           x0, x6, #1, #0x1f
+L18261:     //     0xcb19f0: cmp             x6, x0, asr #1
+L18262:     //     0xcb19f4: b.eq            #0xcb1a00
+L18263:     //     0xcb19f8: bl              #0x117bf28  ; AllocateMintSharedWithoutFPURegsStub
+L18264:     //     0xcb19fc: stur            x6, [x0, #7]
+L18265:     // 0xcb1a00: mov             x1, x2
+L18266:     // 0xcb1a04: ArrayStore: r1[1] = r0  ; List_4
+L18267:     //     0xcb1a04: add             x25, x1, #0x13
+L18268:     //     0xcb1a08: str             w0, [x25]
+L18269:     //     0xcb1a0c: tbz             w0, #0, #0xcb1a28
+L18270:     //     0xcb1a10: ldurb           w16, [x1, #-1]
+L18271:     //     0xcb1a14: ldurb           w17, [x0, #-1]
+L18272:     //     0xcb1a18: and             x16, x17, x16, lsr #2
+L18273:     //     0xcb1a1c: tst             x16, HEAP, lsr #32
+L18274:     //     0xcb1a20: b.eq            #0xcb1a28
+L18275:     //     0xcb1a24: bl              #0x1179ec4  ; ArrayWriteBarrierStub
+L18276:     // 0xcb1a28: r16 = "name"
+L18277:     //     0xcb1a28: ldr             x16, [PP, #0x6ab0]  ; [pp+0x6ab0] "name"
+L18278:     // 0xcb1a2c: ArrayStore: r2[0] = r16  ; List_4
+L18279:     //     0xcb1a2c: stur            w16, [x2, #0x17]
+L18280:     // 0xcb1a30: mov             x1, x4
+L18281:     // 0xcb1a34: r0 = tagName()
+L18282:     //     0xcb1a34: bl              #0x710754  ; [package:avaz_vocabulary/src/model/vocabulary/vocabulary_item.dart] VocabularyItem::tagName
+L18283:     // 0xcb1a38: ldur            x1, [fp, #-0xf0]
+L18284:     // 0xcb1a3c: ArrayStore: r1[3] = r0  ; List_4
+L18285:     //     0xcb1a3c: add             x25, x1, #0x1b
+L18286:     //     0xcb1a40: str             w0, [x25]
+L18287:     //     0xcb1a44: tbz             w0, #0, #0xcb1a60
+L18288:     //     0xcb1a48: ldurb           w16, [x1, #-1]
+L18289:     //     0xcb1a4c: ldurb           w17, [x0, #-1]
+L18290:     //     0xcb1a50: and             x16, x17, x16, lsr #2
+L18291:     //     0xcb1a54: tst             x16, HEAP, lsr #32
+L18292:     //     0xcb1a58: b.eq            #0xcb1a60
+L18293:     //     0xcb1a5c: bl              #0x1179ec4  ; ArrayWriteBarrierStub
+L18294:     // 0xcb1a60: ldur            x0, [fp, #-0xf0]
+L18295:     // 0xcb1a64: r16 = "action_type"
+L18296:     //     0xcb1a64: add             x16, PP, #0x19, lsl #12  ; [pp+0x19230] "action_type"
+L18297:     //     0xcb1a68: ldr             x16, [x16, #0x230]
+L18298:     // 0xcb1a6c: StoreField: r0->field_1f = r16
+L18299:     //     0xcb1a6c: stur            w16, [x0, #0x1f]
+L18300:     // 0xcb1a70: r17 = -264
+L18301:     //     0xcb1a70: mov             x17, #-0x108
+L18302:     // 0xcb1a74: ldr             x2, [fp, x17]
+L18303:     // 0xcb1a78: LoadField: r1 = r2->field_f
+L18304:     //     0xcb1a78: ldur            w1, [x2, #0xf]
+L18305:     // 0xcb1a7c: DecompressPointer r1
+L18306:     //     0xcb1a7c: add             x1, x1, HEAP, lsl #32
+L18307:     // 0xcb1a80: r0 = actionType()
+L18308:     //     0xcb1a80: bl              #0x9ba134  ; [package:avaz_vocabulary/src/model/vocabulary/vocabulary_item.dart] VocabularyItem::actionType
+L18309:     // 0xcb1a84: ldur            x1, [fp, #-0xf0]
+L18310:     // 0xcb1a88: ArrayStore: r1[5] = r0  ; List_4
+L18311:     //     0xcb1a88: add             x25, x1, #0x23
+L18312:     //     0xcb1a8c: str             w0, [x25]
+L18313:     //     0xcb1a90: tbz             w0, #0, #0xcb1aac
+L18314:     //     0xcb1a94: ldurb           w16, [x1, #-1]
+L18315:     //     0xcb1a98: ldurb           w17, [x0, #-1]
+L18316:     //     0xcb1a9c: and             x16, x17, x16, lsr #2
+L18317:     //     0xcb1aa0: tst             x16, HEAP, lsr #32
+L18318:     //     0xcb1aa4: b.eq            #0xcb1aac
+L18319:     //     0xcb1aa8: bl              #0x1179ec4  ; ArrayWriteBarrierStub
+L18320:     // 0xcb1aac: ldur            x0, [fp, #-0xf0]
+L18321:     // 0xcb1ab0: r16 = "audio_type"
+L18322:     //     0xcb1ab0: add             x16, PP, #0x19, lsl #12  ; [pp+0x19238] "audio_type"
+L18323:     //     0xcb1ab4: ldr             x16, [x16, #0x238]
+L18324:     // 0xcb1ab8: StoreField: r0->field_27 = r16
+L18325:     //     0xcb1ab8: stur            w16, [x0, #0x27]
+L18326:     // 0xcb1abc: r17 = -264
+L18327:     //     0xcb1abc: mov             x17, #-0x108
+L18328:     // 0xcb1ac0: ldr             x3, [fp, x17]
+L18329:     // 0xcb1ac4: LoadField: r1 = r3->field_f
+L18330:     //     0xcb1ac4: ldur            w1, [x3, #0xf]
+L18331:     // 0xcb1ac8: DecompressPointer r1
+L18332:     //     0xcb1ac8: add             x1, x1, HEAP, lsl #32
+L18333:     // 0xcb1acc: ldur            x4, [fp, #-0xd8]
+L18334:     // 0xcb1ad0: LoadField: r2 = r4->field_47
+L18335:     //     0xcb1ad0: ldur            w2, [x4, #0x47]
+L18336:     // 0xcb1ad4: DecompressPointer r2
+L18337:     //     0xcb1ad4: add             x2, x2, HEAP, lsl #32
+L18338:     // 0xcb1ad8: r0 = getAudioType()
+L18339:     //     0xcb1ad8: bl              #0xc5a8e4  ; [package:avaz_vocabulary/src/model/vocabulary/vocabulary_item.dart] VocabularyItem::getAudioType
+L18340:     // 0xcb1adc: ldur            x1, [fp, #-0xf0]
+L18341:     // 0xcb1ae0: ArrayStore: r1[7] = r0  ; List_4
+L18342:     //     0xcb1ae0: add             x25, x1, #0x2b
+L18343:     //     0xcb1ae4: str             w0, [x25]
+L18344:     //     0xcb1ae8: tbz             w0, #0, #0xcb1b04
+L18345:     //     0xcb1aec: ldurb           w16, [x1, #-1]
+L18346:     //     0xcb1af0: ldurb           w17, [x0, #-1]
+L18347:     //     0xcb1af4: and             x16, x17, x16, lsr #2
+L18348:     //     0xcb1af8: tst             x16, HEAP, lsr #32
+L18349:     //     0xcb1afc: b.eq            #0xcb1b04
+L18350:     //     0xcb1b00: bl              #0x1179ec4  ; ArrayWriteBarrierStub
+L18351:     // 0xcb1b04: ldur            x0, [fp, #-0xf0]
+L18352:     // 0xcb1b08: r16 = "is_gif"
+L18353:     //     0xcb1b08: add             x16, PP, #0x19, lsl #12  ; [pp+0x19240] "is_gif"
+L18354:     //     0xcb1b0c: ldr             x16, [x16, #0x240]
+L18355:     // 0xcb1b10: StoreField: r0->field_2f = r16
+L18356:     //     0xcb1b10: stur            w16, [x0, #0x2f]
+L18357:     // 0xcb1b14: r17 = -264
+L18358:     //     0xcb1b14: mov             x17, #-0x108
+L18359:     // 0xcb1b18: ldr             x2, [fp, x17]
+L18360:     // 0xcb1b1c: LoadField: r1 = r2->field_f
+L18361:     //     0xcb1b1c: ldur            w1, [x2, #0xf]
+L18362:     // 0xcb1b20: DecompressPointer r1
+L18363:     //     0xcb1b20: add             x1, x1, HEAP, lsl #32
+L18364:     // 0xcb1b24: r0 = imagePath()
+L18365:     //     0xcb1b24: bl              #0x9b8fb4  ; [package:avaz_vocabulary/src/model/vocabulary/vocabulary_item.dart] VocabularyItem::imagePath
+L18366:     // 0xcb1b28: r17 = -272
+L18367:     //     0xcb1b28: mov             x17, #-0x110
+L18368:     // 0xcb1b2c: str             x0, [fp, x17]
+L18369:     // 0xcb1b30: cmp             w0, NULL
+L18370:     // 0xcb1b34: b.ne            #0xcb1b40
+L18371:     // 0xcb1b38: r0 = Null
+L18372:     //     0xcb1b38: mov             x0, NULL
+L18373:     // 0xcb1b3c: b               #0xcb1b64
+L18374:     // 0xcb1b40: LoadField: r1 = r0->field_7
+L18375:     //     0xcb1b40: ldur            w1, [x0, #7]
+L18376:     // 0xcb1b44: r2 = LoadInt32Instr(r1)
+L18377:     //     0xcb1b44: sbfx            x2, x1, #1, #0x1f
+L18378:     // 0xcb1b48: sub             x1, x2, #4
+L18379:     // 0xcb1b4c: lsl             x2, x1, #1
+L18380:     // 0xcb1b50: stp             x2, x0, [SP, #8]
+L18381:     // 0xcb1b54: r16 = ".gif"
+L18382:     //     0xcb1b54: add             x16, PP, #0x18, lsl #12  ; [pp+0x188a0] ".gif"
+L18383:     //     0xcb1b58: ldr             x16, [x16, #0x8a0]
+L18384:     // 0xcb1b5c: str             x16, [SP]
+L18385:     // 0xcb1b60: r0 = _substringMatches()
+L18386:     //     0xcb1b60: bl              #0x6ee778  ; [dart:core] _StringBase::_substringMatches
+L18387:     // 0xcb1b64: cmp             w0, NULL
+L18388:     // 0xcb1b68: b.ne            #0xcb1b74
+L18389:     // 0xcb1b6c: r1 = false
+L18390:     //     0xcb1b6c: add             x1, NULL, #0x30  ; false
+L18391:     // 0xcb1b70: b               #0xcb1b78
+L18392:     // 0xcb1b74: mov             x1, x0
+L18393:     // 0xcb1b78: r17 = -264
+L18394:     //     0xcb1b78: mov             x17, #-0x108
+L18395:     // 0xcb1b7c: ldr             x2, [fp, x17]
+L18396:     // 0xcb1b80: ldur            x0, [fp, #-0xf0]
+L18397:     // 0xcb1b84: r17 = -272
+L18398:     //     0xcb1b84: mov             x17, #-0x110
+L18399:     // 0xcb1b88: str             x1, [fp, x17]
+L18400:     // 0xcb1b8c: StoreField: r0->field_33 = r1
+L18401:     //     0xcb1b8c: stur            w1, [x0, #0x33]
+L18402:     // 0xcb1b90: r16 = <String, dynamic>
+L18403:     //     0xcb1b90: ldr             x16, [PP, #0x2e48]  ; [pp+0x2e48] TypeArguments: <String, dynamic>
+L18404:     // 0xcb1b94: stp             x0, x16, [SP]
+L18405:     // 0xcb1b98: r0 = Map._fromLiteral()
+L18406:     //     0xcb1b98: bl              #0x6df014  ; [dart:core] Map::Map._fromLiteral
+L18407:     // 0xcb1b9c: r17 = -264
+L18408:     //     0xcb1b9c: mov             x17, #-0x108
+L18409:     // 0xcb1ba0: ldr             x2, [fp, x17]
+L18410:     // 0xcb1ba4: stur            x0, [fp, #-0xf0]
+L18411:     // 0xcb1ba8: LoadField: r1 = r2->field_f
+L18412:     //     0xcb1ba8: ldur            w1, [x2, #0xf]
+L18413:     // 0xcb1bac: DecompressPointer r1
+L18414:     //     0xcb1bac: add             x1, x1, HEAP, lsl #32
+L18415:     // 0xcb1bb0: r0 = itemType()
+L18416:     //     0xcb1bb0: bl              #0x718780  ; [package:avaz_vocabulary/src/model/vocabulary/vocabulary_item.dart] VocabularyItem::itemType
+L18417:     // 0xcb1bb4: r16 = Instance_VocabularyItemType
+L18418:     //     0xcb1bb4: add             x16, PP, #0x17, lsl #12  ; [pp+0x17cc8] Obj!VocabularyItemType@fb5251
+L18419:     //     0xcb1bb8: ldr             x16, [x16, #0xcc8]
+L18420:     // 0xcb1bbc: cmp             w0, w16
+L18421:     // 0xcb1bc0: b.ne            #0xcb1f70
+L18422:     // 0xcb1bc4: ldur            x3, [fp, #-0xd8]
+L18423:     // 0xcb1bc8: r17 = -264
+L18424:     //     0xcb1bc8: mov             x17, #-0x108
+L18425:     // 0xcb1bcc: ldr             x0, [fp, x17]
+L18426:     // 0xcb1bd0: mov             x2, x0
+L18427:     // 0xcb1bd4: r1 = Function '<anonymous closure>':.
+L18428:     //     0xcb1bd4: add             x1, PP, #0x19, lsl #12  ; [pp+0x19248] AnonymousClosure: (0xcb524c), in [package:avaz_pictures_grid/src/bloc/picture_grid/picture_grid_bloc.dart] PictureGridBloc::_mapGridItemTappedToGridState (0xcb1828)
+L18429:     //     0xcb1bd8: ldr             x1, [x1, #0x248]
+L18430:     // 0xcb1bdc: r0 = AllocateClosure()
+L18431:     //     0xcb1bdc: bl              #0x117af80  ; AllocateClosureStub
+L18432:     // 0xcb1be0: ldur            x1, [fp, #-0xf0]
+L18433:     // 0xcb1be4: mov             x3, x0
+L18434:     // 0xcb1be8: r2 = "folder_link_state"
+L18435:     //     0xcb1be8: add             x2, PP, #0x19, lsl #12  ; [pp+0x19250] "folder_link_state"
+L18436:     //     0xcb1bec: ldr             x2, [x2, #0x250]
+L18437:     // 0xcb1bf0: r0 = putIfAbsent()
+L18438:     //     0xcb1bf0: bl              #0x814a6c  ; [dart:_compact_hash] __Map&_HashVMBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin::putIfAbsent
+L18439:     // 0xcb1bf4: ldur            x0, [fp, #-0xd8]
+L18440:     // 0xcb1bf8: LoadField: r1 = r0->field_13
+L18441:     //     0xcb1bf8: ldur            w1, [x0, #0x13]
+L18442:     // 0xcb1bfc: DecompressPointer r1
+L18443:     //     0xcb1bfc: add             x1, x1, HEAP, lsl #32
+L18444:     // 0xcb1c00: LoadField: r2 = r1->field_7
+L18445:     //     0xcb1c00: ldur            w2, [x1, #7]
+L18446:     // 0xcb1c04: DecompressPointer r2
+L18447:     //     0xcb1c04: add             x2, x2, HEAP, lsl #32
+L18448:     // 0xcb1c08: LoadField: r3 = r2->field_1b
+L18449:     //     0xcb1c08: ldur            w3, [x2, #0x1b]
+L18450:     // 0xcb1c0c: DecompressPointer r3
+L18451:     //     0xcb1c0c: add             x3, x3, HEAP, lsl #32
+L18452:     // 0xcb1c10: r17 = -272
+L18453:     //     0xcb1c10: mov             x17, #-0x110
+L18454:     // 0xcb1c14: str             x3, [fp, x17]
+L18455:     // 0xcb1c18: LoadField: r1 = r3->field_7
+L18456:     //     0xcb1c18: ldur            w1, [x3, #7]
+L18457:     // 0xcb1c1c: DecompressPointer r1
+L18458:     //     0xcb1c1c: add             x1, x1, HEAP, lsl #32
+L18459:     // 0xcb1c20: r0 = last()
+L18460:     //     0xcb1c20: bl              #0x8c7d24  ; [dart:core] _GrowableList::last
+L18461:     // 0xcb1c24: LoadField: r1 = r0->field_7
+L18462:     //     0xcb1c24: ldur            w1, [x0, #7]
+L18463:     // 0xcb1c28: DecompressPointer r1
+L18464:     //     0xcb1c28: add             x1, x1, HEAP, lsl #32
+L18465:     // 0xcb1c2c: r17 = -264
+L18466:     //     0xcb1c2c: mov             x17, #-0x108
+L18467:     // 0xcb1c30: ldr             x2, [fp, x17]
+L18468:     // 0xcb1c34: LoadField: r0 = r2->field_f
+L18469:     //     0xcb1c34: ldur            w0, [x2, #0xf]
+L18470:     // 0xcb1c38: DecompressPointer r0
+L18471:     //     0xcb1c38: add             x0, x0, HEAP, lsl #32
+L18472:     // 0xcb1c3c: LoadField: r3 = r0->field_7
+L18473:     //     0xcb1c3c: ldur            w3, [x0, #7]
+L18474:     // 0xcb1c40: DecompressPointer r3
+L18475:     //     0xcb1c40: add             x3, x3, HEAP, lsl #32
+L18476:     // 0xcb1c44: cmp             w3, NULL
+L18477:     // 0xcb1c48: b.eq            #0xcb1c78
+L18478:     // 0xcb1c4c: LoadField: r0 = r3->field_6b
+L18479:     //     0xcb1c4c: ldur            w0, [x3, #0x6b]
+L18480:     // 0xcb1c50: DecompressPointer r0
+L18481:     //     0xcb1c50: add             x0, x0, HEAP, lsl #32
+L18482:     // 0xcb1c54: cmp             w0, NULL
+L18483:     // 0xcb1c58: b.eq            #0xcb1c78
+L18484:     // 0xcb1c5c: LoadField: r4 = r3->field_7
+L18485:     //     0xcb1c5c: ldur            x4, [x3, #7]
+L18486:     // 0xcb1c60: r0 = BoxInt64Instr(r4)
+L18487:     //     0xcb1c60: sbfiz           x0, x4, #1, #0x1f
+L18488:     //     0xcb1c64: cmp             x4, x0, asr #1
+L18489:     //     0xcb1c68: b.eq            #0xcb1c74
+L18490:     //     0xcb1c6c: bl              #0x117bf28  ; AllocateMintSharedWithoutFPURegsStub
+L18491:     //     0xcb1c70: stur            x4, [x0, #7]
+L18492:     // 0xcb1c74: mov             x1, x0
+L18493:     // 0xcb1c78: ldur            x0, [fp, #-0x100]
+L18494:     // 0xcb1c7c: LoadField: r4 = r0->field_b
+L18495:     //     0xcb1c7c: ldur            w4, [x0, #0xb]
+L18496:     // 0xcb1c80: DecompressPointer r4
+L18497:     //     0xcb1c80: add             x4, x4, HEAP, lsl #32
+L18498:     // 0xcb1c84: tbnz            w4, #4, #0xcb1cbc
+L18499:     // 0xcb1c88: r17 = -272
+L18500:     //     0xcb1c88: mov             x17, #-0x110
+L18501:     // 0xcb1c8c: ldr             x1, [fp, x17]
+L18502:     // 0xcb1c90: r0 = linkIdForFrozenItem()
+L18503:     //     0xcb1c90: bl              #0xcb4e70  ; [package:avaz_pictures_grid/src/model/picture_grid_model.dart] PathData::linkIdForFrozenItem
+L18504:     // 0xcb1c94: mov             x2, x0
+L18505:     // 0xcb1c98: r0 = BoxInt64Instr(r2)
+L18506:     //     0xcb1c98: sbfiz           x0, x2, #1, #0x1f
+L18507:     //     0xcb1c9c: cmp             x2, x0, asr #1
+L18508:     //     0xcb1ca0: b.eq            #0xcb1cac
+L18509:     //     0xcb1ca4: bl              #0x117bf28  ; AllocateMintSharedWithoutFPURegsStub
+L18510:     //     0xcb1ca8: stur            x2, [x0, #7]
+L18511:     // 0xcb1cac: mov             x4, x0
+L18512:     // 0xcb1cb0: r3 = Instance_PathItemType
+L18513:     //     0xcb1cb0: add             x3, PP, #0x17, lsl #12  ; [pp+0x174f8] Obj!PathItemType@fb4e91
+L18514:     //     0xcb1cb4: ldr             x3, [x3, #0x4f8]
+L18515:     // 0xcb1cb8: b               #0xcb1cf0
+L18516:     // 0xcb1cbc: cmp             w3, NULL
+L18517:     // 0xcb1cc0: b.eq            #0xcb1ce0
+L18518:     // 0xcb1cc4: LoadField: r0 = r3->field_6b
+L18519:     //     0xcb1cc4: ldur            w0, [x3, #0x6b]
+L18520:     // 0xcb1cc8: DecompressPointer r0
+L18521:     //     0xcb1cc8: add             x0, x0, HEAP, lsl #32
+L18522:     // 0xcb1ccc: cmp             w0, NULL
+L18523:     // 0xcb1cd0: b.eq            #0xcb1ce0
+L18524:     // 0xcb1cd4: r0 = Instance_PathItemType
+L18525:     //     0xcb1cd4: add             x0, PP, #0x17, lsl #12  ; [pp+0x17ed8] Obj!PathItemType@fb4e31
+L18526:     //     0xcb1cd8: ldr             x0, [x0, #0xed8]
+L18527:     // 0xcb1cdc: b               #0xcb1ce8
+L18528:     // 0xcb1ce0: r0 = Instance_PathItemType
+L18529:     //     0xcb1ce0: add             x0, PP, #0x17, lsl #12  ; [pp+0x17008] Obj!PathItemType@fb4e11
+L18530:     //     0xcb1ce4: ldr             x0, [x0, #8]
+L18531:     // 0xcb1ce8: mov             x4, x1
+L18532:     // 0xcb1cec: mov             x3, x0
+L18533:     // 0xcb1cf0: r17 = -264
+L18534:     //     0xcb1cf0: mov             x17, #-0x108
+L18535:     // 0xcb1cf4: ldr             x2, [fp, x17]
+L18536:     // 0xcb1cf8: r17 = -296
+L18537:     //     0xcb1cf8: mov             x17, #-0x128
+L18538:     // 0xcb1cfc: str             x4, [fp, x17]
+L18539:     // 0xcb1d00: r17 = -304
+L18540:     //     0xcb1d00: mov             x17, #-0x130
+L18541:     // 0xcb1d04: str             x3, [fp, x17]
+L18542:     // 0xcb1d08: LoadField: r5 = r2->field_f
+L18543:     //     0xcb1d08: ldur            w5, [x2, #0xf]
+L18544:     // 0xcb1d0c: DecompressPointer r5
+L18545:     //     0xcb1d0c: add             x5, x5, HEAP, lsl #32
+L18546:     // 0xcb1d10: LoadField: r6 = r5->field_7
+L18547:     //     0xcb1d10: ldur            w6, [x5, #7]
+L18548:     // 0xcb1d14: DecompressPointer r6
+L18549:     //     0xcb1d14: add             x6, x6, HEAP, lsl #32
+L18550:     // 0xcb1d18: cmp             w6, NULL
+L18551:     // 0xcb1d1c: b.ne            #0xcb1d28
+L18552:     // 0xcb1d20: r0 = Null
+L18553:     //     0xcb1d20: mov             x0, NULL
+L18554:     // 0xcb1d24: b               #0xcb1d30
+L18555:     // 0xcb1d28: LoadField: r0 = r6->field_6b
+L18556:     //     0xcb1d28: ldur            w0, [x6, #0x6b]
+L18557:     // 0xcb1d2c: DecompressPointer r0
+L18558:     //     0xcb1d2c: add             x0, x0, HEAP, lsl #32
+L18559:     // 0xcb1d30: cmp             w0, NULL
+L18560:     // 0xcb1d34: b.ne            #0xcb1d88
+L18561:     // 0xcb1d38: cmp             w6, NULL
+L18562:     // 0xcb1d3c: b.ne            #0xcb1d48
+L18563:     // 0xcb1d40: r0 = Null
+L18564:     //     0xcb1d40: mov             x0, NULL
+L18565:     // 0xcb1d44: b               #0xcb1d60
+L18566:     // 0xcb1d48: LoadField: r7 = r6->field_7
+L18567:     //     0xcb1d48: ldur            x7, [x6, #7]
+L18568:     // 0xcb1d4c: r0 = BoxInt64Instr(r7)
+L18569:     //     0xcb1d4c: sbfiz           x0, x7, #1, #0x1f
+L18570:     //     0xcb1d50: cmp             x7, x0, asr #1
+L18571:     //     0xcb1d54: b.eq            #0xcb1d60
+L18572:     //     0xcb1d58: bl              #0x117bf28  ; AllocateMintSharedWithoutFPURegsStub
+L18573:     //     0xcb1d5c: stur            x7, [x0, #7]
+L18574:     // 0xcb1d60: cmp             w0, NULL
+L18575:     // 0xcb1d64: b.eq            #0xcb1d7c
+L18576:     // 0xcb1d68: r1 = LoadInt32Instr(r0)
+L18577:     //     0xcb1d68: sbfx            x1, x0, #1, #0x1f
+L18578:     //     0xcb1d6c: tbz             w0, #0, #0xcb1d74
+L18579:     //     0xcb1d70: ldur            x1, [x0, #7]
+L18580:     // 0xcb1d74: mov             x0, x1
+L18581:     // 0xcb1d78: b               #0xcb1d80
+L18582:     // 0xcb1d7c: r0 = -1
+L18583:     //     0xcb1d7c: mov             x0, #-1
+L18584:     // 0xcb1d80: mov             x7, x0
+L18585:     // 0xcb1d84: b               #0xcb1d98
+L18586:     // 0xcb1d88: r1 = LoadInt32Instr(r0)
+L18587:     //     0xcb1d88: sbfx            x1, x0, #1, #0x1f
+L18588:     //     0xcb1d8c: tbz             w0, #0, #0xcb1d94
+L18589:     //     0xcb1d90: ldur            x1, [x0, #7]
+L18590:     // 0xcb1d94: mov             x7, x1
+L18591:     // 0xcb1d98: r17 = -288
+L18592:     //     0xcb1d98: mov             x17, #-0x120
+L18593:     // 0xcb1d9c: str             x7, [fp, x17]
+L18594:     // 0xcb1da0: cmp             w6, NULL
+L18595:     // 0xcb1da4: b.ne            #0xcb1db0
+L18596:     // 0xcb1da8: r0 = Null
+L18597:     //     0xcb1da8: mov             x0, NULL
+L18598:     // 0xcb1dac: b               #0xcb1dc8
+L18599:     // 0xcb1db0: LoadField: r8 = r6->field_23
+L18600:     //     0xcb1db0: ldur            x8, [x6, #0x23]
+L18601:     // 0xcb1db4: r0 = BoxInt64Instr(r8)
+L18602:     //     0xcb1db4: sbfiz           x0, x8, #1, #0x1f
+L18603:     //     0xcb1db8: cmp             x8, x0, asr #1
+L18604:     //     0xcb1dbc: b.eq            #0xcb1dc8
+L18605:     //     0xcb1dc0: bl              #0x117bf28  ; AllocateMintSharedWithoutFPURegsStub
+L18606:     //     0xcb1dc4: stur            x8, [x0, #7]
+L18607:     // 0xcb1dc8: cmp             w0, NULL
+L18608:     // 0xcb1dcc: b.eq            #0xcb1de4
+L18609:     // 0xcb1dd0: r1 = LoadInt32Instr(r0)
+L18610:     //     0xcb1dd0: sbfx            x1, x0, #1, #0x1f
+L18611:     //     0xcb1dd4: tbz             w0, #0, #0xcb1ddc
+L18612:     //     0xcb1dd8: ldur            x1, [x0, #7]
+L18613:     // 0xcb1ddc: mov             x0, x1
+L18614:     // 0xcb1de0: b               #0xcb1de8
+L18615:     // 0xcb1de4: r0 = -1
+L18616:     //     0xcb1de4: mov             x0, #-1
+L18617:     // 0xcb1de8: mov             x1, x5
+L18618:     // 0xcb1dec: r17 = -280
+L18619:     //     0xcb1dec: mov             x17, #-0x118
+L18620:     // 0xcb1df0: str             x0, [fp, x17]
+L18621:     // 0xcb1df4: r0 = tagName()
+L18622:     //     0xcb1df4: bl              #0x710754  ; [package:avaz_vocabulary/src/model/vocabulary/vocabulary_item.dart] VocabularyItem::tagName
+L18623:     // 0xcb1df8: r17 = -312
+L18624:     //     0xcb1df8: mov             x17, #-0x138
+L18625:     // 0xcb1dfc: str             x0, [fp, x17]
+L18626:     // 0xcb1e00: r0 = PathItem()
+L18627:     //     0xcb1e00: bl              #0x7270ec  ; AllocatePathItemStub -> PathItem (size=0x24)
+L18628:     // 0xcb1e04: mov             x3, x0
+L18629:     // 0xcb1e08: r17 = -288
+L18630:     //     0xcb1e08: mov             x17, #-0x120
+L18631:     // 0xcb1e0c: ldr             x0, [fp, x17]
+L18632:     // 0xcb1e10: r17 = -320
+L18633:     //     0xcb1e10: mov             x17, #-0x140
+L18634:     // 0xcb1e14: str             x3, [fp, x17]
+L18635:     // 0xcb1e18: StoreField: r3->field_13 = r0
+L18636:     //     0xcb1e18: stur            x0, [x3, #0x13]
+L18637:     // 0xcb1e1c: r17 = -280
+L18638:     //     0xcb1e1c: mov             x17, #-0x118
+L18639:     // 0xcb1e20: ldr             x4, [fp, x17]
+L18640:     // 0xcb1e24: StoreField: r3->field_b = r4
+L18641:     //     0xcb1e24: stur            x4, [x3, #0xb]
+L18642:     // 0xcb1e28: r17 = -296
+L18643:     //     0xcb1e28: mov             x17, #-0x128
+L18644:     // 0xcb1e2c: ldr             x5, [fp, x17]
+L18645:     // 0xcb1e30: StoreField: r3->field_7 = r5
+L18646:     //     0xcb1e30: stur            w5, [x3, #7]
+L18647:     // 0xcb1e34: r17 = -312
+L18648:     //     0xcb1e34: mov             x17, #-0x138
+L18649:     // 0xcb1e38: ldr             x6, [fp, x17]
+L18650:     // 0xcb1e3c: StoreField: r3->field_1b = r6
+L18651:     //     0xcb1e3c: stur            w6, [x3, #0x1b]
+L18652:     // 0xcb1e40: r17 = -304
+L18653:     //     0xcb1e40: mov             x17, #-0x130
+L18654:     // 0xcb1e44: ldr             x7, [fp, x17]
+L18655:     // 0xcb1e48: StoreField: r3->field_1f = r7
+L18656:     //     0xcb1e48: stur            w7, [x3, #0x1f]
+L18657:     // 0xcb1e4c: r17 = -272
+L18658:     //     0xcb1e4c: mov             x17, #-0x110
+L18659:     // 0xcb1e50: ldr             x1, [fp, x17]
+L18660:     // 0xcb1e54: mov             x2, x3
+L18661:     // 0xcb1e58: r0 = pushToPath()
+L18662:     //     0xcb1e58: bl              #0xca3e80  ; [package:avaz_pictures_grid/src/model/picture_grid_model.dart] PathData::pushToPath
+L18663:     // 0xcb1e5c: r17 = -264
+L18664:     //     0xcb1e5c: mov             x17, #-0x108
+L18665:     // 0xcb1e60: ldr             x2, [fp, x17]
+L18666:     // 0xcb1e64: LoadField: r0 = r2->field_f
+L18667:     //     0xcb1e64: ldur            w0, [x2, #0xf]
+L18668:     // 0xcb1e68: DecompressPointer r0
+L18669:     //     0xcb1e68: add             x0, x0, HEAP, lsl #32
+L18670:     // 0xcb1e6c: LoadField: r1 = r0->field_7
+L18671:     //     0xcb1e6c: ldur            w1, [x0, #7]
+L18672:     // 0xcb1e70: DecompressPointer r1
+L18673:     //     0xcb1e70: add             x1, x1, HEAP, lsl #32
+L18674:     // 0xcb1e74: cmp             w1, NULL
+L18675:     // 0xcb1e78: b.ne            #0xcb1e84
+L18676:     // 0xcb1e7c: r0 = Null
+L18677:     //     0xcb1e7c: mov             x0, NULL
+L18678:     // 0xcb1e80: b               #0xcb1e8c
+L18679:     // 0xcb1e84: LoadField: r0 = r1->field_6b
+L18680:     //     0xcb1e84: ldur            w0, [x1, #0x6b]
+L18681:     // 0xcb1e88: DecompressPointer r0
+L18682:     //     0xcb1e88: add             x0, x0, HEAP, lsl #32
+L18683:     // 0xcb1e8c: cmp             w0, NULL
+L18684:     // 0xcb1e90: b.ne            #0xcb1ee0
+L18685:     // 0xcb1e94: cmp             w1, NULL
+L18686:     // 0xcb1e98: b.ne            #0xcb1ea4
+L18687:     // 0xcb1e9c: r0 = Null
+L18688:     //     0xcb1e9c: mov             x0, NULL
+L18689:     // 0xcb1ea0: b               #0xcb1ebc
+L18690:     // 0xcb1ea4: LoadField: r2 = r1->field_7
+L18691:     //     0xcb1ea4: ldur            x2, [x1, #7]
+L18692:     // 0xcb1ea8: r0 = BoxInt64Instr(r2)
+L18693:     //     0xcb1ea8: sbfiz           x0, x2, #1, #0x1f
+L18694:     //     0xcb1eac: cmp             x2, x0, asr #1
+L18695:     //     0xcb1eb0: b.eq            #0xcb1ebc
+L18696:     //     0xcb1eb4: bl              #0x117bf28  ; AllocateMintSharedWithoutFPURegsStub
+L18697:     //     0xcb1eb8: stur            x2, [x0, #7]
+L18698:     // 0xcb1ebc: cmp             w0, NULL
+L18699:     // 0xcb1ec0: b.eq            #0xcb1ed8
+L18700:     // 0xcb1ec4: r1 = LoadInt32Instr(r0)
+L18701:     //     0xcb1ec4: sbfx            x1, x0, #1, #0x1f
+L18702:     //     0xcb1ec8: tbz             w0, #0, #0xcb1ed0
+L18703:     //     0xcb1ecc: ldur            x1, [x0, #7]
+L18704:     // 0xcb1ed0: mov             x0, x1
+L18705:     // 0xcb1ed4: b               #0xcb1ef0
+L18706:     // 0xcb1ed8: r0 = -1
+L18707:     //     0xcb1ed8: mov             x0, #-1
+L18708:     // 0xcb1edc: b               #0xcb1ef0
+L18709:     // 0xcb1ee0: r1 = LoadInt32Instr(r0)
+L18710:     //     0xcb1ee0: sbfx            x1, x0, #1, #0x1f
+L18711:     //     0xcb1ee4: tbz             w0, #0, #0xcb1eec
+L18712:     //     0xcb1ee8: ldur            x1, [x0, #7]
+L18713:     // 0xcb1eec: mov             x0, x1
+L18714:     // 0xcb1ef0: r17 = -280
+L18715:     //     0xcb1ef0: mov             x17, #-0x118
+L18716:     // 0xcb1ef4: str             x0, [fp, x17]
+L18717:     // 0xcb1ef8: r17 = -272
+L18718:     //     0xcb1ef8: mov             x17, #-0x110
+L18719:     // 0xcb1efc: ldr             x16, [fp, x17]
+L18720:     // 0xcb1f00: str             x16, [SP]
+L18721:     // 0xcb1f04: ldur            x1, [fp, #-0xd8]
+L18722:     // 0xcb1f08: mov             x2, x0
+L18723:     // 0xcb1f0c: r4 = const [0, 0x3, 0x1, 0x2, pathData, 0x2, null]
+L18724:     //     0xcb1f0c: add             x4, PP, #0x17, lsl #12  ; [pp+0x174f0] List(7) [0, 0x3, 0x1, 0x2, "pathData", 0x2, Null]
+L18725:     //     0xcb1f10: ldr             x4, [x4, #0x4f0]
+L18726:     // 0xcb1f14: r0 = _getGridModelFromVocabulary()
+L18727:     //     0xcb1f14: bl              #0x790c64  ; [package:avaz_pictures_grid/src/bloc/picture_grid/picture_grid_bloc.dart] PictureGridBloc::_getGridModelFromVocabulary
+L18728:     // 0xcb1f18: mov             x1, x0
+L18729:     // 0xcb1f1c: r17 = -296
+L18730:     //     0xcb1f1c: mov             x17, #-0x128
+L18731:     // 0xcb1f20: str             x1, [fp, x17]
+L18732:     // 0xcb1f24: r0 = Await()
+L18733:     //     0xcb1f24: bl              #0x6ff788  ; AwaitStub
+L18734:     // 0xcb1f28: r17 = -296
+L18735:     //     0xcb1f28: mov             x17, #-0x128
+L18736:     // 0xcb1f2c: str             x0, [fp, x17]
+L18737:     // 0xcb1f30: r0 = CurrentPictureGridScrollToPosition()
+L18738:     //     0xcb1f30: bl              #0xca3aac  ; AllocateCurrentPictureGridScrollToPositionStub -> CurrentPictureGridScrollToPosition (size=0x2c)
+L18739:     // 0xcb1f34: ArrayStore: r0[0] = rZR  ; List_8
+L18740:     //     0xcb1f34: stur            xzr, [x0, #0x17]
+L18741:     // 0xcb1f38: r3 = false
+L18742:     //     0xcb1f38: add             x3, NULL, #0x30  ; false
+L18743:     // 0xcb1f3c: StoreField: r0->field_23 = r3
+L18744:     //     0xcb1f3c: stur            w3, [x0, #0x23]
+L18745:     // 0xcb1f40: StoreField: r0->field_27 = r3
+L18746:     //     0xcb1f40: stur            w3, [x0, #0x27]
+L18747:     // 0xcb1f44: r17 = -296
+L18748:     //     0xcb1f44: mov             x17, #-0x128
+L18749:     // 0xcb1f48: ldr             x4, [fp, x17]
+L18750:     // 0xcb1f4c: StoreField: r0->field_7 = r4
+L18751:     //     0xcb1f4c: stur            w4, [x0, #7]
+L18752:     // 0xcb1f50: StoreField: r0->field_f = r3
+L18753:     //     0xcb1f50: stur            w3, [x0, #0xf]
+L18754:     // 0xcb1f54: StoreField: r0->field_13 = r3
+L18755:     //     0xcb1f54: stur            w3, [x0, #0x13]
+L18756:     // 0xcb1f58: ldur            x1, [fp, #-0xe8]
+L18757:     // 0xcb1f5c: mov             x2, x0
+L18758:     // 0xcb1f60: r0 = call()
+L18759:     //     0xcb1f60: bl              #0x9a37a8  ; [package:bloc/src/bloc.dart] _Emitter::call
+L18760:     // 0xcb1f64: r2 = "Tapped Category"
+L18761:     //     0xcb1f64: add             x2, PP, #0x19, lsl #12  ; [pp+0x19258] "Tapped Category"
+L18762:     //     0xcb1f68: ldr             x2, [x2, #0x258]
+L18763:     // 0xcb1f6c: b               #0xcb2a28
+L18764:     // 0xcb1f70: ldur            x4, [fp, #-0xd8]
+L18765:     // 0xcb1f74: r17 = -264
+L18766:     //     0xcb1f74: mov             x17, #-0x108
+L18767:     // 0xcb1f78: ldr             x2, [fp, x17]
+L18768:     // 0xcb1f7c: ldur            x0, [fp, #-0x100]
+L18769:     // 0xcb1f80: r3 = false
+L18770:     //     0xcb1f80: add             x3, NULL, #0x30  ; false
+L18771:     // 0xcb1f84: LoadField: r1 = r4->field_13
+L18772:     //     0xcb1f84: ldur            w1, [x4, #0x13]
+L18773:     // 0xcb1f88: DecompressPointer r1
+L18774:     //     0xcb1f88: add             x1, x1, HEAP, lsl #32
+L18775:     // 0xcb1f8c: LoadField: r5 = r1->field_7
+L18776:     //     0xcb1f8c: ldur            w5, [x1, #7]
+L18777:     // 0xcb1f90: DecompressPointer r5
+L18778:     //     0xcb1f90: add             x5, x5, HEAP, lsl #32
+L18779:     // 0xcb1f94: LoadField: r6 = r5->field_1b
+L18780:     //     0xcb1f94: ldur            w6, [x5, #0x1b]
+L18781:     // 0xcb1f98: DecompressPointer r6
+L18782:     //     0xcb1f98: add             x6, x6, HEAP, lsl #32
+L18783:     // 0xcb1f9c: mov             x1, x4
+L18784:     // 0xcb1fa0: r17 = -272
+L18785:     //     0xcb1fa0: mov             x17, #-0x110
+L18786:     // 0xcb1fa4: str             x6, [fp, x17]
+L18787:     // 0xcb1fa8: r0 = shouldDisplayGrammarInPlace()
+L18788:     //     0xcb1fa8: bl              #0xcb4e14  ; [package:avaz_pictures_grid/src/bloc/picture_grid/picture_grid_bloc.dart] PictureGridBloc::shouldDisplayGrammarInPlace
+L18789:     // 0xcb1fac: tbnz            w0, #4, #0xcb2810
+L18790:     // 0xcb1fb0: ldur            x3, [fp, #-0xd8]
+L18791:     // 0xcb1fb4: LoadField: r0 = r3->field_13
+L18792:     //     0xcb1fb4: ldur            w0, [x3, #0x13]
+L18793:     // 0xcb1fb8: DecompressPointer r0
+L18794:     //     0xcb1fb8: add             x0, x0, HEAP, lsl #32
+L18795:     // 0xcb1fbc: r1 = 60
+L18796:     //     0xcb1fbc: mov             x1, #0x3c
+L18797:     // 0xcb1fc0: branchIfSmi(r0, 0xcb1fcc)
+L18798:     //     0xcb1fc0: tbz             w0, #0, #0xcb1fcc
+L18799:     // 0xcb1fc4: r1 = LoadClassIdInstr(r0)
+L18800:     //     0xcb1fc4: ldur            x1, [x0, #-1]
+L18801:     //     0xcb1fc8: ubfx            x1, x1, #0xc, #0x14
+L18802:     // 0xcb1fcc: cmp             x1, #0xf84
+L18803:     // 0xcb1fd0: b.ne            #0xcb247c
+L18804:     // 0xcb1fd4: r17 = -264
+L18805:     //     0xcb1fd4: mov             x17, #-0x108
+L18806:     // 0xcb1fd8: ldr             x4, [fp, x17]
+L18807:     // 0xcb1fdc: LoadField: r0 = r4->field_f
+L18808:     //     0xcb1fdc: ldur            w0, [x4, #0xf]
+L18809:     // 0xcb1fe0: DecompressPointer r0
+L18810:     //     0xcb1fe0: add             x0, x0, HEAP, lsl #32
+L18811:     // 0xcb1fe4: LoadField: r1 = r0->field_7
+L18812:     //     0xcb1fe4: ldur            w1, [x0, #7]
+L18813:     // 0xcb1fe8: DecompressPointer r1
+L18814:     //     0xcb1fe8: add             x1, x1, HEAP, lsl #32
+L18815:     // 0xcb1fec: cmp             w1, NULL
+L18816:     // 0xcb1ff0: b.ne            #0xcb1ffc
+L18817:     // 0xcb1ff4: r0 = Null
+L18818:     //     0xcb1ff4: mov             x0, NULL
+L18819:     // 0xcb1ff8: b               #0xcb2014
+L18820:     // 0xcb1ffc: LoadField: r2 = r1->field_23
+L18821:     //     0xcb1ffc: ldur            x2, [x1, #0x23]
+L18822:     // 0xcb2000: r0 = BoxInt64Instr(r2)
+L18823:     //     0xcb2000: sbfiz           x0, x2, #1, #0x1f
+L18824:     //     0xcb2004: cmp             x2, x0, asr #1
+L18825:     //     0xcb2008: b.eq            #0xcb2014
+L18826:     //     0xcb200c: bl              #0x117bf28  ; AllocateMintSharedWithoutFPURegsStub
+L18827:     //     0xcb2010: stur            x2, [x0, #7]
+L18828:     // 0xcb2014: cmp             w0, NULL
+L18829:     // 0xcb2018: b.eq            #0xcb2030
+L18830:     // 0xcb201c: r1 = LoadInt32Instr(r0)
+L18831:     //     0xcb201c: sbfx            x1, x0, #1, #0x1f
+L18832:     //     0xcb2020: tbz             w0, #0, #0xcb2028
+L18833:     //     0xcb2024: ldur            x1, [x0, #7]
+L18834:     // 0xcb2028: mov             x0, x1
+L18835:     // 0xcb202c: b               #0xcb2034
+L18836:     // 0xcb2030: r0 = -1
+L18837:     //     0xcb2030: mov             x0, #-1
+L18838:     // 0xcb2034: mov             x1, x3
+L18839:     // 0xcb2038: ldur            x2, [fp, #-0xf8]
+L18840:     // 0xcb203c: r17 = -280
+L18841:     //     0xcb203c: mov             x17, #-0x118
+L18842:     // 0xcb2040: str             x0, [fp, x17]
+L18843:     // 0xcb2044: r0 = performActionsForVocabularyItem()
+L18844:     //     0xcb2044: bl              #0xcb4cdc  ; [package:avaz_pictures_grid/src/bloc/picture_grid/picture_grid_bloc.dart] PictureGridBloc::performActionsForVocabularyItem
+L18845:     // 0xcb2048: tbz             w0, #4, #0xcb2470
+L18846:     // 0xcb204c: ldur            x1, [fp, #-0xd8]
+L18847:     // 0xcb2050: LoadField: r0 = r1->field_13
+L18848:     //     0xcb2050: ldur            w0, [x1, #0x13]
+L18849:     // 0xcb2054: DecompressPointer r0
+L18850:     //     0xcb2054: add             x0, x0, HEAP, lsl #32
+L18851:     // 0xcb2058: LoadField: r2 = r0->field_7
+L18852:     //     0xcb2058: ldur            w2, [x0, #7]
+L18853:     // 0xcb205c: DecompressPointer r2
+L18854:     //     0xcb205c: add             x2, x2, HEAP, lsl #32
+L18855:     // 0xcb2060: LoadField: r0 = r2->field_33
+L18856:     //     0xcb2060: ldur            w0, [x2, #0x33]
+L18857:     // 0xcb2064: DecompressPointer r0
+L18858:     //     0xcb2064: add             x0, x0, HEAP, lsl #32
+L18859:     // 0xcb2068: LoadField: r3 = r0->field_1b
+L18860:     //     0xcb2068: ldur            w3, [x0, #0x1b]
+L18861:     // 0xcb206c: DecompressPointer r3
+L18862:     //     0xcb206c: add             x3, x3, HEAP, lsl #32
+L18863:     // 0xcb2070: tbnz            w3, #4, #0xcb2094
+L18864:     // 0xcb2074: r0 = HomeButtonTapped()
+L18865:     //     0xcb2074: bl              #0xadd324  ; AllocateHomeButtonTappedStub -> HomeButtonTapped (size=0xc)
+L18866:     // 0xcb2078: mov             x1, x0
+L18867:     // 0xcb207c: r0 = true
+L18868:     //     0xcb207c: add             x0, NULL, #0x20  ; true
+L18869:     // 0xcb2080: StoreField: r1->field_7 = r0
+L18870:     //     0xcb2080: stur            w0, [x1, #7]
+L18871:     // 0xcb2084: mov             x2, x1
+L18872:     // 0xcb2088: ldur            x1, [fp, #-0xd8]
+L18873:     // 0xcb208c: r0 = add()
+L18874:     //     0xcb208c: bl              #0x7cbf24  ; [package:bloc/src/bloc.dart] Bloc::add
+L18875:     // 0xcb2090: b               #0xcb2470
+L18876:     // 0xcb2094: LoadField: r0 = r2->field_57
+L18877:     //     0xcb2094: ldur            w0, [x2, #0x57]
+L18878:     // 0xcb2098: DecompressPointer r0
+L18879:     //     0xcb2098: add             x0, x0, HEAP, lsl #32
+L18880:     // 0xcb209c: cmp             w0, NULL
+L18881:     // 0xcb20a0: b.ne            #0xcb20ac
+L18882:     // 0xcb20a4: r0 = Null
+L18883:     //     0xcb20a4: mov             x0, NULL
+L18884:     // 0xcb20a8: b               #0xcb20f4
+L18885:     // 0xcb20ac: LoadField: r1 = r0->field_7
+L18886:     //     0xcb20ac: ldur            w1, [x0, #7]
+L18887:     // 0xcb20b0: DecompressPointer r1
+L18888:     //     0xcb20b0: add             x1, x1, HEAP, lsl #32
+L18889:     // 0xcb20b4: cmp             w1, NULL
+L18890:     // 0xcb20b8: b.ne            #0xcb20c4
+L18891:     // 0xcb20bc: r0 = Null
+L18892:     //     0xcb20bc: mov             x0, NULL
+L18893:     // 0xcb20c0: b               #0xcb20f4
+L18894:     // 0xcb20c4: LoadField: r0 = r1->field_6f
+L18895:     //     0xcb20c4: ldur            w0, [x1, #0x6f]
+L18896:     // 0xcb20c8: DecompressPointer r0
+L18897:     //     0xcb20c8: add             x0, x0, HEAP, lsl #32
+L18898:     // 0xcb20cc: ldr             x16, [THR, #0x90]  ; THR::object_sentinel
+L18899:     // 0xcb20d0: cmp             w0, w16
+L18900:     // 0xcb20d4: b.eq            #0xcb2acc
+L18901:     // 0xcb20d8: cmp             w0, NULL
+L18902:     // 0xcb20dc: b.ne            #0xcb20e8
+L18903:     // 0xcb20e0: r0 = Null
+L18904:     //     0xcb20e0: mov             x0, NULL
+L18905:     // 0xcb20e4: b               #0xcb20f4
+L18906:     // 0xcb20e8: LoadField: r1 = r0->field_2b
+L18907:     //     0xcb20e8: ldur            w1, [x0, #0x2b]
+L18908:     // 0xcb20ec: DecompressPointer r1
+L18909:     //     0xcb20ec: add             x1, x1, HEAP, lsl #32
+L18910:     // 0xcb20f0: mov             x0, x1
+L18911:     // 0xcb20f4: cmp             w0, NULL
+L18912:     // 0xcb20f8: b.ne            #0xcb2110
+L18913:     // 0xcb20fc: ldur            x3, [fp, #-0xd8]
+L18914:     // 0xcb2100: r17 = -264
+L18915:     //     0xcb2100: mov             x17, #-0x108
+L18916:     // 0xcb2104: ldr             x0, [fp, x17]
+L18917:     // 0xcb2108: r4 = false
+L18918:     //     0xcb2108: add             x4, NULL, #0x30  ; false
+L18919:     // 0xcb210c: b               #0xcb2344
+L18920:     // 0xcb2110: tbnz            w0, #4, #0xcb2334
+L18921:     // 0xcb2114: LoadField: r0 = r2->field_1b
+L18922:     //     0xcb2114: ldur            w0, [x2, #0x1b]
+L18923:     // 0xcb2118: DecompressPointer r0
+L18924:     //     0xcb2118: add             x0, x0, HEAP, lsl #32
+L18925:     // 0xcb211c: mov             x1, x0
+L18926:     // 0xcb2120: r17 = -296
+L18927:     //     0xcb2120: mov             x17, #-0x128
+L18928:     // 0xcb2124: str             x0, [fp, x17]
+L18929:     // 0xcb2128: r0 = isInFavoriteView()
+L18930:     //     0xcb2128: bl              #0xcb170c  ; [package:avaz_pictures_grid/src/model/picture_grid_model.dart] PathData::isInFavoriteView
+L18931:     // 0xcb212c: tbnz            w0, #4, #0xcb218c
+L18932:     // 0xcb2130: r17 = -296
+L18933:     //     0xcb2130: mov             x17, #-0x128
+L18934:     // 0xcb2134: ldr             x0, [fp, x17]
+L18935:     // 0xcb2138: LoadField: r3 = r0->field_f
+L18936:     //     0xcb2138: ldur            w3, [x0, #0xf]
+L18937:     // 0xcb213c: DecompressPointer r3
+L18938:     //     0xcb213c: add             x3, x3, HEAP, lsl #32
+L18939:     // 0xcb2140: r17 = -304
+L18940:     //     0xcb2140: mov             x17, #-0x130
+L18941:     // 0xcb2144: str             x3, [fp, x17]
+L18942:     // 0xcb2148: r1 = <PathItem>
+L18943:     //     0xcb2148: add             x1, PP, #0x17, lsl #12  ; [pp+0x17500] TypeArguments: <PathItem>
+L18944:     //     0xcb214c: ldr             x1, [x1, #0x500]
+L18945:     // 0xcb2150: r2 = 0
+L18946:     //     0xcb2150: mov             x2, #0
+L18947:     // 0xcb2154: r0 = _GrowableList()
+L18948:     //     0xcb2154: bl              #0x6d7320  ; [dart:core] _GrowableList::_GrowableList
+L18949:     // 0xcb2158: r17 = -312
+L18950:     //     0xcb2158: mov             x17, #-0x138
+L18951:     // 0xcb215c: str             x0, [fp, x17]
+L18952:     // 0xcb2160: str             x0, [SP]
+L18953:     // 0xcb2164: r17 = -296
+L18954:     //     0xcb2164: mov             x17, #-0x128
+L18955:     // 0xcb2168: ldr             x2, [fp, x17]
+L18956:     // 0xcb216c: r17 = -304
+L18957:     //     0xcb216c: mov             x17, #-0x130
+L18958:     // 0xcb2170: ldr             x3, [fp, x17]
+L18959:     // 0xcb2174: r1 = Null
+L18960:     //     0xcb2174: mov             x1, NULL
+L18961:     // 0xcb2178: r4 = const [0, 0x4, 0x1, 0x3, pathBeforeFavoriteView, 0x3, null]
+L18962:     //     0xcb2178: add             x4, PP, #0x19, lsl #12  ; [pp+0x19208] List(7) [0, 0x4, 0x1, 0x3, "pathBeforeFavoriteView", 0x3, Null]
+L18963:     //     0xcb217c: ldr             x4, [x4, #0x208]
+L18964:     // 0xcb2180: r0 = PathData.from()
+L18965:     //     0xcb2180: bl              #0xcaac14  ; [package:avaz_pictures_grid/src/model/picture_grid_model.dart] PathData::PathData.from
+L18966:     // 0xcb2184: mov             x4, x0
+L18967:     // 0xcb2188: b               #0xcb21bc
+L18968:     // 0xcb218c: r17 = -296
+L18969:     //     0xcb218c: mov             x17, #-0x128
+L18970:     // 0xcb2190: ldr             x0, [fp, x17]
+L18971:     // 0xcb2194: LoadField: r1 = r0->field_7
+L18972:     //     0xcb2194: ldur            w1, [x0, #7]
+L18973:     // 0xcb2198: DecompressPointer r1
+L18974:     //     0xcb2198: add             x1, x1, HEAP, lsl #32
+L18975:     // 0xcb219c: LoadField: r2 = r1->field_b
+L18976:     //     0xcb219c: ldur            w2, [x1, #0xb]
+L18977:     // 0xcb21a0: r1 = LoadInt32Instr(r2)
+L18978:     //     0xcb21a0: sbfx            x1, x2, #1, #0x1f
+L18979:     // 0xcb21a4: cmp             x1, #1
+L18980:     // 0xcb21a8: b.le            #0xcb21b4
+L18981:     // 0xcb21ac: mov             x1, x0
+L18982:     // 0xcb21b0: r0 = popLastItem()
+L18983:     //     0xcb21b0: bl              #0xcb16a8  ; [package:avaz_pictures_grid/src/model/picture_grid_model.dart] PathData::popLastItem
+L18984:     // 0xcb21b4: r17 = -296
+L18985:     //     0xcb21b4: mov             x17, #-0x128
+L18986:     // 0xcb21b8: ldr             x4, [fp, x17]
+L18987:     // 0xcb21bc: ldur            x0, [fp, #-0xd8]
+L18988:     // 0xcb21c0: r17 = -264
+L18989:     //     0xcb21c0: mov             x17, #-0x108
+L18990:     // 0xcb21c4: ldr             x3, [fp, x17]
+L18991:     // 0xcb21c8: r17 = -296
+L18992:     //     0xcb21c8: mov             x17, #-0x128
+L18993:     // 0xcb21cc: str             x4, [fp, x17]
+L18994:     // 0xcb21d0: LoadField: r1 = r0->field_13
+L18995:     //     0xcb21d0: ldur            w1, [x0, #0x13]
+L18996:     // 0xcb21d4: DecompressPointer r1
+L18997:     //     0xcb21d4: add             x1, x1, HEAP, lsl #32
+L18998:     // 0xcb21d8: LoadField: r2 = r1->field_7
+L18999:     //     0xcb21d8: ldur            w2, [x1, #7]
+L19000:     // 0xcb21dc: DecompressPointer r2
+L19001:     //     0xcb21dc: add             x2, x2, HEAP, lsl #32
+L19002:     // 0xcb21e0: str             x4, [SP]
+L19003:     // 0xcb21e4: r1 = Null
+L19004:     //     0xcb21e4: mov             x1, NULL
+L19005:     // 0xcb21e8: r4 = const [0, 0x3, 0x1, 0x2, pathData, 0x2, null]
+L19006:     //     0xcb21e8: add             x4, PP, #0x17, lsl #12  ; [pp+0x174f0] List(7) [0, 0x3, 0x1, 0x2, "pathData", 0x2, Null]
+L19007:     //     0xcb21ec: ldr             x4, [x4, #0x4f0]
+L19008:     // 0xcb21f0: r0 = PictureGridModel.from()
+L19009:     //     0xcb21f0: bl              #0x78f3cc  ; [package:avaz_pictures_grid/src/model/picture_grid_model.dart] PictureGridModel::PictureGridModel.from
+L19010:     // 0xcb21f4: r17 = -304
+L19011:     //     0xcb21f4: mov             x17, #-0x130
+L19012:     // 0xcb21f8: str             x0, [fp, x17]
+L19013:     // 0xcb21fc: LoadField: r1 = r0->field_1b
+L19014:     //     0xcb21fc: ldur            w1, [x0, #0x1b]
+L19015:     // 0xcb2200: DecompressPointer r1
+L19016:     //     0xcb2200: add             x1, x1, HEAP, lsl #32
+L19017:     // 0xcb2204: r0 = getCurrentParentId()
+L19018:     //     0xcb2204: bl              #0xc61954  ; [package:avaz_pictures_grid/src/model/picture_grid_model.dart] PathData::getCurrentParentId
+L19019:     // 0xcb2208: r17 = -304
+L19020:     //     0xcb2208: mov             x17, #-0x130
+L19021:     // 0xcb220c: ldr             x16, [fp, x17]
+L19022:     // 0xcb2210: str             x16, [SP]
+L19023:     // 0xcb2214: ldur            x1, [fp, #-0xd8]
+L19024:     // 0xcb2218: mov             x2, x0
+L19025:     // 0xcb221c: r4 = const [0, 0x3, 0x1, 0x2, copyFromModel, 0x2, null]
+L19026:     //     0xcb221c: add             x4, PP, #0x19, lsl #12  ; [pp+0x19218] List(7) [0, 0x3, 0x1, 0x2, "copyFromModel", 0x2, Null]
+L19027:     //     0xcb2220: ldr             x4, [x4, #0x218]
+L19028:     // 0xcb2224: r0 = _getGridModelFromVocabulary()
+L19029:     //     0xcb2224: bl              #0x790c64  ; [package:avaz_pictures_grid/src/bloc/picture_grid/picture_grid_bloc.dart] PictureGridBloc::_getGridModelFromVocabulary
+L19030:     // 0xcb2228: mov             x1, x0
+L19031:     // 0xcb222c: r17 = -312
+L19032:     //     0xcb222c: mov             x17, #-0x138
+L19033:     // 0xcb2230: str             x1, [fp, x17]
+L19034:     // 0xcb2234: r0 = Await()
+L19035:     //     0xcb2234: bl              #0x6ff788  ; AwaitStub
+L19036:     // 0xcb2238: mov             x2, x0
+L19037:     // 0xcb223c: r17 = -264
+L19038:     //     0xcb223c: mov             x17, #-0x108
+L19039:     // 0xcb2240: ldr             x0, [fp, x17]
+L19040:     // 0xcb2244: LoadField: r1 = r0->field_f
+L19041:     //     0xcb2244: ldur            w1, [x0, #0xf]
+L19042:     // 0xcb2248: DecompressPointer r1
+L19043:     //     0xcb2248: add             x1, x1, HEAP, lsl #32
+L19044:     // 0xcb224c: LoadField: r0 = r1->field_7
+L19045:     //     0xcb224c: ldur            w0, [x1, #7]
+L19046:     // 0xcb2250: DecompressPointer r0
+L19047:     //     0xcb2250: add             x0, x0, HEAP, lsl #32
+L19048:     // 0xcb2254: cmp             w0, NULL
+L19049:     // 0xcb2258: b.ne            #0xcb2264
+L19050:     // 0xcb225c: r0 = Null
+L19051:     //     0xcb225c: mov             x0, NULL
+L19052:     // 0xcb2260: b               #0xcb227c
+L19053:     // 0xcb2264: LoadField: r3 = r0->field_7
+L19054:     //     0xcb2264: ldur            x3, [x0, #7]
+L19055:     // 0xcb2268: r0 = BoxInt64Instr(r3)
+L19056:     //     0xcb2268: sbfiz           x0, x3, #1, #0x1f
+L19057:     //     0xcb226c: cmp             x3, x0, asr #1
+L19058:     //     0xcb2270: b.eq            #0xcb227c
+L19059:     //     0xcb2274: bl              #0x117bf28  ; AllocateMintSharedWithoutFPURegsStub
+L19060:     //     0xcb2278: stur            x3, [x0, #7]
+L19061:     // 0xcb227c: cmp             w0, NULL
+L19062:     // 0xcb2280: b.eq            #0xcb2298
+L19063:     // 0xcb2284: r1 = LoadInt32Instr(r0)
+L19064:     //     0xcb2284: sbfx            x1, x0, #1, #0x1f
+L19065:     //     0xcb2288: tbz             w0, #0, #0xcb2290
+L19066:     //     0xcb228c: ldur            x1, [x0, #7]
+L19067:     // 0xcb2290: mov             x0, x1
+L19068:     // 0xcb2294: b               #0xcb229c
+L19069:     // 0xcb2298: r0 = -1
+L19070:     //     0xcb2298: mov             x0, #-1
+L19071:     // 0xcb229c: ldur            x3, [fp, #-0xd8]
+L19072:     // 0xcb22a0: LoadField: r1 = r3->field_13
+L19073:     //     0xcb22a0: ldur            w1, [x3, #0x13]
+L19074:     // 0xcb22a4: DecompressPointer r1
+L19075:     //     0xcb22a4: add             x1, x1, HEAP, lsl #32
+L19076:     // 0xcb22a8: LoadField: r3 = r1->field_7
+L19077:     //     0xcb22a8: ldur            w3, [x1, #7]
+L19078:     // 0xcb22ac: DecompressPointer r3
+L19079:     //     0xcb22ac: add             x3, x3, HEAP, lsl #32
+L19080:     // 0xcb22b0: LoadField: r1 = r3->field_3b
+L19081:     //     0xcb22b0: ldur            x1, [x3, #0x3b]
+L19082:     // 0xcb22b4: cmp             x0, x1
+L19083:     // 0xcb22b8: b.ne            #0xcb22c4
+L19084:     // 0xcb22bc: r3 = -4
+L19085:     //     0xcb22bc: mov             x3, #-4
+L19086:     // 0xcb22c0: b               #0xcb22c8
+L19087:     // 0xcb22c4: mov             x3, x1
+L19088:     // 0xcb22c8: r17 = -288
+L19089:     //     0xcb22c8: mov             x17, #-0x120
+L19090:     // 0xcb22cc: str             x3, [fp, x17]
+L19091:     // 0xcb22d0: r0 = BoxInt64Instr(r3)
+L19092:     //     0xcb22d0: sbfiz           x0, x3, #1, #0x1f
+L19093:     //     0xcb22d4: cmp             x3, x0, asr #1
+L19094:     //     0xcb22d8: b.eq            #0xcb22e4
+L19095:     //     0xcb22dc: bl              #0x117bf28  ; AllocateMintSharedWithoutFPURegsStub
+L19096:     //     0xcb22e0: stur            x3, [x0, #7]
+L19097:     // 0xcb22e4: str             x0, [SP]
+L19098:     // 0xcb22e8: r1 = Null
+L19099:     //     0xcb22e8: mov             x1, NULL
+L19100:     // 0xcb22ec: r4 = const [0, 0x3, 0x1, 0x2, searchedItemIdentifier, 0x2, null]
+L19101:     //     0xcb22ec: add             x4, PP, #0x17, lsl #12  ; [pp+0x17ef0] List(7) [0, 0x3, 0x1, 0x2, "searchedItemIdentifier", 0x2, Null]
+L19102:     //     0xcb22f0: ldr             x4, [x4, #0xef0]
+L19103:     // 0xcb22f4: r0 = PictureGridModel.from()
+L19104:     //     0xcb22f4: bl              #0x78f3cc  ; [package:avaz_pictures_grid/src/model/picture_grid_model.dart] PictureGridModel::PictureGridModel.from
+L19105:     // 0xcb22f8: r17 = -296
+L19106:     //     0xcb22f8: mov             x17, #-0x128
+L19107:     // 0xcb22fc: str             x0, [fp, x17]
+L19108:     // 0xcb2300: r0 = CurrentPictureGrid()
+L19109:     //     0xcb2300: bl              #0xcb7300  ; AllocateCurrentPictureGridStub -> CurrentPictureGrid (size=0x24)
+L19110:     // 0xcb2304: r4 = false
+L19111:     //     0xcb2304: add             x4, NULL, #0x30  ; false
+L19112:     // 0xcb2308: ArrayStore: r0[0] = r4  ; List_4
+L19113:     //     0xcb2308: stur            w4, [x0, #0x17]
+L19114:     // 0xcb230c: StoreField: r0->field_1f = r4
+L19115:     //     0xcb230c: stur            w4, [x0, #0x1f]
+L19116:     // 0xcb2310: r17 = -296
+L19117:     //     0xcb2310: mov             x17, #-0x128
+L19118:     // 0xcb2314: ldr             x3, [fp, x17]
+L19119:     // 0xcb2318: StoreField: r0->field_7 = r3
+L19120:     //     0xcb2318: stur            w3, [x0, #7]
+L19121:     // 0xcb231c: StoreField: r0->field_f = r4
+L19122:     //     0xcb231c: stur            w4, [x0, #0xf]
+L19123:     // 0xcb2320: StoreField: r0->field_13 = r4
+L19124:     //     0xcb2320: stur            w4, [x0, #0x13]
+L19125:     // 0xcb2324: ldur            x1, [fp, #-0xe8]
+L19126:     // 0xcb2328: mov             x2, x0
+L19127:     // 0xcb232c: r0 = call()
+L19128:     //     0xcb232c: bl              #0x9a37a8  ; [package:bloc/src/bloc.dart] _Emitter::call
+L19129:     // 0xcb2330: b               #0xcb2470
+L19130:     // 0xcb2334: ldur            x3, [fp, #-0xd8]
+L19131:     // 0xcb2338: r17 = -264
+L19132:     //     0xcb2338: mov             x17, #-0x108
+L19133:     // 0xcb233c: ldr             x0, [fp, x17]
+L19134:     // 0xcb2340: r4 = false
+L19135:     //     0xcb2340: add             x4, NULL, #0x30  ; false
+L19136:     // 0xcb2344: r17 = -272
+L19137:     //     0xcb2344: mov             x17, #-0x110
+L19138:     // 0xcb2348: ldr             x16, [fp, x17]
+L19139:     // 0xcb234c: str             x16, [SP]
+L19140:     // 0xcb2350: mov             x1, x3
+L19141:     // 0xcb2354: r17 = -280
+L19142:     //     0xcb2354: mov             x17, #-0x118
+L19143:     // 0xcb2358: ldr             x2, [fp, x17]
+L19144:     // 0xcb235c: r4 = const [0, 0x3, 0x1, 0x2, pathData, 0x2, null]
+L19145:     //     0xcb235c: add             x4, PP, #0x17, lsl #12  ; [pp+0x174f0] List(7) [0, 0x3, 0x1, 0x2, "pathData", 0x2, Null]
+L19146:     //     0xcb2360: ldr             x4, [x4, #0x4f0]
+L19147:     // 0xcb2364: r0 = _getGridModelFromVocabulary()
+L19148:     //     0xcb2364: bl              #0x790c64  ; [package:avaz_pictures_grid/src/bloc/picture_grid/picture_grid_bloc.dart] PictureGridBloc::_getGridModelFromVocabulary
+L19149:     // 0xcb2368: mov             x1, x0
+L19150:     // 0xcb236c: r17 = -296
+L19151:     //     0xcb236c: mov             x17, #-0x128
+L19152:     // 0xcb2370: str             x1, [fp, x17]
+L19153:     // 0xcb2374: r0 = Await()
+L19154:     //     0xcb2374: bl              #0x6ff788  ; AwaitStub
+L19155:     // 0xcb2378: mov             x2, x0
+L19156:     // 0xcb237c: r17 = -264
+L19157:     //     0xcb237c: mov             x17, #-0x108
+L19158:     // 0xcb2380: ldr             x4, [fp, x17]
+L19159:     // 0xcb2384: LoadField: r0 = r4->field_f
+L19160:     //     0xcb2384: ldur            w0, [x4, #0xf]
+L19161:     // 0xcb2388: DecompressPointer r0
+L19162:     //     0xcb2388: add             x0, x0, HEAP, lsl #32
+L19163:     // 0xcb238c: LoadField: r1 = r0->field_7
+L19164:     //     0xcb238c: ldur            w1, [x0, #7]
+L19165:     // 0xcb2390: DecompressPointer r1
+L19166:     //     0xcb2390: add             x1, x1, HEAP, lsl #32
+L19167:     // 0xcb2394: cmp             w1, NULL
+L19168:     // 0xcb2398: b.ne            #0xcb23a4
+L19169:     // 0xcb239c: r0 = Null
+L19170:     //     0xcb239c: mov             x0, NULL
+L19171:     // 0xcb23a0: b               #0xcb23bc
+L19172:     // 0xcb23a4: LoadField: r3 = r1->field_7
+L19173:     //     0xcb23a4: ldur            x3, [x1, #7]
+L19174:     // 0xcb23a8: r0 = BoxInt64Instr(r3)
+L19175:     //     0xcb23a8: sbfiz           x0, x3, #1, #0x1f
+L19176:     //     0xcb23ac: cmp             x3, x0, asr #1
+L19177:     //     0xcb23b0: b.eq            #0xcb23bc
+L19178:     //     0xcb23b4: bl              #0x117bf28  ; AllocateMintSharedWithoutFPURegsStub
+L19179:     //     0xcb23b8: stur            x3, [x0, #7]
+L19180:     // 0xcb23bc: cmp             w0, NULL
+L19181:     // 0xcb23c0: b.eq            #0xcb23d8
+L19182:     // 0xcb23c4: r1 = LoadInt32Instr(r0)
+L19183:     //     0xcb23c4: sbfx            x1, x0, #1, #0x1f
+L19184:     //     0xcb23c8: tbz             w0, #0, #0xcb23d0
+L19185:     //     0xcb23cc: ldur            x1, [x0, #7]
+L19186:     // 0xcb23d0: mov             x0, x1
+L19187:     // 0xcb23d4: b               #0xcb23dc
+L19188:     // 0xcb23d8: r0 = -1
+L19189:     //     0xcb23d8: mov             x0, #-1
+L19190:     // 0xcb23dc: ldur            x6, [fp, #-0xd8]
+L19191:     // 0xcb23e0: LoadField: r1 = r6->field_13
+L19192:     //     0xcb23e0: ldur            w1, [x6, #0x13]
+L19193:     // 0xcb23e4: DecompressPointer r1
+L19194:     //     0xcb23e4: add             x1, x1, HEAP, lsl #32
+L19195:     // 0xcb23e8: LoadField: r3 = r1->field_7
+L19196:     //     0xcb23e8: ldur            w3, [x1, #7]
+L19197:     // 0xcb23ec: DecompressPointer r3
+L19198:     //     0xcb23ec: add             x3, x3, HEAP, lsl #32
+L19199:     // 0xcb23f0: LoadField: r1 = r3->field_3b
+L19200:     //     0xcb23f0: ldur            x1, [x3, #0x3b]
+L19201:     // 0xcb23f4: cmp             x0, x1
+L19202:     // 0xcb23f8: b.ne            #0xcb2404
+L19203:     // 0xcb23fc: r3 = -4
+L19204:     //     0xcb23fc: mov             x3, #-4
+L19205:     // 0xcb2400: b               #0xcb2408
+L19206:     // 0xcb2404: mov             x3, x1
+L19207:     // 0xcb2408: r17 = -280
+L19208:     //     0xcb2408: mov             x17, #-0x118
+L19209:     // 0xcb240c: str             x3, [fp, x17]
+L19210:     // 0xcb2410: r0 = BoxInt64Instr(r3)
+L19211:     //     0xcb2410: sbfiz           x0, x3, #1, #0x1f
+L19212:     //     0xcb2414: cmp             x3, x0, asr #1
+L19213:     //     0xcb2418: b.eq            #0xcb2424
+L19214:     //     0xcb241c: bl              #0x117bf28  ; AllocateMintSharedWithoutFPURegsStub
+L19215:     //     0xcb2420: stur            x3, [x0, #7]
+L19216:     // 0xcb2424: str             x0, [SP]
+L19217:     // 0xcb2428: r1 = Null
+L19218:     //     0xcb2428: mov             x1, NULL
+L19219:     // 0xcb242c: r4 = const [0, 0x3, 0x1, 0x2, searchedItemIdentifier, 0x2, null]
+L19220:     //     0xcb242c: add             x4, PP, #0x17, lsl #12  ; [pp+0x17ef0] List(7) [0, 0x3, 0x1, 0x2, "searchedItemIdentifier", 0x2, Null]
+L19221:     //     0xcb2430: ldr             x4, [x4, #0xef0]
+L19222:     // 0xcb2434: r0 = PictureGridModel.from()
+L19223:     //     0xcb2434: bl              #0x78f3cc  ; [package:avaz_pictures_grid/src/model/picture_grid_model.dart] PictureGridModel::PictureGridModel.from
+L19224:     // 0xcb2438: r17 = -296
+L19225:     //     0xcb2438: mov             x17, #-0x128
+L19226:     // 0xcb243c: str             x0, [fp, x17]
+L19227:     // 0xcb2440: r0 = CurrentPictureGrid()
+L19228:     //     0xcb2440: bl              #0xcb7300  ; AllocateCurrentPictureGridStub -> CurrentPictureGrid (size=0x24)
+L19229:     // 0xcb2444: r7 = false
+L19230:     //     0xcb2444: add             x7, NULL, #0x30  ; false
+L19231:     // 0xcb2448: ArrayStore: r0[0] = r7  ; List_4
+L19232:     //     0xcb2448: stur            w7, [x0, #0x17]
+L19233:     // 0xcb244c: StoreField: r0->field_1f = r7
+L19234:     //     0xcb244c: stur            w7, [x0, #0x1f]
+L19235:     // 0xcb2450: r17 = -296
+L19236:     //     0xcb2450: mov             x17, #-0x128
+L19237:     // 0xcb2454: ldr             x3, [fp, x17]
+L19238:     // 0xcb2458: StoreField: r0->field_7 = r3
+L19239:     //     0xcb2458: stur            w3, [x0, #7]
+L19240:     // 0xcb245c: StoreField: r0->field_f = r7
+L19241:     //     0xcb245c: stur            w7, [x0, #0xf]
+L19242:     // 0xcb2460: StoreField: r0->field_13 = r7
+L19243:     //     0xcb2460: stur            w7, [x0, #0x13]
+L19244:     // 0xcb2464: ldur            x1, [fp, #-0xe8]
+L19245:     // 0xcb2468: mov             x2, x0
+L19246:     // 0xcb246c: r0 = call()
+L19247:     //     0xcb246c: bl              #0x9a37a8  ; [package:bloc/src/bloc.dart] _Emitter::call
+L19248:     // 0xcb2470: r0 = "Tapped Morph Word"
+L19249:     //     0xcb2470: add             x0, PP, #0x19, lsl #12  ; [pp+0x19260] "Tapped Morph Word"
+L19250:     //     0xcb2474: ldr             x0, [x0, #0x260]
+L19251:     // 0xcb2478: b               #0xcb2a24
+L19252:     // 0xcb247c: mov             x6, x3
+L19253:     // 0xcb2480: ldur            x8, [fp, #-0xe0]
+L19254:     // 0xcb2484: r17 = -264
+L19255:     //     0xcb2484: mov             x17, #-0x108
+L19256:     // 0xcb2488: ldr             x4, [fp, x17]
+L19257:     // 0xcb248c: r7 = false
+L19258:     //     0xcb248c: add             x7, NULL, #0x30  ; false
+L19259:     // 0xcb2490: LoadField: r9 = r0->field_7
+L19260:     //     0xcb2490: ldur            w9, [x0, #7]
+L19261:     // 0xcb2494: DecompressPointer r9
+L19262:     //     0xcb2494: add             x9, x9, HEAP, lsl #32
+L19263:     // 0xcb2498: r17 = -296
+L19264:     //     0xcb2498: mov             x17, #-0x128
+L19265:     // 0xcb249c: str             x9, [fp, x17]
+L19266:     // 0xcb24a0: LoadField: r0 = r8->field_13
+L19267:     //     0xcb24a0: ldur            x0, [x8, #0x13]
+L19268:     // 0xcb24a4: mov             x1, x6
+L19269:     // 0xcb24a8: mov             x2, x9
+L19270:     // 0xcb24ac: ldur            x3, [fp, #-0x100]
+L19271:     // 0xcb24b0: mov             x5, x0
+L19272:     // 0xcb24b4: r17 = -280
+L19273:     //     0xcb24b4: mov             x17, #-0x118
+L19274:     // 0xcb24b8: str             x0, [fp, x17]
+L19275:     // 0xcb24bc: r0 = getProcessedGridModel()
+L19276:     //     0xcb24bc: bl              #0xcb2afc  ; [package:avaz_pictures_grid/src/bloc/picture_grid/picture_grid_bloc.dart] PictureGridBloc::getProcessedGridModel
+L19277:     // 0xcb24c0: mov             x1, x0
+L19278:     // 0xcb24c4: r17 = -304
+L19279:     //     0xcb24c4: mov             x17, #-0x130
+L19280:     // 0xcb24c8: str             x1, [fp, x17]
+L19281:     // 0xcb24cc: r0 = Await()
+L19282:     //     0xcb24cc: bl              #0x6ff788  ; AwaitStub
+L19283:     // 0xcb24d0: mov             x2, x0
+L19284:     // 0xcb24d4: r17 = -264
+L19285:     //     0xcb24d4: mov             x17, #-0x108
+L19286:     // 0xcb24d8: ldr             x0, [fp, x17]
+L19287:     // 0xcb24dc: r17 = -304
+L19288:     //     0xcb24dc: mov             x17, #-0x130
+L19289:     // 0xcb24e0: str             x2, [fp, x17]
+L19290:     // 0xcb24e4: LoadField: r1 = r0->field_f
+L19291:     //     0xcb24e4: ldur            w1, [x0, #0xf]
+L19292:     // 0xcb24e8: DecompressPointer r1
+L19293:     //     0xcb24e8: add             x1, x1, HEAP, lsl #32
+L19294:     // 0xcb24ec: r0 = itemType()
+L19295:     //     0xcb24ec: bl              #0x718780  ; [package:avaz_vocabulary/src/model/vocabulary/vocabulary_item.dart] VocabularyItem::itemType
+L19296:     // 0xcb24f0: r16 = Instance_VocabularyItemType
+L19297:     //     0xcb24f0: add             x16, PP, #0x17, lsl #12  ; [pp+0x17cc0] Obj!VocabularyItemType@fb5231
+L19298:     //     0xcb24f4: ldr             x16, [x16, #0xcc0]
+L19299:     // 0xcb24f8: cmp             w0, w16
+L19300:     // 0xcb24fc: b.ne            #0xcb2510
+L19301:     // 0xcb2500: r3 = "Tapped Morph Root Word"
+L19302:     //     0xcb2500: add             x3, PP, #0x19, lsl #12  ; [pp+0x19268] "Tapped Morph Root Word"
+L19303:     //     0xcb2504: ldr             x3, [x3, #0x268]
+L19304:     // 0xcb2508: r0 = true
+L19305:     //     0xcb2508: add             x0, NULL, #0x20  ; true
+L19306:     // 0xcb250c: b               #0xcb25f8
+L19307:     // 0xcb2510: r17 = -304
+L19308:     //     0xcb2510: mov             x17, #-0x130
+L19309:     // 0xcb2514: ldr             x0, [fp, x17]
+L19310:     // 0xcb2518: LoadField: r4 = r0->field_13
+L19311:     //     0xcb2518: ldur            w4, [x0, #0x13]
+L19312:     // 0xcb251c: DecompressPointer r4
+L19313:     //     0xcb251c: add             x4, x4, HEAP, lsl #32
+L19314:     // 0xcb2520: r17 = -312
+L19315:     //     0xcb2520: mov             x17, #-0x138
+L19316:     // 0xcb2524: str             x4, [fp, x17]
+L19317:     // 0xcb2528: LoadField: r5 = r4->field_7
+L19318:     //     0xcb2528: ldur            w5, [x4, #7]
+L19319:     // 0xcb252c: DecompressPointer r5
+L19320:     //     0xcb252c: add             x5, x5, HEAP, lsl #32
+L19321:     // 0xcb2530: mov             x2, x5
+L19322:     // 0xcb2534: r17 = -296
+L19323:     //     0xcb2534: mov             x17, #-0x128
+L19324:     // 0xcb2538: str             x5, [fp, x17]
+L19325:     // 0xcb253c: r1 = Null
+L19326:     //     0xcb253c: mov             x1, NULL
+L19327:     // 0xcb2540: r3 = <X1>
+L19328:     //     0xcb2540: ldr             x3, [PP, #0x2eb8]  ; [pp+0x2eb8] TypeArguments: <X1>
+L19329:     // 0xcb2544: r0 = Null
+L19330:     //     0xcb2544: mov             x0, NULL
+L19331:     // 0xcb2548: cmp             x2, x0
+L19332:     // 0xcb254c: b.eq            #0xcb255c
+L19333:     // 0xcb2550: r30 = InstantiateTypeArgumentsStub
+L19334:     //     0xcb2550: ldr             lr, [PP, #0x818]  ; [pp+0x818] Stub: InstantiateTypeArguments (0x6c0f98)
+L19335:     // 0xcb2554: LoadField: r30 = r30->field_7
+L19336:     //     0xcb2554: ldur            lr, [lr, #7]
+L19337:     // 0xcb2558: blr             lr
+L19338:     // 0xcb255c: mov             x1, x0
+L19339:     // 0xcb2560: r17 = -296
+L19340:     //     0xcb2560: mov             x17, #-0x128
+L19341:     // 0xcb2564: str             x0, [fp, x17]
+L19342:     // 0xcb2568: r0 = _CompactValuesIterable()
+L19343:     //     0xcb2568: bl              #0x6fb02c  ; Allocate_CompactValuesIterableStub -> _CompactValuesIterable<X0> (size=0x10)
+L19344:     // 0xcb256c: mov             x2, x0
+L19345:     // 0xcb2570: r17 = -312
+L19346:     //     0xcb2570: mov             x17, #-0x138
+L19347:     // 0xcb2574: ldr             x0, [fp, x17]
+L19348:     // 0xcb2578: r17 = -296
+L19349:     //     0xcb2578: mov             x17, #-0x128
+L19350:     // 0xcb257c: str             x2, [fp, x17]
+L19351:     // 0xcb2580: StoreField: r2->field_b = r0
+L19352:     //     0xcb2580: stur            w0, [x2, #0xb]
+L19353:     // 0xcb2584: LoadField: r1 = r0->field_13
+L19354:     //     0xcb2584: ldur            w1, [x0, #0x13]
+L19355:     // 0xcb2588: r3 = LoadInt32Instr(r1)
+L19356:     //     0xcb2588: sbfx            x3, x1, #1, #0x1f
+L19357:     // 0xcb258c: asr             x1, x3, #1
+L19358:     // 0xcb2590: ArrayLoad: r3 = r0[0]  ; List_4
+L19359:     //     0xcb2590: ldur            w3, [x0, #0x17]
+L19360:     // 0xcb2594: r0 = LoadInt32Instr(r3)
+L19361:     //     0xcb2594: sbfx            x0, x3, #1, #0x1f
+L19362:     // 0xcb2598: sub             x3, x1, x0
+L19363:     // 0xcb259c: cmp             x3, #0
+L19364:     // 0xcb25a0: b.le            #0xcb25e8
+L19365:     // 0xcb25a4: mov             x1, x2
+L19366:     // 0xcb25a8: r0 = first()
+L19367:     //     0xcb25a8: bl              #0x87e820  ; [dart:core] Iterable::first
+L19368:     // 0xcb25ac: LoadField: r1 = r0->field_7
+L19369:     //     0xcb25ac: ldur            w1, [x0, #7]
+L19370:     // 0xcb25b0: DecompressPointer r1
+L19371:     //     0xcb25b0: add             x1, x1, HEAP, lsl #32
+L19372:     // 0xcb25b4: r0 = itemType()
+L19373:     //     0xcb25b4: bl              #0x718780  ; [package:avaz_vocabulary/src/model/vocabulary/vocabulary_item.dart] VocabularyItem::itemType
+L19374:     // 0xcb25b8: r16 = Instance_VocabularyItemType
+L19375:     //     0xcb25b8: add             x16, PP, #0x17, lsl #12  ; [pp+0x17cd0] Obj!VocabularyItemType@fb5211
+L19376:     //     0xcb25bc: ldr             x16, [x16, #0xcd0]
+L19377:     // 0xcb25c0: cmp             w0, w16
+L19378:     // 0xcb25c4: b.ne            #0xcb25d8
+L19379:     // 0xcb25c8: r1 = "Tapped Morph Word"
+L19380:     //     0xcb25c8: add             x1, PP, #0x19, lsl #12  ; [pp+0x19260] "Tapped Morph Word"
+L19381:     //     0xcb25cc: ldr             x1, [x1, #0x260]
+L19382:     // 0xcb25d0: r0 = true
+L19383:     //     0xcb25d0: add             x0, NULL, #0x20  ; true
+L19384:     // 0xcb25d4: b               #0xcb25f4
+L19385:     // 0xcb25d8: r1 = "Tapped Word"
+L19386:     //     0xcb25d8: add             x1, PP, #0x19, lsl #12  ; [pp+0x19270] "Tapped Word"
+L19387:     //     0xcb25dc: ldr             x1, [x1, #0x270]
+L19388:     // 0xcb25e0: r0 = false
+L19389:     //     0xcb25e0: add             x0, NULL, #0x30  ; false
+L19390:     // 0xcb25e4: b               #0xcb25f4
+L19391:     // 0xcb25e8: r1 = "Tapped Word"
+L19392:     //     0xcb25e8: add             x1, PP, #0x19, lsl #12  ; [pp+0x19270] "Tapped Word"
+L19393:     //     0xcb25ec: ldr             x1, [x1, #0x270]
+L19394:     // 0xcb25f0: r0 = false
+L19395:     //     0xcb25f0: add             x0, NULL, #0x30  ; false
+L19396:     // 0xcb25f4: mov             x3, x1
+L19397:     // 0xcb25f8: r17 = -296
+L19398:     //     0xcb25f8: mov             x17, #-0x128
+L19399:     // 0xcb25fc: str             x3, [fp, x17]
+L19400:     // 0xcb2600: tbnz            w0, #4, #0xcb270c
+L19401:     // 0xcb2604: r17 = -264
+L19402:     //     0xcb2604: mov             x17, #-0x108
+L19403:     // 0xcb2608: ldr             x4, [fp, x17]
+L19404:     // 0xcb260c: LoadField: r0 = r4->field_f
+L19405:     //     0xcb260c: ldur            w0, [x4, #0xf]
+L19406:     // 0xcb2610: DecompressPointer r0
+L19407:     //     0xcb2610: add             x0, x0, HEAP, lsl #32
+L19408:     // 0xcb2614: LoadField: r1 = r0->field_7
+L19409:     //     0xcb2614: ldur            w1, [x0, #7]
+L19410:     // 0xcb2618: DecompressPointer r1
+L19411:     //     0xcb2618: add             x1, x1, HEAP, lsl #32
+L19412:     // 0xcb261c: cmp             w1, NULL
+L19413:     // 0xcb2620: b.ne            #0xcb262c
+L19414:     // 0xcb2624: r0 = Null
+L19415:     //     0xcb2624: mov             x0, NULL
+L19416:     // 0xcb2628: b               #0xcb2644
+L19417:     // 0xcb262c: LoadField: r2 = r1->field_7
+L19418:     //     0xcb262c: ldur            x2, [x1, #7]
+L19419:     // 0xcb2630: r0 = BoxInt64Instr(r2)
+L19420:     //     0xcb2630: sbfiz           x0, x2, #1, #0x1f
+L19421:     //     0xcb2634: cmp             x2, x0, asr #1
+L19422:     //     0xcb2638: b.eq            #0xcb2644
+L19423:     //     0xcb263c: bl              #0x117bf28  ; AllocateMintSharedWithoutFPURegsStub
+L19424:     //     0xcb2640: stur            x2, [x0, #7]
+L19425:     // 0xcb2644: cmp             w0, NULL
+L19426:     // 0xcb2648: b.eq            #0xcb2660
+L19427:     // 0xcb264c: r1 = LoadInt32Instr(r0)
+L19428:     //     0xcb264c: sbfx            x1, x0, #1, #0x1f
+L19429:     //     0xcb2650: tbz             w0, #0, #0xcb2658
+L19430:     //     0xcb2654: ldur            x1, [x0, #7]
+L19431:     // 0xcb2658: mov             x0, x1
+L19432:     // 0xcb265c: b               #0xcb2664
+L19433:     // 0xcb2660: r0 = -1
+L19434:     //     0xcb2660: mov             x0, #-1
+L19435:     // 0xcb2664: ldur            x5, [fp, #-0xd8]
+L19436:     // 0xcb2668: LoadField: r1 = r5->field_13
+L19437:     //     0xcb2668: ldur            w1, [x5, #0x13]
+L19438:     // 0xcb266c: DecompressPointer r1
+L19439:     //     0xcb266c: add             x1, x1, HEAP, lsl #32
+L19440:     // 0xcb2670: LoadField: r2 = r1->field_7
+L19441:     //     0xcb2670: ldur            w2, [x1, #7]
+L19442:     // 0xcb2674: DecompressPointer r2
+L19443:     //     0xcb2674: add             x2, x2, HEAP, lsl #32
+L19444:     // 0xcb2678: LoadField: r1 = r2->field_3b
+L19445:     //     0xcb2678: ldur            x1, [x2, #0x3b]
+L19446:     // 0xcb267c: cmp             x0, x1
+L19447:     // 0xcb2680: b.ne            #0xcb268c
+L19448:     // 0xcb2684: r5 = -4
+L19449:     //     0xcb2684: mov             x5, #-4
+L19450:     // 0xcb2688: b               #0xcb2690
+L19451:     // 0xcb268c: mov             x5, x1
+L19452:     // 0xcb2690: ldur            x4, [fp, #-0x100]
+L19453:     // 0xcb2694: r17 = -280
+L19454:     //     0xcb2694: mov             x17, #-0x118
+L19455:     // 0xcb2698: str             x5, [fp, x17]
+L19456:     // 0xcb269c: r0 = BoxInt64Instr(r5)
+L19457:     //     0xcb269c: sbfiz           x0, x5, #1, #0x1f
+L19458:     //     0xcb26a0: cmp             x5, x0, asr #1
+L19459:     //     0xcb26a4: b.eq            #0xcb26b0
+L19460:     //     0xcb26a8: bl              #0x117bf28  ; AllocateMintSharedWithoutFPURegsStub
+L19461:     //     0xcb26ac: stur            x5, [x0, #7]
+L19462:     // 0xcb26b0: str             x0, [SP]
+L19463:     // 0xcb26b4: r17 = -304
+L19464:     //     0xcb26b4: mov             x17, #-0x130
+L19465:     // 0xcb26b8: ldr             x2, [fp, x17]
+L19466:     // 0xcb26bc: r1 = Null
+L19467:     //     0xcb26bc: mov             x1, NULL
+L19468:     // 0xcb26c0: r4 = const [0, 0x3, 0x1, 0x2, searchedItemIdentifier, 0x2, null]
+L19469:     //     0xcb26c0: add             x4, PP, #0x17, lsl #12  ; [pp+0x17ef0] List(7) [0, 0x3, 0x1, 0x2, "searchedItemIdentifier", 0x2, Null]
+L19470:     //     0xcb26c4: ldr             x4, [x4, #0xef0]
+L19471:     // 0xcb26c8: r0 = PictureGridModel.from()
+L19472:     //     0xcb26c8: bl              #0x78f3cc  ; [package:avaz_pictures_grid/src/model/picture_grid_model.dart] PictureGridModel::PictureGridModel.from
+L19473:     // 0xcb26cc: r17 = -312
+L19474:     //     0xcb26cc: mov             x17, #-0x138
+L19475:     // 0xcb26d0: str             x0, [fp, x17]
+L19476:     // 0xcb26d4: r0 = CurrentMorphPictureGrid()
+L19477:     //     0xcb26d4: bl              #0xcb2af0  ; AllocateCurrentMorphPictureGridStub -> CurrentMorphPictureGrid (size=0x1c)
+L19478:     // 0xcb26d8: mov             x1, x0
+L19479:     // 0xcb26dc: ldur            x0, [fp, #-0x100]
+L19480:     // 0xcb26e0: ArrayStore: r1[0] = r0  ; List_4
+L19481:     //     0xcb26e0: stur            w0, [x1, #0x17]
+L19482:     // 0xcb26e4: r17 = -312
+L19483:     //     0xcb26e4: mov             x17, #-0x138
+L19484:     // 0xcb26e8: ldr             x3, [fp, x17]
+L19485:     // 0xcb26ec: StoreField: r1->field_7 = r3
+L19486:     //     0xcb26ec: stur            w3, [x1, #7]
+L19487:     // 0xcb26f0: r6 = false
+L19488:     //     0xcb26f0: add             x6, NULL, #0x30  ; false
+L19489:     // 0xcb26f4: StoreField: r1->field_f = r6
+L19490:     //     0xcb26f4: stur            w6, [x1, #0xf]
+L19491:     // 0xcb26f8: StoreField: r1->field_13 = r6
+L19492:     //     0xcb26f8: stur            w6, [x1, #0x13]
+L19493:     // 0xcb26fc: mov             x2, x1
+L19494:     // 0xcb2700: ldur            x1, [fp, #-0xe8]
+L19495:     // 0xcb2704: r0 = call()
+L19496:     //     0xcb2704: bl              #0x9a37a8  ; [package:bloc/src/bloc.dart] _Emitter::call
+L19497:     // 0xcb2708: b               #0xcb2804
+L19498:     // 0xcb270c: ldur            x5, [fp, #-0xd8]
+L19499:     // 0xcb2710: r17 = -264
+L19500:     //     0xcb2710: mov             x17, #-0x108
+L19501:     // 0xcb2714: ldr             x4, [fp, x17]
+L19502:     // 0xcb2718: r6 = false
+L19503:     //     0xcb2718: add             x6, NULL, #0x30  ; false
+L19504:     // 0xcb271c: LoadField: r0 = r4->field_f
+L19505:     //     0xcb271c: ldur            w0, [x4, #0xf]
+L19506:     // 0xcb2720: DecompressPointer r0
+L19507:     //     0xcb2720: add             x0, x0, HEAP, lsl #32
+L19508:     // 0xcb2724: LoadField: r1 = r0->field_7
+L19509:     //     0xcb2724: ldur            w1, [x0, #7]
+L19510:     // 0xcb2728: DecompressPointer r1
+L19511:     //     0xcb2728: add             x1, x1, HEAP, lsl #32
+L19512:     // 0xcb272c: cmp             w1, NULL
+L19513:     // 0xcb2730: b.ne            #0xcb273c
+L19514:     // 0xcb2734: r0 = Null
+L19515:     //     0xcb2734: mov             x0, NULL
+L19516:     // 0xcb2738: b               #0xcb2754
+L19517:     // 0xcb273c: LoadField: r2 = r1->field_7
+L19518:     //     0xcb273c: ldur            x2, [x1, #7]
+L19519:     // 0xcb2740: r0 = BoxInt64Instr(r2)
+L19520:     //     0xcb2740: sbfiz           x0, x2, #1, #0x1f
+L19521:     //     0xcb2744: cmp             x2, x0, asr #1
+L19522:     //     0xcb2748: b.eq            #0xcb2754
+L19523:     //     0xcb274c: bl              #0x117bf28  ; AllocateMintSharedWithoutFPURegsStub
+L19524:     //     0xcb2750: stur            x2, [x0, #7]
+L19525:     // 0xcb2754: cmp             w0, NULL
+L19526:     // 0xcb2758: b.eq            #0xcb2770
+L19527:     // 0xcb275c: r1 = LoadInt32Instr(r0)
+L19528:     //     0xcb275c: sbfx            x1, x0, #1, #0x1f
+L19529:     //     0xcb2760: tbz             w0, #0, #0xcb2768
+L19530:     //     0xcb2764: ldur            x1, [x0, #7]
+L19531:     // 0xcb2768: mov             x0, x1
+L19532:     // 0xcb276c: b               #0xcb2774
+L19533:     // 0xcb2770: r0 = -1
+L19534:     //     0xcb2770: mov             x0, #-1
+L19535:     // 0xcb2774: LoadField: r1 = r5->field_13
+L19536:     //     0xcb2774: ldur            w1, [x5, #0x13]
+L19537:     // 0xcb2778: DecompressPointer r1
+L19538:     //     0xcb2778: add             x1, x1, HEAP, lsl #32
+L19539:     // 0xcb277c: LoadField: r2 = r1->field_7
+L19540:     //     0xcb277c: ldur            w2, [x1, #7]
+L19541:     // 0xcb2780: DecompressPointer r2
+L19542:     //     0xcb2780: add             x2, x2, HEAP, lsl #32
+L19543:     // 0xcb2784: LoadField: r1 = r2->field_3b
+L19544:     //     0xcb2784: ldur            x1, [x2, #0x3b]
+L19545:     // 0xcb2788: cmp             x0, x1
+L19546:     // 0xcb278c: b.ne            #0xcb2798
+L19547:     // 0xcb2790: r3 = -4
+L19548:     //     0xcb2790: mov             x3, #-4
+L19549:     // 0xcb2794: b               #0xcb279c
+L19550:     // 0xcb2798: mov             x3, x1
+L19551:     // 0xcb279c: r17 = -280
+L19552:     //     0xcb279c: mov             x17, #-0x118
+L19553:     // 0xcb27a0: str             x3, [fp, x17]
+L19554:     // 0xcb27a4: r0 = BoxInt64Instr(r3)
+L19555:     //     0xcb27a4: sbfiz           x0, x3, #1, #0x1f
+L19556:     //     0xcb27a8: cmp             x3, x0, asr #1
+L19557:     //     0xcb27ac: b.eq            #0xcb27b8
+L19558:     //     0xcb27b0: bl              #0x117bf28  ; AllocateMintSharedWithoutFPURegsStub
+L19559:     //     0xcb27b4: stur            x3, [x0, #7]
+L19560:     // 0xcb27b8: str             x0, [SP]
+L19561:     // 0xcb27bc: r17 = -304
+L19562:     //     0xcb27bc: mov             x17, #-0x130
+L19563:     // 0xcb27c0: ldr             x2, [fp, x17]
+L19564:     // 0xcb27c4: r1 = Null
+L19565:     //     0xcb27c4: mov             x1, NULL
+L19566:     // 0xcb27c8: r4 = const [0, 0x3, 0x1, 0x2, searchedItemIdentifier, 0x2, null]
+L19567:     //     0xcb27c8: add             x4, PP, #0x17, lsl #12  ; [pp+0x17ef0] List(7) [0, 0x3, 0x1, 0x2, "searchedItemIdentifier", 0x2, Null]
+L19568:     //     0xcb27cc: ldr             x4, [x4, #0xef0]
+L19569:     // 0xcb27d0: r0 = PictureGridModel.from()
+L19570:     //     0xcb27d0: bl              #0x78f3cc  ; [package:avaz_pictures_grid/src/model/picture_grid_model.dart] PictureGridModel::PictureGridModel.from
+L19571:     // 0xcb27d4: stur            x0, [fp, #-0x100]
+L19572:     // 0xcb27d8: r0 = CurrentPictureGrid()
+L19573:     //     0xcb27d8: bl              #0xcb7300  ; AllocateCurrentPictureGridStub -> CurrentPictureGrid (size=0x24)
+L19574:     // 0xcb27dc: r3 = false
+L19575:     //     0xcb27dc: add             x3, NULL, #0x30  ; false
+L19576:     // 0xcb27e0: ArrayStore: r0[0] = r3  ; List_4
+L19577:     //     0xcb27e0: stur            w3, [x0, #0x17]
+L19578:     // 0xcb27e4: StoreField: r0->field_1f = r3
+L19579:     //     0xcb27e4: stur            w3, [x0, #0x1f]
+L19580:     // 0xcb27e8: ldur            x4, [fp, #-0x100]
+L19581:     // 0xcb27ec: StoreField: r0->field_7 = r4
+L19582:     //     0xcb27ec: stur            w4, [x0, #7]
+L19583:     // 0xcb27f0: StoreField: r0->field_f = r3
+L19584:     //     0xcb27f0: stur            w3, [x0, #0xf]
+L19585:     // 0xcb27f4: StoreField: r0->field_13 = r3
+L19586:     //     0xcb27f4: stur            w3, [x0, #0x13]
+L19587:     // 0xcb27f8: ldur            x1, [fp, #-0xe8]
+L19588:     // 0xcb27fc: mov             x2, x0
+L19589:     // 0xcb2800: r0 = call()
+L19590:     //     0xcb2800: bl              #0x9a37a8  ; [package:bloc/src/bloc.dart] _Emitter::call
+L19591:     // 0xcb2804: r17 = -296
+L19592:     //     0xcb2804: mov             x17, #-0x128
+L19593:     // 0xcb2808: ldr             x0, [fp, x17]
+L19594:     // 0xcb280c: b               #0xcb2a24
+L19595:     // 0xcb2810: ldur            x5, [fp, #-0xd8]
+L19596:     // 0xcb2814: r17 = -264
+L19597:     //     0xcb2814: mov             x17, #-0x108
+L19598:     // 0xcb2818: ldr             x4, [fp, x17]
+L19599:     // 0xcb281c: r0 = true
+L19600:     //     0xcb281c: add             x0, NULL, #0x20  ; true
+L19601:     // 0xcb2820: r3 = false
+L19602:     //     0xcb2820: add             x3, NULL, #0x30  ; false
+L19603:     // 0xcb2824: mov             x1, x5
+L19604:     // 0xcb2828: ldur            x2, [fp, #-0xf8]
+L19605:     // 0xcb282c: r0 = performActionsForVocabularyItem()
+L19606:     //     0xcb282c: bl              #0xcb4cdc  ; [package:avaz_pictures_grid/src/bloc/picture_grid/picture_grid_bloc.dart] PictureGridBloc::performActionsForVocabularyItem
+L19607:     // 0xcb2830: tbz             w0, #4, #0xcb2928
+L19608:     // 0xcb2834: ldur            x1, [fp, #-0xd8]
+L19609:     // 0xcb2838: LoadField: r0 = r1->field_13
+L19610:     //     0xcb2838: ldur            w0, [x1, #0x13]
+L19611:     // 0xcb283c: DecompressPointer r0
+L19612:     //     0xcb283c: add             x0, x0, HEAP, lsl #32
+L19613:     // 0xcb2840: LoadField: r2 = r0->field_7
+L19614:     //     0xcb2840: ldur            w2, [x0, #7]
+L19615:     // 0xcb2844: DecompressPointer r2
+L19616:     //     0xcb2844: add             x2, x2, HEAP, lsl #32
+L19617:     // 0xcb2848: LoadField: r0 = r2->field_33
+L19618:     //     0xcb2848: ldur            w0, [x2, #0x33]
+L19619:     // 0xcb284c: DecompressPointer r0
+L19620:     //     0xcb284c: add             x0, x0, HEAP, lsl #32
+L19621:     // 0xcb2850: LoadField: r3 = r0->field_1b
+L19622:     //     0xcb2850: ldur            w3, [x0, #0x1b]
+L19623:     // 0xcb2854: DecompressPointer r3
+L19624:     //     0xcb2854: add             x3, x3, HEAP, lsl #32
+L19625:     // 0xcb2858: tbnz            w3, #4, #0xcb287c
+L19626:     // 0xcb285c: r0 = HomeButtonTapped()
+L19627:     //     0xcb285c: bl              #0xadd324  ; AllocateHomeButtonTappedStub -> HomeButtonTapped (size=0xc)
+L19628:     // 0xcb2860: mov             x1, x0
+L19629:     // 0xcb2864: r0 = true
+L19630:     //     0xcb2864: add             x0, NULL, #0x20  ; true
+L19631:     // 0xcb2868: StoreField: r1->field_7 = r0
+L19632:     //     0xcb2868: stur            w0, [x1, #7]
+L19633:     // 0xcb286c: mov             x2, x1
+L19634:     // 0xcb2870: ldur            x1, [fp, #-0xd8]
+L19635:     // 0xcb2874: r0 = add()
+L19636:     //     0xcb2874: bl              #0x7cbf24  ; [package:bloc/src/bloc.dart] Bloc::add
+L19637:     // 0xcb2878: b               #0xcb2928
+L19638:     // 0xcb287c: r0 = true
+L19639:     //     0xcb287c: add             x0, NULL, #0x20  ; true
+L19640:     // 0xcb2880: LoadField: r1 = r2->field_57
+L19641:     //     0xcb2880: ldur            w1, [x2, #0x57]
+L19642:     // 0xcb2884: DecompressPointer r1
+L19643:     //     0xcb2884: add             x1, x1, HEAP, lsl #32
+L19644:     // 0xcb2888: cmp             w1, NULL
+L19645:     // 0xcb288c: b.ne            #0xcb2898
+L19646:     // 0xcb2890: r1 = Null
+L19647:     //     0xcb2890: mov             x1, NULL
+L19648:     // 0xcb2894: b               #0xcb28a4
+L19649:     // 0xcb2898: LoadField: r2 = r1->field_7
+L19650:     //     0xcb2898: ldur            w2, [x1, #7]
+L19651:     // 0xcb289c: DecompressPointer r2
+L19652:     //     0xcb289c: add             x2, x2, HEAP, lsl #32
+L19653:     // 0xcb28a0: mov             x1, x2
+L19654:     // 0xcb28a4: cmp             w1, NULL
+L19655:     // 0xcb28a8: b.ne            #0xcb28b4
+L19656:     // 0xcb28ac: r1 = Null
+L19657:     //     0xcb28ac: mov             x1, NULL
+L19658:     // 0xcb28b0: b               #0xcb28e0
+L19659:     // 0xcb28b4: LoadField: r2 = r1->field_6f
+L19660:     //     0xcb28b4: ldur            w2, [x1, #0x6f]
+L19661:     // 0xcb28b8: DecompressPointer r2
+L19662:     //     0xcb28b8: add             x2, x2, HEAP, lsl #32
+L19663:     // 0xcb28bc: ldr             x16, [THR, #0x90]  ; THR::object_sentinel
+L19664:     // 0xcb28c0: cmp             w2, w16
+L19665:     // 0xcb28c4: b.eq            #0xcb2ad8
+L19666:     // 0xcb28c8: cmp             w2, NULL
+L19667:     // 0xcb28cc: b.ne            #0xcb28d8
+L19668:     // 0xcb28d0: r1 = Null
+L19669:     //     0xcb28d0: mov             x1, NULL
+L19670:     // 0xcb28d4: b               #0xcb28e0
+L19671:     // 0xcb28d8: LoadField: r1 = r2->field_2b
+L19672:     //     0xcb28d8: ldur            w1, [x2, #0x2b]
+L19673:     // 0xcb28dc: DecompressPointer r1
+L19674:     //     0xcb28dc: add             x1, x1, HEAP, lsl #32
+L19675:     // 0xcb28e0: cmp             w1, NULL
+L19676:     // 0xcb28e4: b.eq            #0xcb2928
+L19677:     // 0xcb28e8: tbnz            w1, #4, #0xcb2928
+L19678:     // 0xcb28ec: r17 = -272
+L19679:     //     0xcb28ec: mov             x17, #-0x110
+L19680:     // 0xcb28f0: ldr             x1, [fp, x17]
+L19681:     // 0xcb28f4: LoadField: r2 = r1->field_7
+L19682:     //     0xcb28f4: ldur            w2, [x1, #7]
+L19683:     // 0xcb28f8: DecompressPointer r2
+L19684:     //     0xcb28f8: add             x2, x2, HEAP, lsl #32
+L19685:     // 0xcb28fc: LoadField: r1 = r2->field_b
+L19686:     //     0xcb28fc: ldur            w1, [x2, #0xb]
+L19687:     // 0xcb2900: r2 = LoadInt32Instr(r1)
+L19688:     //     0xcb2900: sbfx            x2, x1, #1, #0x1f
+L19689:     // 0xcb2904: cmp             x2, #1
+L19690:     // 0xcb2908: b.le            #0xcb2928
+L19691:     // 0xcb290c: r0 = BackButtonTapped()
+L19692:     //     0xcb290c: bl              #0xaddb34  ; AllocateBackButtonTappedStub -> BackButtonTapped (size=0xc)
+L19693:     // 0xcb2910: mov             x1, x0
+L19694:     // 0xcb2914: r0 = true
+L19695:     //     0xcb2914: add             x0, NULL, #0x20  ; true
+L19696:     // 0xcb2918: StoreField: r1->field_7 = r0
+L19697:     //     0xcb2918: stur            w0, [x1, #7]
+L19698:     // 0xcb291c: mov             x2, x1
+L19699:     // 0xcb2920: ldur            x1, [fp, #-0xd8]
+L19700:     // 0xcb2924: r0 = add()
+L19701:     //     0xcb2924: bl              #0x7cbf24  ; [package:bloc/src/bloc.dart] Bloc::add
+L19702:     // 0xcb2928: ldur            x0, [fp, #-0xd8]
+L19703:     // 0xcb292c: r17 = -264
+L19704:     //     0xcb292c: mov             x17, #-0x108
+L19705:     // 0xcb2930: ldr             x1, [fp, x17]
+L19706:     // 0xcb2934: LoadField: r2 = r0->field_13
+L19707:     //     0xcb2934: ldur            w2, [x0, #0x13]
+L19708:     // 0xcb2938: DecompressPointer r2
+L19709:     //     0xcb2938: add             x2, x2, HEAP, lsl #32
+L19710:     // 0xcb293c: LoadField: r3 = r2->field_7
+L19711:     //     0xcb293c: ldur            w3, [x2, #7]
+L19712:     // 0xcb2940: DecompressPointer r3
+L19713:     //     0xcb2940: add             x3, x3, HEAP, lsl #32
+L19714:     // 0xcb2944: LoadField: r0 = r1->field_f
+L19715:     //     0xcb2944: ldur            w0, [x1, #0xf]
+L19716:     // 0xcb2948: DecompressPointer r0
+L19717:     //     0xcb2948: add             x0, x0, HEAP, lsl #32
+L19718:     // 0xcb294c: LoadField: r1 = r0->field_7
+L19719:     //     0xcb294c: ldur            w1, [x0, #7]
+L19720:     // 0xcb2950: DecompressPointer r1
+L19721:     //     0xcb2950: add             x1, x1, HEAP, lsl #32
+L19722:     // 0xcb2954: cmp             w1, NULL
+L19723:     // 0xcb2958: b.ne            #0xcb2964
+L19724:     // 0xcb295c: r0 = Null
+L19725:     //     0xcb295c: mov             x0, NULL
+L19726:     // 0xcb2960: b               #0xcb297c
+L19727:     // 0xcb2964: LoadField: r2 = r1->field_7
+L19728:     //     0xcb2964: ldur            x2, [x1, #7]
+L19729:     // 0xcb2968: r0 = BoxInt64Instr(r2)
+L19730:     //     0xcb2968: sbfiz           x0, x2, #1, #0x1f
+L19731:     //     0xcb296c: cmp             x2, x0, asr #1
+L19732:     //     0xcb2970: b.eq            #0xcb297c
+L19733:     //     0xcb2974: bl              #0x117bf28  ; AllocateMintSharedWithoutFPURegsStub
+L19734:     //     0xcb2978: stur            x2, [x0, #7]
+L19735:     // 0xcb297c: cmp             w0, NULL
+L19736:     // 0xcb2980: b.eq            #0xcb2998
+L19737:     // 0xcb2984: r1 = LoadInt32Instr(r0)
+L19738:     //     0xcb2984: sbfx            x1, x0, #1, #0x1f
+L19739:     //     0xcb2988: tbz             w0, #0, #0xcb2990
+L19740:     //     0xcb298c: ldur            x1, [x0, #7]
+L19741:     // 0xcb2990: mov             x0, x1
+L19742:     // 0xcb2994: b               #0xcb299c
+L19743:     // 0xcb2998: r0 = -1
+L19744:     //     0xcb2998: mov             x0, #-1
+L19745:     // 0xcb299c: LoadField: r1 = r3->field_3b
+L19746:     //     0xcb299c: ldur            x1, [x3, #0x3b]
+L19747:     // 0xcb29a0: cmp             x0, x1
+L19748:     // 0xcb29a4: b.ne            #0xcb29b0
+L19749:     // 0xcb29a8: r4 = -4
+L19750:     //     0xcb29a8: mov             x4, #-4
+L19751:     // 0xcb29ac: b               #0xcb29b4
+L19752:     // 0xcb29b0: mov             x4, x1
+L19753:     // 0xcb29b4: r17 = -280
+L19754:     //     0xcb29b4: mov             x17, #-0x118
+L19755:     // 0xcb29b8: str             x4, [fp, x17]
+L19756:     // 0xcb29bc: r0 = BoxInt64Instr(r4)
+L19757:     //     0xcb29bc: sbfiz           x0, x4, #1, #0x1f
+L19758:     //     0xcb29c0: cmp             x4, x0, asr #1
+L19759:     //     0xcb29c4: b.eq            #0xcb29d0
+L19760:     //     0xcb29c8: bl              #0x117bf28  ; AllocateMintSharedWithoutFPURegsStub
+L19761:     //     0xcb29cc: stur            x4, [x0, #7]
+L19762:     // 0xcb29d0: str             x0, [SP]
+L19763:     // 0xcb29d4: mov             x2, x3
+L19764:     // 0xcb29d8: r1 = Null
+L19765:     //     0xcb29d8: mov             x1, NULL
+L19766:     // 0xcb29dc: r4 = const [0, 0x3, 0x1, 0x2, searchedItemIdentifier, 0x2, null]
+L19767:     //     0xcb29dc: add             x4, PP, #0x17, lsl #12  ; [pp+0x17ef0] List(7) [0, 0x3, 0x1, 0x2, "searchedItemIdentifier", 0x2, Null]
+L19768:     //     0xcb29e0: ldr             x4, [x4, #0xef0]
+L19769:     // 0xcb29e4: r0 = PictureGridModel.from()
+L19770:     //     0xcb29e4: bl              #0x78f3cc  ; [package:avaz_pictures_grid/src/model/picture_grid_model.dart] PictureGridModel::PictureGridModel.from
+L19771:     // 0xcb29e8: stur            x0, [fp, #-0xd8]
+L19772:     // 0xcb29ec: r0 = CurrentPictureGrid()
+L19773:     //     0xcb29ec: bl              #0xcb7300  ; AllocateCurrentPictureGridStub -> CurrentPictureGrid (size=0x24)
+L19774:     // 0xcb29f0: mov             x1, x0
+L19775:     // 0xcb29f4: r0 = false
+L19776:     //     0xcb29f4: add             x0, NULL, #0x30  ; false
+L19777:     // 0xcb29f8: ArrayStore: r1[0] = r0  ; List_4
+L19778:     //     0xcb29f8: stur            w0, [x1, #0x17]
+L19779:     // 0xcb29fc: StoreField: r1->field_1f = r0
+L19780:     //     0xcb29fc: stur            w0, [x1, #0x1f]
+L19781:     // 0xcb2a00: ldur            x3, [fp, #-0xd8]
+L19782:     // 0xcb2a04: StoreField: r1->field_7 = r3
+L19783:     //     0xcb2a04: stur            w3, [x1, #7]
+L19784:     // 0xcb2a08: StoreField: r1->field_f = r0
+L19785:     //     0xcb2a08: stur            w0, [x1, #0xf]
+L19786:     // 0xcb2a0c: StoreField: r1->field_13 = r0
+L19787:     //     0xcb2a0c: stur            w0, [x1, #0x13]
+L19788:     // 0xcb2a10: mov             x2, x1
+L19789:     // 0xcb2a14: ldur            x1, [fp, #-0xe8]
+L19790:     // 0xcb2a18: r0 = call()
+L19791:     //     0xcb2a18: bl              #0x9a37a8  ; [package:bloc/src/bloc.dart] _Emitter::call
+L19792:     // 0xcb2a1c: r0 = "Tapped Word"
+L19793:     //     0xcb2a1c: add             x0, PP, #0x19, lsl #12  ; [pp+0x19270] "Tapped Word"
+L19794:     //     0xcb2a20: ldr             x0, [x0, #0x270]
+L19795:     // 0xcb2a24: mov             x2, x0
+L19796:     // 0xcb2a28: stur            x2, [fp, #-0xd8]
+L19797:     // 0xcb2a2c: r0 = LoadStaticField(0xe1c)
+L19798:     //     0xcb2a2c: ldr             x0, [THR, #0x78]  ; THR::field_table_values
+L19799:     //     0xcb2a30: ldr             x0, [x0, #0x1c38]
+L19800:     // 0xcb2a34: ldr             x16, [THR, #0x90]  ; THR::object_sentinel
+L19801:     // 0xcb2a38: cmp             w0, w16
+L19802:     // 0xcb2a3c: b.ne            #0xcb2a4c
+L19803:     // 0xcb2a40: r2 = _instance
+L19804:     //     0xcb2a40: add             x2, PP, #8, lsl #12  ; [pp+0x8c50] Field <MetricsLogger._instance@1138339652>: static late final (offset: 0xe1c)
+L19805:     //     0xcb2a44: ldr             x2, [x2, #0xc50]
+L19806:     // 0xcb2a48: r0 = InitLateFinalStaticField()
+L19807:     //     0xcb2a48: bl              #0x1179d60  ; InitLateFinalStaticFieldStub
+L19808:     // 0xcb2a4c: LoadField: r1 = r0->field_7
+L19809:     //     0xcb2a4c: ldur            w1, [x0, #7]
+L19810:     // 0xcb2a50: DecompressPointer r1
+L19811:     //     0xcb2a50: add             x1, x1, HEAP, lsl #32
+L19812:     // 0xcb2a54: ldr             x16, [THR, #0x90]  ; THR::object_sentinel
+L19813:     // 0xcb2a58: cmp             w1, w16
+L19814:     // 0xcb2a5c: b.eq            #0xcb2ae4
+L19815:     // 0xcb2a60: r0 = LoadClassIdInstr(r1)
+L19816:     //     0xcb2a60: ldur            x0, [x1, #-1]
+L19817:     //     0xcb2a64: ubfx            x0, x0, #0xc, #0x14
+L19818:     // 0xcb2a68: ldur            x2, [fp, #-0xd8]
+L19819:     // 0xcb2a6c: ldur            x3, [fp, #-0xf0]
+L19820:     // 0xcb2a70: r0 = GDT[cid_x0 + -0x1000]()
+L19821:     //     0xcb2a70: sub             lr, x0, #1, lsl #12
+L19822:     //     0xcb2a74: ldr             lr, [x21, lr, lsl #3]
+L19823:     //     0xcb2a78: blr             lr
+L19824:     // 0xcb2a7c: b               #0xcb2ab8
+L19825:     // 0xcb2a80: sub             SP, fp, #0x158
+L19826:     // 0xcb2a84: stur            x0, [fp, #-0xd8]
+L19827:     // 0xcb2a88: r1 = Null
+L19828:     //     0xcb2a88: mov             x1, NULL
+L19829:     // 0xcb2a8c: r2 = 4
+L19830:     //     0xcb2a8c: mov             x2, #4
+L19831:     // 0xcb2a90: r0 = AllocateArray()
+L19832:     //     0xcb2a90: bl              #0x117bc9c  ; AllocateArrayStub
+L19833:     // 0xcb2a94: r16 = "Exception grid item tapped "
+L19834:     //     0xcb2a94: add             x16, PP, #0x19, lsl #12  ; [pp+0x19278] "Exception grid item tapped "
+L19835:     //     0xcb2a98: ldr             x16, [x16, #0x278]
+L19836:     // 0xcb2a9c: StoreField: r0->field_f = r16
+L19837:     //     0xcb2a9c: stur            w16, [x0, #0xf]
+L19838:     // 0xcb2aa0: ldur            x1, [fp, #-0xd8]
+L19839:     // 0xcb2aa4: StoreField: r0->field_13 = r1
+L19840:     //     0xcb2aa4: stur            w1, [x0, #0x13]
+L19841:     // 0xcb2aa8: str             x0, [SP]
+L19842:     // 0xcb2aac: r0 = _interpolate()
+L19843:     //     0xcb2aac: bl              #0x6ddfcc  ; [dart:core] _StringBase::_interpolate
+L19844:     // 0xcb2ab0: mov             x1, x0
+L19845:     // 0xcb2ab4: r0 = print()
+L19846:     //     0xcb2ab4: bl              #0x71bfac  ; [dart:core] ::print
+L19847:     // 0xcb2ab8: r0 = Null
+L19848:     //     0xcb2ab8: mov             x0, NULL
+L19849:     // 0xcb2abc: r0 = ReturnAsyncNotFuture()
+L19850:     //     0xcb2abc: b               #0x6ff514  ; ReturnAsyncNotFutureStub
+L19851:     // 0xcb2ac0: r0 = StackOverflowSharedWithoutFPURegs()
+L19852:     //     0xcb2ac0: bl              #0x117bda8  ; StackOverflowSharedWithoutFPURegsStub
+L19853:     // 0xcb2ac4: b               #0xcb185c
+L19854:     // 0xcb2ac8: r0 = RangeErrorSharedWithoutFPURegs()
+L19855:     //     0xcb2ac8: bl              #0x117c2d8  ; RangeErrorSharedWithoutFPURegsStub
+L19856:     // 0xcb2acc: r9 = extraPropsObjs
+L19857:     //     0xcb2acc: add             x9, PP, #0x16, lsl #12  ; [pp+0x161a0] Field <PagesetItem.extraPropsObjs>: late final (offset: 0x70)
+L19858:     //     0xcb2ad0: ldr             x9, [x9, #0x1a0]
+L19859:     // 0xcb2ad4: r0 = LateInitializationErrorSharedWithoutFPURegs()
+L19860:     //     0xcb2ad4: bl              #0x117c6c0  ; LateInitializationErrorSharedWithoutFPURegsStub
+L19861:     // 0xcb2ad8: r9 = extraPropsObjs
+L19862:     //     0xcb2ad8: add             x9, PP, #0x16, lsl #12  ; [pp+0x161a0] Field <PagesetItem.extraPropsObjs>: late final (offset: 0x70)
+L19863:     //     0xcb2adc: ldr             x9, [x9, #0x1a0]
+L19864:     // 0xcb2ae0: r0 = LateInitializationErrorSharedWithoutFPURegs()
+L19865:     //     0xcb2ae0: bl              #0x117c6c0  ; LateInitializationErrorSharedWithoutFPURegsStub
+L19866:     // 0xcb2ae4: r9 = instance
+L19867:     //     0xcb2ae4: add             x9, PP, #8, lsl #12  ; [pp+0x8c78] Field <MetricsLogger.instance>: late (offset: 0x8)
+L19868:     //     0xcb2ae8: ldr             x9, [x9, #0xc78]
+L19869:     // 0xcb2aec: r0 = LateInitializationErrorSharedWithoutFPURegs()
+L19870:     //     0xcb2aec: bl              #0x117c6c0  ; LateInitializationErrorSharedWithoutFPURegsStub
+L19871:   }
+
+## Perform configured actions
+Source: asm/avaz_pictures_grid/src/bloc/picture_grid/picture_grid_bloc.dart
+Original generated lines: 22126-22305
+
+L22126:   _ checkIfActionsExistForVocabularyItem(/* No info */) {
+L22127:     // ** addr: 0xcb4c38, size: 0xa4
+L22128:     // 0xcb4c38: EnterFrame
+L22129:     //     0xcb4c38: stp             fp, lr, [SP, #-0x10]!
+L22130:     //     0xcb4c3c: mov             fp, SP
+L22131:     // 0xcb4c40: AllocStack(0x8)
+L22132:     //     0xcb4c40: sub             SP, SP, #8
+L22133:     // 0xcb4c44: SetupParameters(dynamic _ /* r2 => r0, fp-0x8 */)
+L22134:     //     0xcb4c44: mov             x0, x2
+L22135:     //     0xcb4c48: stur            x2, [fp, #-8]
+L22136:     // 0xcb4c4c: CheckStackOverflow
+L22137:     //     0xcb4c4c: ldr             x16, [THR, #0x48]  ; THR::stack_limit
+L22138:     //     0xcb4c50: cmp             SP, x16
+L22139:     //     0xcb4c54: b.ls            #0xcb4cd4
+L22140:     // 0xcb4c58: mov             x1, x0
+L22141:     // 0xcb4c5c: r0 = actionType()
+L22142:     //     0xcb4c5c: bl              #0x9ba134  ; [package:avaz_vocabulary/src/model/vocabulary/vocabulary_item.dart] VocabularyItem::actionType
+L22143:     // 0xcb4c60: r16 = Instance_VocabularyActionType
+L22144:     //     0xcb4c60: add             x16, PP, #0x16, lsl #12  ; [pp+0x16590] Obj!VocabularyActionType@fb52d1
+L22145:     //     0xcb4c64: ldr             x16, [x16, #0x590]
+L22146:     // 0xcb4c68: cmp             w0, w16
+L22147:     // 0xcb4c6c: b.ne            #0xcb4cc4
+L22148:     // 0xcb4c70: ldur            x0, [fp, #-8]
+L22149:     // 0xcb4c74: LoadField: r1 = r0->field_7
+L22150:     //     0xcb4c74: ldur            w1, [x0, #7]
+L22151:     // 0xcb4c78: DecompressPointer r1
+L22152:     //     0xcb4c78: add             x1, x1, HEAP, lsl #32
+L22153:     // 0xcb4c7c: cmp             w1, NULL
+L22154:     // 0xcb4c80: b.ne            #0xcb4c8c
+L22155:     // 0xcb4c84: r2 = Null
+L22156:     //     0xcb4c84: mov             x2, NULL
+L22157:     // 0xcb4c88: b               #0xcb4c98
+L22158:     // 0xcb4c8c: LoadField: r0 = r1->field_37
+L22159:     //     0xcb4c8c: ldur            w0, [x1, #0x37]
+L22160:     // 0xcb4c90: DecompressPointer r0
+L22161:     //     0xcb4c90: add             x0, x0, HEAP, lsl #32
+L22162:     // 0xcb4c94: mov             x2, x0
+L22163:     // 0xcb4c98: r1 = Null
+L22164:     //     0xcb4c98: mov             x1, NULL
+L22165:     // 0xcb4c9c: r0 = ActionDataJumptoPage.fromJson()
+L22166:     //     0xcb4c9c: bl              #0xaa10c8  ; [package:avaz_vocabulary/src/model/vocabulary/action_data_jumptopage.dart] ActionDataJumptoPage::ActionDataJumptoPage.fromJson
+L22167:     // 0xcb4ca0: LoadField: r1 = r0->field_7
+L22168:     //     0xcb4ca0: ldur            w1, [x0, #7]
+L22169:     // 0xcb4ca4: DecompressPointer r1
+L22170:     //     0xcb4ca4: add             x1, x1, HEAP, lsl #32
+L22171:     // 0xcb4ca8: cmp             w1, NULL
+L22172:     // 0xcb4cac: b.eq            #0xcb4cb8
+L22173:     // 0xcb4cb0: r1 = true
+L22174:     //     0xcb4cb0: add             x1, NULL, #0x20  ; true
+L22175:     // 0xcb4cb4: b               #0xcb4cbc
+L22176:     // 0xcb4cb8: r1 = false
+L22177:     //     0xcb4cb8: add             x1, NULL, #0x30  ; false
+L22178:     // 0xcb4cbc: mov             x0, x1
+L22179:     // 0xcb4cc0: b               #0xcb4cc8
+L22180:     // 0xcb4cc4: r0 = false
+L22181:     //     0xcb4cc4: add             x0, NULL, #0x30  ; false
+L22182:     // 0xcb4cc8: LeaveFrame
+L22183:     //     0xcb4cc8: mov             SP, fp
+L22184:     //     0xcb4ccc: ldp             fp, lr, [SP], #0x10
+L22185:     // 0xcb4cd0: ret
+L22186:     //     0xcb4cd0: ret             
+L22187:     // 0xcb4cd4: r0 = StackOverflowSharedWithoutFPURegs()
+L22188:     //     0xcb4cd4: bl              #0x117bda8  ; StackOverflowSharedWithoutFPURegsStub
+L22189:     // 0xcb4cd8: b               #0xcb4c58
+L22190:   }
+L22191:   _ performActionsForVocabularyItem(/* No info */) {
+L22192:     // ** addr: 0xcb4cdc, size: 0x12c
+L22193:     // 0xcb4cdc: EnterFrame
+L22194:     //     0xcb4cdc: stp             fp, lr, [SP, #-0x10]!
+L22195:     //     0xcb4ce0: mov             fp, SP
+L22196:     // 0xcb4ce4: AllocStack(0x20)
+L22197:     //     0xcb4ce4: sub             SP, SP, #0x20
+L22198:     // 0xcb4ce8: SetupParameters(PictureGridBloc this /* r1 => r2, fp-0x8 */, dynamic _ /* r2 => r0, fp-0x10 */)
+L22199:     //     0xcb4ce8: mov             x0, x2
+L22200:     //     0xcb4cec: stur            x2, [fp, #-0x10]
+L22201:     //     0xcb4cf0: mov             x2, x1
+L22202:     //     0xcb4cf4: stur            x1, [fp, #-8]
+L22203:     // 0xcb4cf8: CheckStackOverflow
+L22204:     //     0xcb4cf8: ldr             x16, [THR, #0x48]  ; THR::stack_limit
+L22205:     //     0xcb4cfc: cmp             SP, x16
+L22206:     //     0xcb4d00: b.ls            #0xcb4e00
+L22207:     // 0xcb4d04: mov             x1, x0
+L22208:     // 0xcb4d08: r0 = actionType()
+L22209:     //     0xcb4d08: bl              #0x9ba134  ; [package:avaz_vocabulary/src/model/vocabulary/vocabulary_item.dart] VocabularyItem::actionType
+L22210:     // 0xcb4d0c: r16 = Instance_VocabularyActionType
+L22211:     //     0xcb4d0c: add             x16, PP, #0x16, lsl #12  ; [pp+0x166b8] Obj!VocabularyActionType@fb52b1
+L22212:     //     0xcb4d10: ldr             x16, [x16, #0x6b8]
+L22213:     // 0xcb4d14: cmp             w0, w16
+L22214:     // 0xcb4d18: b.eq            #0xcb4df0
+L22215:     // 0xcb4d1c: r16 = Instance_VocabularyActionType
+L22216:     //     0xcb4d1c: add             x16, PP, #0x16, lsl #12  ; [pp+0x16590] Obj!VocabularyActionType@fb52d1
+L22217:     //     0xcb4d20: ldr             x16, [x16, #0x590]
+L22218:     // 0xcb4d24: cmp             w0, w16
+L22219:     // 0xcb4d28: b.ne            #0xcb4de4
+L22220:     // 0xcb4d2c: ldur            x0, [fp, #-0x10]
+L22221:     // 0xcb4d30: LoadField: r1 = r0->field_7
+L22222:     //     0xcb4d30: ldur            w1, [x0, #7]
+L22223:     // 0xcb4d34: DecompressPointer r1
+L22224:     //     0xcb4d34: add             x1, x1, HEAP, lsl #32
+L22225:     // 0xcb4d38: cmp             w1, NULL
+L22226:     // 0xcb4d3c: b.ne            #0xcb4d48
+L22227:     // 0xcb4d40: r2 = Null
+L22228:     //     0xcb4d40: mov             x2, NULL
+L22229:     // 0xcb4d44: b               #0xcb4d54
+L22230:     // 0xcb4d48: LoadField: r0 = r1->field_37
+L22231:     //     0xcb4d48: ldur            w0, [x1, #0x37]
+L22232:     // 0xcb4d4c: DecompressPointer r0
+L22233:     //     0xcb4d4c: add             x0, x0, HEAP, lsl #32
+L22234:     // 0xcb4d50: mov             x2, x0
+L22235:     // 0xcb4d54: r1 = Null
+L22236:     //     0xcb4d54: mov             x1, NULL
+L22237:     // 0xcb4d58: r0 = ActionDataJumptoPage.fromJson()
+L22238:     //     0xcb4d58: bl              #0xaa10c8  ; [package:avaz_vocabulary/src/model/vocabulary/action_data_jumptopage.dart] ActionDataJumptoPage::ActionDataJumptoPage.fromJson
+L22239:     // 0xcb4d5c: LoadField: r1 = r0->field_7
+L22240:     //     0xcb4d5c: ldur            w1, [x0, #7]
+L22241:     // 0xcb4d60: DecompressPointer r1
+L22242:     //     0xcb4d60: add             x1, x1, HEAP, lsl #32
+L22243:     // 0xcb4d64: cmp             w1, NULL
+L22244:     // 0xcb4d68: b.eq            #0xcb4ddc
+L22245:     // 0xcb4d6c: LoadField: r2 = r0->field_b
+L22246:     //     0xcb4d6c: ldur            w2, [x0, #0xb]
+L22247:     // 0xcb4d70: DecompressPointer r2
+L22248:     //     0xcb4d70: add             x2, x2, HEAP, lsl #32
+L22249:     // 0xcb4d74: stur            x2, [fp, #-0x20]
+L22250:     // 0xcb4d78: LoadField: r3 = r0->field_f
+L22251:     //     0xcb4d78: ldur            w3, [x0, #0xf]
+L22252:     // 0xcb4d7c: DecompressPointer r3
+L22253:     //     0xcb4d7c: add             x3, x3, HEAP, lsl #32
+L22254:     // 0xcb4d80: cmp             w3, NULL
+L22255:     // 0xcb4d84: b.ne            #0xcb4d90
+L22256:     // 0xcb4d88: r0 = ""
+L22257:     //     0xcb4d88: ldr             x0, [PP, #0x150]  ; [pp+0x150] ""
+L22258:     // 0xcb4d8c: b               #0xcb4d94
+L22259:     // 0xcb4d90: mov             x0, x3
+L22260:     // 0xcb4d94: stur            x0, [fp, #-0x10]
+L22261:     // 0xcb4d98: r3 = LoadInt32Instr(r1)
+L22262:     //     0xcb4d98: sbfx            x3, x1, #1, #0x1f
+L22263:     //     0xcb4d9c: tbz             w1, #0, #0xcb4da4
+L22264:     //     0xcb4da0: ldur            x3, [x1, #7]
+L22265:     // 0xcb4da4: stur            x3, [fp, #-0x18]
+L22266:     // 0xcb4da8: r0 = JumpToPage()
+L22267:     //     0xcb4da8: bl              #0xcb4e08  ; AllocateJumpToPageStub -> JumpToPage (size=0x18)
+L22268:     // 0xcb4dac: mov             x1, x0
+L22269:     // 0xcb4db0: ldur            x0, [fp, #-0x18]
+L22270:     // 0xcb4db4: StoreField: r1->field_7 = r0
+L22271:     //     0xcb4db4: stur            x0, [x1, #7]
+L22272:     // 0xcb4db8: ldur            x0, [fp, #-0x20]
+L22273:     // 0xcb4dbc: StoreField: r1->field_f = r0
+L22274:     //     0xcb4dbc: stur            w0, [x1, #0xf]
+L22275:     // 0xcb4dc0: ldur            x0, [fp, #-0x10]
+L22276:     // 0xcb4dc4: StoreField: r1->field_13 = r0
+L22277:     //     0xcb4dc4: stur            w0, [x1, #0x13]
+L22278:     // 0xcb4dc8: mov             x2, x1
+L22279:     // 0xcb4dcc: ldur            x1, [fp, #-8]
+L22280:     // 0xcb4dd0: r0 = add()
+L22281:     //     0xcb4dd0: bl              #0x7cbf24  ; [package:bloc/src/bloc.dart] Bloc::add
+L22282:     // 0xcb4dd4: r1 = true
+L22283:     //     0xcb4dd4: add             x1, NULL, #0x20  ; true
+L22284:     // 0xcb4dd8: b               #0xcb4de8
+L22285:     // 0xcb4ddc: r1 = false
+L22286:     //     0xcb4ddc: add             x1, NULL, #0x30  ; false
+L22287:     // 0xcb4de0: b               #0xcb4de8
+L22288:     // 0xcb4de4: r1 = false
+L22289:     //     0xcb4de4: add             x1, NULL, #0x30  ; false
+L22290:     // 0xcb4de8: mov             x0, x1
+L22291:     // 0xcb4dec: b               #0xcb4df4
+L22292:     // 0xcb4df0: r0 = false
+L22293:     //     0xcb4df0: add             x0, NULL, #0x30  ; false
+L22294:     // 0xcb4df4: LeaveFrame
+L22295:     //     0xcb4df4: mov             SP, fp
+L22296:     //     0xcb4df8: ldp             fp, lr, [SP], #0x10
+L22297:     // 0xcb4dfc: ret
+L22298:     //     0xcb4dfc: ret             
+L22299:     // 0xcb4e00: r0 = StackOverflowSharedWithoutFPURegs()
+L22300:     //     0xcb4e00: bl              #0x117bda8  ; StackOverflowSharedWithoutFPURegsStub
+L22301:     // 0xcb4e04: b               #0xcb4d04
+L22302:   }
+L22303:   get _ shouldDisplayGrammarInPlace(/* No info */) {
+L22304:     // ** addr: 0xcb4e14, size: 0x5c
+L22305:     // 0xcb4e14: LoadField: r2 = r1->field_3b
+
+## JumpToPage handler
+Source: asm/avaz_pictures_grid/src/bloc/picture_grid/picture_grid_bloc.dart
+Original generated lines: 6001-6318
+
+L6001:   _ _mapJumpToPage(/* No info */) async {
+L6002:     // ** addr: 0xca3af8, size: 0x388
+L6003:     // 0xca3af8: EnterFrame
+L6004:     //     0xca3af8: stp             fp, lr, [SP, #-0x10]!
+L6005:     //     0xca3afc: mov             fp, SP
+L6006:     // 0xca3b00: AllocStack(0x50)
+L6007:     //     0xca3b00: sub             SP, SP, #0x50
+L6008:     // 0xca3b04: SetupParameters(PictureGridBloc this /* r1 => r3, fp-0x18 */, dynamic _ /* r3 => r1, fp-0x20 */)
+L6009:     //     0xca3b04: stur            NULL, [fp, #-8]
+L6010:     //     0xca3b08: stur            x1, [fp, #-0x10]
+L6011:     //     0xca3b0c: mov             x16, x3
+L6012:     //     0xca3b10: mov             x3, x1
+L6013:     //     0xca3b14: mov             x1, x16
+L6014:     //     0xca3b18: stur            x2, [fp, #-0x18]
+L6015:     //     0xca3b1c: stur            x1, [fp, #-0x20]
+L6016:     // 0xca3b20: CheckStackOverflow
+L6017:     //     0xca3b20: ldr             x16, [THR, #0x48]  ; THR::stack_limit
+L6018:     //     0xca3b24: cmp             SP, x16
+L6019:     //     0xca3b28: b.ls            #0xca3e6c
+L6020:     // 0xca3b2c: InitAsync() -> Future<void?>
+L6021:     //     0xca3b2c: ldr             x0, [PP, #0x388]  ; [pp+0x388] TypeArguments: <void?>
+L6022:     //     0xca3b30: bl              #0x6ff9e0  ; InitAsyncStub
+L6023:     // 0xca3b34: ldur            x0, [fp, #-0x10]
+L6024:     // 0xca3b38: LoadField: r1 = r0->field_13
+L6025:     //     0xca3b38: ldur            w1, [x0, #0x13]
+L6026:     // 0xca3b3c: DecompressPointer r1
+L6027:     //     0xca3b3c: add             x1, x1, HEAP, lsl #32
+L6028:     // 0xca3b40: LoadField: r2 = r1->field_7
+L6029:     //     0xca3b40: ldur            w2, [x1, #7]
+L6030:     // 0xca3b44: DecompressPointer r2
+L6031:     //     0xca3b44: add             x2, x2, HEAP, lsl #32
+L6032:     // 0xca3b48: LoadField: r3 = r2->field_1b
+L6033:     //     0xca3b48: ldur            w3, [x2, #0x1b]
+L6034:     // 0xca3b4c: DecompressPointer r3
+L6035:     //     0xca3b4c: add             x3, x3, HEAP, lsl #32
+L6036:     // 0xca3b50: stur            x3, [fp, #-0x28]
+L6037:     // 0xca3b54: LoadField: r1 = r3->field_7
+L6038:     //     0xca3b54: ldur            w1, [x3, #7]
+L6039:     // 0xca3b58: DecompressPointer r1
+L6040:     //     0xca3b58: add             x1, x1, HEAP, lsl #32
+L6041:     // 0xca3b5c: r0 = last()
+L6042:     //     0xca3b5c: bl              #0x8c7d24  ; [dart:core] _GrowableList::last
+L6043:     // 0xca3b60: LoadField: r4 = r0->field_7
+L6044:     //     0xca3b60: ldur            w4, [x0, #7]
+L6045:     // 0xca3b64: DecompressPointer r4
+L6046:     //     0xca3b64: add             x4, x4, HEAP, lsl #32
+L6047:     // 0xca3b68: ldur            x0, [fp, #-0x10]
+L6048:     // 0xca3b6c: stur            x4, [fp, #-0x30]
+L6049:     // 0xca3b70: LoadField: r1 = r0->field_2b
+L6050:     //     0xca3b70: ldur            w1, [x0, #0x2b]
+L6051:     // 0xca3b74: DecompressPointer r1
+L6052:     //     0xca3b74: add             x1, x1, HEAP, lsl #32
+L6053:     // 0xca3b78: ArrayLoad: r2 = r1[0]  ; List_4
+L6054:     //     0xca3b78: ldur            w2, [x1, #0x17]
+L6055:     // 0xca3b7c: DecompressPointer r2
+L6056:     //     0xca3b7c: add             x2, x2, HEAP, lsl #32
+L6057:     // 0xca3b80: ldr             x16, [THR, #0x90]  ; THR::object_sentinel
+L6058:     // 0xca3b84: cmp             w2, w16
+L6059:     // 0xca3b88: b.eq            #0xca3e74
+L6060:     // 0xca3b8c: ldur            x1, [fp, #-0x18]
+L6061:     // 0xca3b90: LoadField: r3 = r1->field_7
+L6062:     //     0xca3b90: ldur            x3, [x1, #7]
+L6063:     // 0xca3b94: LoadField: r5 = r1->field_f
+L6064:     //     0xca3b94: ldur            w5, [x1, #0xf]
+L6065:     // 0xca3b98: DecompressPointer r5
+L6066:     //     0xca3b98: add             x5, x5, HEAP, lsl #32
+L6067:     // 0xca3b9c: mov             x1, x2
+L6068:     // 0xca3ba0: mov             x2, x3
+L6069:     // 0xca3ba4: mov             x3, x5
+L6070:     // 0xca3ba8: r0 = getItemFromVocabulary()
+L6071:     //     0xca3ba8: bl              #0x726858  ; [package:avaz_vocabulary/src/data/vocabulary/vocabulary_data.dart] VocabularyData::getItemFromVocabulary
+L6072:     // 0xca3bac: mov             x1, x0
+L6073:     // 0xca3bb0: stur            x1, [fp, #-0x18]
+L6074:     // 0xca3bb4: r0 = Await()
+L6075:     //     0xca3bb4: bl              #0x6ff788  ; AwaitStub
+L6076:     // 0xca3bb8: mov             x2, x0
+L6077:     // 0xca3bbc: cmp             w2, NULL
+L6078:     // 0xca3bc0: b.eq            #0xca3e64
+L6079:     // 0xca3bc4: LoadField: r3 = r2->field_7
+L6080:     //     0xca3bc4: ldur            w3, [x2, #7]
+L6081:     // 0xca3bc8: DecompressPointer r3
+L6082:     //     0xca3bc8: add             x3, x3, HEAP, lsl #32
+L6083:     // 0xca3bcc: stur            x3, [fp, #-0x48]
+L6084:     // 0xca3bd0: cmp             w3, NULL
+L6085:     // 0xca3bd4: b.eq            #0xca3c08
+L6086:     // 0xca3bd8: LoadField: r0 = r3->field_6b
+L6087:     //     0xca3bd8: ldur            w0, [x3, #0x6b]
+L6088:     // 0xca3bdc: DecompressPointer r0
+L6089:     //     0xca3bdc: add             x0, x0, HEAP, lsl #32
+L6090:     // 0xca3be0: cmp             w0, NULL
+L6091:     // 0xca3be4: b.eq            #0xca3c08
+L6092:     // 0xca3be8: LoadField: r4 = r3->field_7
+L6093:     //     0xca3be8: ldur            x4, [x3, #7]
+L6094:     // 0xca3bec: r0 = BoxInt64Instr(r4)
+L6095:     //     0xca3bec: sbfiz           x0, x4, #1, #0x1f
+L6096:     //     0xca3bf0: cmp             x4, x0, asr #1
+L6097:     //     0xca3bf4: b.eq            #0xca3c00
+L6098:     //     0xca3bf8: bl              #0x117bf28  ; AllocateMintSharedWithoutFPURegsStub
+L6099:     //     0xca3bfc: stur            x4, [x0, #7]
+L6100:     // 0xca3c00: mov             x4, x0
+L6101:     // 0xca3c04: b               #0xca3c0c
+L6102:     // 0xca3c08: ldur            x4, [fp, #-0x30]
+L6103:     // 0xca3c0c: stur            x4, [fp, #-0x18]
+L6104:     // 0xca3c10: cmp             w3, NULL
+L6105:     // 0xca3c14: b.ne            #0xca3c20
+L6106:     // 0xca3c18: r0 = Null
+L6107:     //     0xca3c18: mov             x0, NULL
+L6108:     // 0xca3c1c: b               #0xca3c28
+L6109:     // 0xca3c20: LoadField: r0 = r3->field_6b
+L6110:     //     0xca3c20: ldur            w0, [x3, #0x6b]
+L6111:     // 0xca3c24: DecompressPointer r0
+L6112:     //     0xca3c24: add             x0, x0, HEAP, lsl #32
+L6113:     // 0xca3c28: cmp             w0, NULL
+L6114:     // 0xca3c2c: b.ne            #0xca3c80
+L6115:     // 0xca3c30: cmp             w3, NULL
+L6116:     // 0xca3c34: b.ne            #0xca3c40
+L6117:     // 0xca3c38: r0 = Null
+L6118:     //     0xca3c38: mov             x0, NULL
+L6119:     // 0xca3c3c: b               #0xca3c58
+L6120:     // 0xca3c40: LoadField: r5 = r3->field_7
+L6121:     //     0xca3c40: ldur            x5, [x3, #7]
+L6122:     // 0xca3c44: r0 = BoxInt64Instr(r5)
+L6123:     //     0xca3c44: sbfiz           x0, x5, #1, #0x1f
+L6124:     //     0xca3c48: cmp             x5, x0, asr #1
+L6125:     //     0xca3c4c: b.eq            #0xca3c58
+L6126:     //     0xca3c50: bl              #0x117bf28  ; AllocateMintSharedWithoutFPURegsStub
+L6127:     //     0xca3c54: stur            x5, [x0, #7]
+L6128:     // 0xca3c58: cmp             w0, NULL
+L6129:     // 0xca3c5c: b.eq            #0xca3c74
+L6130:     // 0xca3c60: r1 = LoadInt32Instr(r0)
+L6131:     //     0xca3c60: sbfx            x1, x0, #1, #0x1f
+L6132:     //     0xca3c64: tbz             w0, #0, #0xca3c6c
+L6133:     //     0xca3c68: ldur            x1, [x0, #7]
+L6134:     // 0xca3c6c: mov             x0, x1
+L6135:     // 0xca3c70: b               #0xca3c78
+L6136:     // 0xca3c74: r0 = -1
+L6137:     //     0xca3c74: mov             x0, #-1
+L6138:     // 0xca3c78: mov             x5, x0
+L6139:     // 0xca3c7c: b               #0xca3c90
+L6140:     // 0xca3c80: r1 = LoadInt32Instr(r0)
+L6141:     //     0xca3c80: sbfx            x1, x0, #1, #0x1f
+L6142:     //     0xca3c84: tbz             w0, #0, #0xca3c8c
+L6143:     //     0xca3c88: ldur            x1, [x0, #7]
+L6144:     // 0xca3c8c: mov             x5, x1
+L6145:     // 0xca3c90: stur            x5, [fp, #-0x40]
+L6146:     // 0xca3c94: cmp             w3, NULL
+L6147:     // 0xca3c98: b.ne            #0xca3ca4
+L6148:     // 0xca3c9c: r0 = Null
+L6149:     //     0xca3c9c: mov             x0, NULL
+L6150:     // 0xca3ca0: b               #0xca3cbc
+L6151:     // 0xca3ca4: LoadField: r6 = r3->field_23
+L6152:     //     0xca3ca4: ldur            x6, [x3, #0x23]
+L6153:     // 0xca3ca8: r0 = BoxInt64Instr(r6)
+L6154:     //     0xca3ca8: sbfiz           x0, x6, #1, #0x1f
+L6155:     //     0xca3cac: cmp             x6, x0, asr #1
+L6156:     //     0xca3cb0: b.eq            #0xca3cbc
+L6157:     //     0xca3cb4: bl              #0x117bf28  ; AllocateMintSharedWithoutFPURegsStub
+L6158:     //     0xca3cb8: stur            x6, [x0, #7]
+L6159:     // 0xca3cbc: cmp             w0, NULL
+L6160:     // 0xca3cc0: b.eq            #0xca3cd8
+L6161:     // 0xca3cc4: r1 = LoadInt32Instr(r0)
+L6162:     //     0xca3cc4: sbfx            x1, x0, #1, #0x1f
+L6163:     //     0xca3cc8: tbz             w0, #0, #0xca3cd0
+L6164:     //     0xca3ccc: ldur            x1, [x0, #7]
+L6165:     // 0xca3cd0: mov             x0, x1
+L6166:     // 0xca3cd4: b               #0xca3cdc
+L6167:     // 0xca3cd8: r0 = -1
+L6168:     //     0xca3cd8: mov             x0, #-1
+L6169:     // 0xca3cdc: mov             x1, x2
+L6170:     // 0xca3ce0: stur            x0, [fp, #-0x38]
+L6171:     // 0xca3ce4: r0 = tagName()
+L6172:     //     0xca3ce4: bl              #0x710754  ; [package:avaz_vocabulary/src/model/vocabulary/vocabulary_item.dart] VocabularyItem::tagName
+L6173:     // 0xca3ce8: stur            x0, [fp, #-0x30]
+L6174:     // 0xca3cec: r0 = PathItem()
+L6175:     //     0xca3cec: bl              #0x7270ec  ; AllocatePathItemStub -> PathItem (size=0x24)
+L6176:     // 0xca3cf0: mov             x1, x0
+L6177:     // 0xca3cf4: ldur            x0, [fp, #-0x40]
+L6178:     // 0xca3cf8: StoreField: r1->field_13 = r0
+L6179:     //     0xca3cf8: stur            x0, [x1, #0x13]
+L6180:     // 0xca3cfc: ldur            x0, [fp, #-0x38]
+L6181:     // 0xca3d00: StoreField: r1->field_b = r0
+L6182:     //     0xca3d00: stur            x0, [x1, #0xb]
+L6183:     // 0xca3d04: ldur            x0, [fp, #-0x18]
+L6184:     // 0xca3d08: StoreField: r1->field_7 = r0
+L6185:     //     0xca3d08: stur            w0, [x1, #7]
+L6186:     // 0xca3d0c: ldur            x0, [fp, #-0x30]
+L6187:     // 0xca3d10: StoreField: r1->field_1b = r0
+L6188:     //     0xca3d10: stur            w0, [x1, #0x1b]
+L6189:     // 0xca3d14: r0 = Instance_PathItemType
+L6190:     //     0xca3d14: add             x0, PP, #0x17, lsl #12  ; [pp+0x17008] Obj!PathItemType@fb4e11
+L6191:     //     0xca3d18: ldr             x0, [x0, #8]
+L6192:     // 0xca3d1c: StoreField: r1->field_1f = r0
+L6193:     //     0xca3d1c: stur            w0, [x1, #0x1f]
+L6194:     // 0xca3d20: mov             x2, x1
+L6195:     // 0xca3d24: ldur            x1, [fp, #-0x28]
+L6196:     // 0xca3d28: r0 = pushToPath()
+L6197:     //     0xca3d28: bl              #0xca3e80  ; [package:avaz_pictures_grid/src/model/picture_grid_model.dart] PathData::pushToPath
+L6198:     // 0xca3d2c: ldur            x0, [fp, #-0x48]
+L6199:     // 0xca3d30: cmp             w0, NULL
+L6200:     // 0xca3d34: b.ne            #0xca3d40
+L6201:     // 0xca3d38: r1 = Null
+L6202:     //     0xca3d38: mov             x1, NULL
+L6203:     // 0xca3d3c: b               #0xca3d48
+L6204:     // 0xca3d40: LoadField: r1 = r0->field_6b
+L6205:     //     0xca3d40: ldur            w1, [x0, #0x6b]
+L6206:     // 0xca3d44: DecompressPointer r1
+L6207:     //     0xca3d44: add             x1, x1, HEAP, lsl #32
+L6208:     // 0xca3d48: cmp             w1, NULL
+L6209:     // 0xca3d4c: b.ne            #0xca3da0
+L6210:     // 0xca3d50: cmp             w0, NULL
+L6211:     // 0xca3d54: b.ne            #0xca3d60
+L6212:     // 0xca3d58: r0 = Null
+L6213:     //     0xca3d58: mov             x0, NULL
+L6214:     // 0xca3d5c: b               #0xca3d78
+L6215:     // 0xca3d60: LoadField: r2 = r0->field_7
+L6216:     //     0xca3d60: ldur            x2, [x0, #7]
+L6217:     // 0xca3d64: r0 = BoxInt64Instr(r2)
+L6218:     //     0xca3d64: sbfiz           x0, x2, #1, #0x1f
+L6219:     //     0xca3d68: cmp             x2, x0, asr #1
+L6220:     //     0xca3d6c: b.eq            #0xca3d78
+L6221:     //     0xca3d70: bl              #0x117bf28  ; AllocateMintSharedWithoutFPURegsStub
+L6222:     //     0xca3d74: stur            x2, [x0, #7]
+L6223:     // 0xca3d78: cmp             w0, NULL
+L6224:     // 0xca3d7c: b.eq            #0xca3d94
+L6225:     // 0xca3d80: r1 = LoadInt32Instr(r0)
+L6226:     //     0xca3d80: sbfx            x1, x0, #1, #0x1f
+L6227:     //     0xca3d84: tbz             w0, #0, #0xca3d8c
+L6228:     //     0xca3d88: ldur            x1, [x0, #7]
+L6229:     // 0xca3d8c: mov             x0, x1
+L6230:     // 0xca3d90: b               #0xca3d98
+L6231:     // 0xca3d94: r0 = -1
+L6232:     //     0xca3d94: mov             x0, #-1
+L6233:     // 0xca3d98: mov             x2, x0
+L6234:     // 0xca3d9c: b               #0xca3db0
+L6235:     // 0xca3da0: r0 = LoadInt32Instr(r1)
+L6236:     //     0xca3da0: sbfx            x0, x1, #1, #0x1f
+L6237:     //     0xca3da4: tbz             w1, #0, #0xca3dac
+L6238:     //     0xca3da8: ldur            x0, [x1, #7]
+L6239:     // 0xca3dac: mov             x2, x0
+L6240:     // 0xca3db0: ldur            x0, [fp, #-0x10]
+L6241:     // 0xca3db4: ldur            x16, [fp, #-0x28]
+L6242:     // 0xca3db8: str             x16, [SP]
+L6243:     // 0xca3dbc: mov             x1, x0
+L6244:     // 0xca3dc0: r4 = const [0, 0x3, 0x1, 0x2, pathData, 0x2, null]
+L6245:     //     0xca3dc0: add             x4, PP, #0x17, lsl #12  ; [pp+0x174f0] List(7) [0, 0x3, 0x1, 0x2, "pathData", 0x2, Null]
+L6246:     //     0xca3dc4: ldr             x4, [x4, #0x4f0]
+L6247:     // 0xca3dc8: r0 = _getGridModelFromVocabulary()
+L6248:     //     0xca3dc8: bl              #0x790c64  ; [package:avaz_pictures_grid/src/bloc/picture_grid/picture_grid_bloc.dart] PictureGridBloc::_getGridModelFromVocabulary
+L6249:     // 0xca3dcc: mov             x1, x0
+L6250:     // 0xca3dd0: stur            x1, [fp, #-0x18]
+L6251:     // 0xca3dd4: r0 = Await()
+L6252:     //     0xca3dd4: bl              #0x6ff788  ; AwaitStub
+L6253:     // 0xca3dd8: mov             x3, x0
+L6254:     // 0xca3ddc: ldur            x2, [fp, #-0x10]
+L6255:     // 0xca3de0: stur            x3, [fp, #-0x18]
+L6256:     // 0xca3de4: LoadField: r1 = r2->field_13
+L6257:     //     0xca3de4: ldur            w1, [x2, #0x13]
+L6258:     // 0xca3de8: DecompressPointer r1
+L6259:     //     0xca3de8: add             x1, x1, HEAP, lsl #32
+L6260:     // 0xca3dec: r0 = LoadClassIdInstr(r1)
+L6261:     //     0xca3dec: ldur            x0, [x1, #-1]
+L6262:     //     0xca3df0: ubfx            x0, x0, #0xc, #0x14
+L6263:     // 0xca3df4: r0 = GDT[cid_x0 + -0x1000]()
+L6264:     //     0xca3df4: sub             lr, x0, #1, lsl #12
+L6265:     //     0xca3df8: ldr             lr, [x21, lr, lsl #3]
+L6266:     //     0xca3dfc: blr             lr
+L6267:     // 0xca3e00: mov             x2, x0
+L6268:     // 0xca3e04: ldur            x0, [fp, #-0x10]
+L6269:     // 0xca3e08: stur            x2, [fp, #-0x28]
+L6270:     // 0xca3e0c: LoadField: r1 = r0->field_13
+L6271:     //     0xca3e0c: ldur            w1, [x0, #0x13]
+L6272:     // 0xca3e10: DecompressPointer r1
+L6273:     //     0xca3e10: add             x1, x1, HEAP, lsl #32
+L6274:     // 0xca3e14: r0 = LoadClassIdInstr(r1)
+L6275:     //     0xca3e14: ldur            x0, [x1, #-1]
+L6276:     //     0xca3e18: ubfx            x0, x0, #0xc, #0x14
+L6277:     // 0xca3e1c: r0 = GDT[cid_x0 + -0xff8]()
+L6278:     //     0xca3e1c: sub             lr, x0, #0xff8
+L6279:     //     0xca3e20: ldr             lr, [x21, lr, lsl #3]
+L6280:     //     0xca3e24: blr             lr
+L6281:     // 0xca3e28: r0 = CurrentPictureGrid()
+L6282:     //     0xca3e28: bl              #0xcb7300  ; AllocateCurrentPictureGridStub -> CurrentPictureGrid (size=0x24)
+L6283:     // 0xca3e2c: mov             x1, x0
+L6284:     // 0xca3e30: ldur            x0, [fp, #-0x28]
+L6285:     // 0xca3e34: ArrayStore: r1[0] = r0  ; List_4
+L6286:     //     0xca3e34: stur            w0, [x1, #0x17]
+L6287:     // 0xca3e38: r2 = false
+L6288:     //     0xca3e38: add             x2, NULL, #0x30  ; false
+L6289:     // 0xca3e3c: StoreField: r1->field_1f = r2
+L6290:     //     0xca3e3c: stur            w2, [x1, #0x1f]
+L6291:     // 0xca3e40: ldur            x3, [fp, #-0x18]
+L6292:     // 0xca3e44: StoreField: r1->field_7 = r3
+L6293:     //     0xca3e44: stur            w3, [x1, #7]
+L6294:     // 0xca3e48: StoreField: r1->field_f = r0
+L6295:     //     0xca3e48: stur            w0, [x1, #0xf]
+L6296:     // 0xca3e4c: StoreField: r1->field_13 = r2
+L6297:     //     0xca3e4c: stur            w2, [x1, #0x13]
+L6298:     // 0xca3e50: mov             x2, x1
+L6299:     // 0xca3e54: ldur            x1, [fp, #-0x20]
+L6300:     // 0xca3e58: r0 = call()
+L6301:     //     0xca3e58: bl              #0x9a37a8  ; [package:bloc/src/bloc.dart] _Emitter::call
+L6302:     // 0xca3e5c: r0 = Null
+L6303:     //     0xca3e5c: mov             x0, NULL
+L6304:     // 0xca3e60: r0 = ReturnAsyncNotFuture()
+L6305:     //     0xca3e60: b               #0x6ff514  ; ReturnAsyncNotFutureStub
+L6306:     // 0xca3e64: r0 = Null
+L6307:     //     0xca3e64: mov             x0, NULL
+L6308:     // 0xca3e68: r0 = ReturnAsyncNotFuture()
+L6309:     //     0xca3e68: b               #0x6ff514  ; ReturnAsyncNotFutureStub
+L6310:     // 0xca3e6c: r0 = StackOverflowSharedWithoutFPURegs()
+L6311:     //     0xca3e6c: bl              #0x117bda8  ; StackOverflowSharedWithoutFPURegsStub
+L6312:     // 0xca3e70: b               #0xca3b2c
+L6313:     // 0xca3e74: r9 = vocabularyData
+L6314:     //     0xca3e74: add             x9, PP, #0x14, lsl #12  ; [pp+0x14e00] Field <AvazDBProvider.vocabularyData>: late (offset: 0x18)
+L6315:     //     0xca3e78: ldr             x9, [x9, #0xe00]
+L6316:     // 0xca3e7c: r0 = LateInitializationErrorSharedWithoutFPURegs()
+L6317:     //     0xca3e7c: bl              #0x117c6c0  ; LateInitializationErrorSharedWithoutFPURegsStub
+L6318:   }
+
+## Edit selection handler
+Source: asm/avaz_pictures_grid/src/bloc/picture_grid/picture_grid_bloc.dart
+Original generated lines: 22568-23130
+
+L22568:   _ _mapGridTappedToGridStateForEditMode(/* No info */) {
+L22569:     // ** addr: 0xcb5294, size: 0x644
+L22570:     // 0xcb5294: EnterFrame
+L22571:     //     0xcb5294: stp             fp, lr, [SP, #-0x10]!
+L22572:     //     0xcb5298: mov             fp, SP
+L22573:     // 0xcb529c: AllocStack(0x50)
+L22574:     //     0xcb529c: sub             SP, SP, #0x50
+L22575:     // 0xcb52a0: SetupParameters(PictureGridBloc this /* r1 => r3, fp-0x10 */, dynamic _ /* r2 => r2, fp-0x18 */, dynamic _ /* r3 => r0, fp-0x20 */)
+L22576:     //     0xcb52a0: mov             x0, x3
+L22577:     //     0xcb52a4: stur            x3, [fp, #-0x20]
+L22578:     //     0xcb52a8: mov             x3, x1
+L22579:     //     0xcb52ac: stur            x1, [fp, #-0x10]
+L22580:     //     0xcb52b0: stur            x2, [fp, #-0x18]
+L22581:     // 0xcb52b4: CheckStackOverflow
+L22582:     //     0xcb52b4: ldr             x16, [THR, #0x48]  ; THR::stack_limit
+L22583:     //     0xcb52b8: cmp             SP, x16
+L22584:     //     0xcb52bc: b.ls            #0xcb5878
+L22585:     // 0xcb52c0: LoadField: r1 = r3->field_13
+L22586:     //     0xcb52c0: ldur            w1, [x3, #0x13]
+L22587:     // 0xcb52c4: DecompressPointer r1
+L22588:     //     0xcb52c4: add             x1, x1, HEAP, lsl #32
+L22589:     // 0xcb52c8: LoadField: r4 = r1->field_7
+L22590:     //     0xcb52c8: ldur            w4, [x1, #7]
+L22591:     // 0xcb52cc: DecompressPointer r4
+L22592:     //     0xcb52cc: add             x4, x4, HEAP, lsl #32
+L22593:     // 0xcb52d0: LoadField: r5 = r4->field_43
+L22594:     //     0xcb52d0: ldur            w5, [x4, #0x43]
+L22595:     // 0xcb52d4: DecompressPointer r5
+L22596:     //     0xcb52d4: add             x5, x5, HEAP, lsl #32
+L22597:     // 0xcb52d8: stur            x5, [fp, #-8]
+L22598:     // 0xcb52dc: LoadField: r1 = r3->field_3b
+L22599:     //     0xcb52dc: ldur            w1, [x3, #0x3b]
+L22600:     // 0xcb52e0: DecompressPointer r1
+L22601:     //     0xcb52e0: add             x1, x1, HEAP, lsl #32
+L22602:     // 0xcb52e4: LoadField: r4 = r1->field_33
+L22603:     //     0xcb52e4: ldur            w4, [x1, #0x33]
+L22604:     // 0xcb52e8: DecompressPointer r4
+L22605:     //     0xcb52e8: add             x4, x4, HEAP, lsl #32
+L22606:     // 0xcb52ec: ldr             x16, [THR, #0x90]  ; THR::object_sentinel
+L22607:     // 0xcb52f0: cmp             w4, w16
+L22608:     // 0xcb52f4: b.eq            #0xcb5880
+L22609:     // 0xcb52f8: LoadField: r1 = r4->field_1f
+L22610:     //     0xcb52f8: ldur            w1, [x4, #0x1f]
+L22611:     // 0xcb52fc: DecompressPointer r1
+L22612:     //     0xcb52fc: add             x1, x1, HEAP, lsl #32
+L22613:     // 0xcb5300: ldr             x16, [THR, #0x90]  ; THR::object_sentinel
+L22614:     // 0xcb5304: cmp             w1, w16
+L22615:     // 0xcb5308: b.eq            #0xcb588c
+L22616:     // 0xcb530c: r0 = getDoubleTapWarningCount()
+L22617:     //     0xcb530c: bl              #0xcb5c10  ; [package:avaz_settings/src/data/settings/common_settings_data.dart] CommonSettingsData::getDoubleTapWarningCount
+L22618:     // 0xcb5310: mov             x2, x0
+L22619:     // 0xcb5314: ldur            x0, [fp, #-0x18]
+L22620:     // 0xcb5318: stur            x2, [fp, #-0x28]
+L22621:     // 0xcb531c: LoadField: r1 = r0->field_7
+L22622:     //     0xcb531c: ldur            w1, [x0, #7]
+L22623:     // 0xcb5320: DecompressPointer r1
+L22624:     //     0xcb5320: add             x1, x1, HEAP, lsl #32
+L22625:     // 0xcb5324: LoadField: r0 = r1->field_7
+L22626:     //     0xcb5324: ldur            w0, [x1, #7]
+L22627:     // 0xcb5328: DecompressPointer r0
+L22628:     //     0xcb5328: add             x0, x0, HEAP, lsl #32
+L22629:     // 0xcb532c: mov             x1, x0
+L22630:     // 0xcb5330: stur            x0, [fp, #-0x18]
+L22631:     // 0xcb5334: r0 = itemType()
+L22632:     //     0xcb5334: bl              #0x718780  ; [package:avaz_vocabulary/src/model/vocabulary/vocabulary_item.dart] VocabularyItem::itemType
+L22633:     // 0xcb5338: r16 = Instance_VocabularyItemType
+L22634:     //     0xcb5338: add             x16, PP, #0x17, lsl #12  ; [pp+0x17cc8] Obj!VocabularyItemType@fb5251
+L22635:     //     0xcb533c: ldr             x16, [x16, #0xcc8]
+L22636:     // 0xcb5340: cmp             w0, w16
+L22637:     // 0xcb5344: b.ne            #0xcb54ac
+L22638:     // 0xcb5348: ldur            x0, [fp, #-0x10]
+L22639:     // 0xcb534c: LoadField: r1 = r0->field_13
+L22640:     //     0xcb534c: ldur            w1, [x0, #0x13]
+L22641:     // 0xcb5350: DecompressPointer r1
+L22642:     //     0xcb5350: add             x1, x1, HEAP, lsl #32
+L22643:     // 0xcb5354: LoadField: r2 = r1->field_7
+L22644:     //     0xcb5354: ldur            w2, [x1, #7]
+L22645:     // 0xcb5358: DecompressPointer r2
+L22646:     //     0xcb5358: add             x2, x2, HEAP, lsl #32
+L22647:     // 0xcb535c: mov             x1, x2
+L22648:     // 0xcb5360: ldur            x2, [fp, #-0x18]
+L22649:     // 0xcb5364: r0 = isItemSelected()
+L22650:     //     0xcb5364: bl              #0xc66ef8  ; [package:avaz_pictures_grid/src/model/picture_grid_model.dart] PictureGridModel::isItemSelected
+L22651:     // 0xcb5368: tbz             w0, #4, #0xcb54a4
+L22652:     // 0xcb536c: ldur            x0, [fp, #-8]
+L22653:     // 0xcb5370: tbz             w0, #4, #0xcb549c
+L22654:     // 0xcb5374: ldur            x1, [fp, #-0x28]
+L22655:     // 0xcb5378: cmp             x1, #5
+L22656:     // 0xcb537c: b.ge            #0xcb549c
+L22657:     // 0xcb5380: ldur            x0, [fp, #-0x10]
+L22658:     // 0xcb5384: r0 = LoadStaticField(0xe38)
+L22659:     //     0xcb5384: ldr             x0, [THR, #0x78]  ; THR::field_table_values
+L22660:     //     0xcb5388: ldr             x0, [x0, #0x1c70]
+L22661:     // 0xcb538c: ldr             x16, [THR, #0x90]  ; THR::object_sentinel
+L22662:     // 0xcb5390: cmp             w0, w16
+L22663:     // 0xcb5394: b.ne            #0xcb53a4
+L22664:     // 0xcb5398: r2 = dialogServiceLocator
+L22665:     //     0xcb5398: add             x2, PP, #0xa, lsl #12  ; [pp+0xa2a8] Field <::.dialogServiceLocator>: static late (offset: 0xe38)
+L22666:     //     0xcb539c: ldr             x2, [x2, #0x2a8]
+L22667:     // 0xcb53a0: r0 = InitLateStaticField()
+L22668:     //     0xcb53a0: bl              #0x1179dc8  ; InitLateStaticFieldStub
+L22669:     // 0xcb53a4: r16 = <DialogService>
+L22670:     //     0xcb53a4: add             x16, PP, #0xa, lsl #12  ; [pp+0xa2b8] TypeArguments: <DialogService>
+L22671:     //     0xcb53a8: ldr             x16, [x16, #0x2b8]
+L22672:     // 0xcb53ac: stp             x0, x16, [SP]
+L22673:     // 0xcb53b0: r4 = const [0x1, 0x1, 0x1, 0x1, null]
+L22674:     //     0xcb53b0: ldr             x4, [PP, #0xe10]  ; [pp+0xe10] List(5) [0x1, 0x1, 0x1, 0x1, Null]
+L22675:     // 0xcb53b4: r0 = call()
+L22676:     //     0xcb53b4: bl              #0x785408  ; [package:get_it/get_it.dart] _GetItImplementation::call
+L22677:     // 0xcb53b8: stur            x0, [fp, #-0x30]
+L22678:     // 0xcb53bc: r0 = LoadStaticField(0xe3c)
+L22679:     //     0xcb53bc: ldr             x0, [THR, #0x78]  ; THR::field_table_values
+L22680:     //     0xcb53c0: ldr             x0, [x0, #0x1c78]
+L22681:     // 0xcb53c4: ldr             x16, [THR, #0x90]  ; THR::object_sentinel
+L22682:     // 0xcb53c8: cmp             w0, w16
+L22683:     // 0xcb53cc: b.ne            #0xcb53dc
+L22684:     // 0xcb53d0: r2 = instance
+L22685:     //     0xcb53d0: add             x2, PP, #0x10, lsl #12  ; [pp+0x10390] Field <AvazStrings.instance>: static late final (offset: 0xe3c)
+L22686:     //     0xcb53d4: ldr             x2, [x2, #0x390]
+L22687:     // 0xcb53d8: r0 = InitLateFinalStaticField()
+L22688:     //     0xcb53d8: bl              #0x1179d60  ; InitLateFinalStaticFieldStub
+L22689:     // 0xcb53dc: LoadField: r1 = r0->field_7
+L22690:     //     0xcb53dc: ldur            w1, [x0, #7]
+L22691:     // 0xcb53e0: DecompressPointer r1
+L22692:     //     0xcb53e0: add             x1, x1, HEAP, lsl #32
+L22693:     // 0xcb53e4: ldr             x16, [THR, #0x90]  ; THR::object_sentinel
+L22694:     // 0xcb53e8: cmp             w1, w16
+L22695:     // 0xcb53ec: b.eq            #0xcb5898
+L22696:     // 0xcb53f0: r16 = <S>
+L22697:     //     0xcb53f0: add             x16, PP, #0x10, lsl #12  ; [pp+0x10398] TypeArguments: <S>
+L22698:     //     0xcb53f4: ldr             x16, [x16, #0x398]
+L22699:     // 0xcb53f8: stp             x1, x16, [SP, #8]
+L22700:     // 0xcb53fc: r16 = S
+L22701:     //     0xcb53fc: add             x16, PP, #0x10, lsl #12  ; [pp+0x103a0] Type: S
+L22702:     //     0xcb5400: ldr             x16, [x16, #0x3a0]
+L22703:     // 0xcb5404: str             x16, [SP]
+L22704:     // 0xcb5408: r4 = const [0x1, 0x2, 0x2, 0x2, null]
+L22705:     //     0xcb5408: ldr             x4, [PP, #0x40]  ; [pp+0x40] List(5) [0x1, 0x2, 0x2, 0x2, Null]
+L22706:     // 0xcb540c: r0 = of()
+L22707:     //     0xcb540c: bl              #0x76bee0  ; [package:flutter/src/widgets/localizations.dart] Localizations::of
+L22708:     // 0xcb5410: cmp             w0, NULL
+L22709:     // 0xcb5414: b.eq            #0xcb58a4
+L22710:     // 0xcb5418: mov             x1, x0
+L22711:     // 0xcb541c: r0 = EditMode_NavigateToFolder_InstructionText()
+L22712:     //     0xcb541c: bl              #0xcb5bc4  ; [package:avaz_localization/generated/l10n.dart] S::EditMode_NavigateToFolder_InstructionText
+L22713:     // 0xcb5420: stur            x0, [fp, #-0x38]
+L22714:     // 0xcb5424: r0 = ToastRequest()
+L22715:     //     0xcb5424: bl              #0x96dc50  ; AllocateToastRequestStub -> ToastRequest (size=0x18)
+L22716:     // 0xcb5428: mov             x1, x0
+L22717:     // 0xcb542c: ldur            x0, [fp, #-0x38]
+L22718:     // 0xcb5430: StoreField: r1->field_7 = r0
+L22719:     //     0xcb5430: stur            w0, [x1, #7]
+L22720:     // 0xcb5434: r0 = 1
+L22721:     //     0xcb5434: mov             x0, #1
+L22722:     // 0xcb5438: StoreField: r1->field_f = r0
+L22723:     //     0xcb5438: stur            x0, [x1, #0xf]
+L22724:     // 0xcb543c: r0 = Instance_ToastGravity
+L22725:     //     0xcb543c: add             x0, PP, #0x17, lsl #12  ; [pp+0x17978] Obj!ToastGravity@fb0a11
+L22726:     //     0xcb5440: ldr             x0, [x0, #0x978]
+L22727:     // 0xcb5444: StoreField: r1->field_b = r0
+L22728:     //     0xcb5444: stur            w0, [x1, #0xb]
+L22729:     // 0xcb5448: mov             x2, x1
+L22730:     // 0xcb544c: ldur            x1, [fp, #-0x30]
+L22731:     // 0xcb5450: r0 = showToast()
+L22732:     //     0xcb5450: bl              #0x96d774  ; [package:avaz_dialogs/src/services/dialog_service.dart] DialogService::showToast
+L22733:     // 0xcb5454: ldur            x0, [fp, #-0x10]
+L22734:     // 0xcb5458: LoadField: r1 = r0->field_3b
+L22735:     //     0xcb5458: ldur            w1, [x0, #0x3b]
+L22736:     // 0xcb545c: DecompressPointer r1
+L22737:     //     0xcb545c: add             x1, x1, HEAP, lsl #32
+L22738:     // 0xcb5460: LoadField: r2 = r1->field_33
+L22739:     //     0xcb5460: ldur            w2, [x1, #0x33]
+L22740:     // 0xcb5464: DecompressPointer r2
+L22741:     //     0xcb5464: add             x2, x2, HEAP, lsl #32
+L22742:     // 0xcb5468: ldr             x16, [THR, #0x90]  ; THR::object_sentinel
+L22743:     // 0xcb546c: cmp             w2, w16
+L22744:     // 0xcb5470: b.eq            #0xcb58a8
+L22745:     // 0xcb5474: LoadField: r1 = r2->field_1f
+L22746:     //     0xcb5474: ldur            w1, [x2, #0x1f]
+L22747:     // 0xcb5478: DecompressPointer r1
+L22748:     //     0xcb5478: add             x1, x1, HEAP, lsl #32
+L22749:     // 0xcb547c: ldr             x16, [THR, #0x90]  ; THR::object_sentinel
+L22750:     // 0xcb5480: cmp             w1, w16
+L22751:     // 0xcb5484: b.eq            #0xcb58b4
+L22752:     // 0xcb5488: ldur            x2, [fp, #-0x28]
+L22753:     // 0xcb548c: add             x3, x2, #1
+L22754:     // 0xcb5490: mov             x2, x3
+L22755:     // 0xcb5494: r0 = setDoubleTapWarningCount()
+L22756:     //     0xcb5494: bl              #0xcb5b5c  ; [package:avaz_settings/src/data/settings/common_settings_data.dart] CommonSettingsData::setDoubleTapWarningCount
+L22757:     // 0xcb5498: r0 = true
+L22758:     //     0xcb5498: add             x0, NULL, #0x20  ; true
+L22759:     // 0xcb549c: mov             x2, x0
+L22760:     // 0xcb54a0: b               #0xcb54b4
+L22761:     // 0xcb54a4: ldur            x0, [fp, #-8]
+L22762:     // 0xcb54a8: b               #0xcb54b0
+L22763:     // 0xcb54ac: ldur            x0, [fp, #-8]
+L22764:     // 0xcb54b0: mov             x2, x0
+L22765:     // 0xcb54b4: ldur            x0, [fp, #-0x10]
+L22766:     // 0xcb54b8: stur            x2, [fp, #-8]
+L22767:     // 0xcb54bc: LoadField: r1 = r0->field_13
+L22768:     //     0xcb54bc: ldur            w1, [x0, #0x13]
+L22769:     // 0xcb54c0: DecompressPointer r1
+L22770:     //     0xcb54c0: add             x1, x1, HEAP, lsl #32
+L22771:     // 0xcb54c4: LoadField: r3 = r1->field_7
+L22772:     //     0xcb54c4: ldur            w3, [x1, #7]
+L22773:     // 0xcb54c8: DecompressPointer r3
+L22774:     //     0xcb54c8: add             x3, x3, HEAP, lsl #32
+L22775:     // 0xcb54cc: LoadField: r1 = r3->field_27
+L22776:     //     0xcb54cc: ldur            w1, [x3, #0x27]
+L22777:     // 0xcb54d0: DecompressPointer r1
+L22778:     //     0xcb54d0: add             x1, x1, HEAP, lsl #32
+L22779:     // 0xcb54d4: tbz             w1, #4, #0xcb5868
+L22780:     // 0xcb54d8: ldur            x1, [fp, #-0x18]
+L22781:     // 0xcb54dc: r0 = itemType()
+L22782:     //     0xcb54dc: bl              #0x718780  ; [package:avaz_vocabulary/src/model/vocabulary/vocabulary_item.dart] VocabularyItem::itemType
+L22783:     // 0xcb54e0: r16 = Instance_VocabularyItemType
+L22784:     //     0xcb54e0: add             x16, PP, #0x17, lsl #12  ; [pp+0x17cd8] Obj!VocabularyItemType@fb51f1
+L22785:     //     0xcb54e4: ldr             x16, [x16, #0xcd8]
+L22786:     // 0xcb54e8: cmp             w0, w16
+L22787:     // 0xcb54ec: b.ne            #0xcb5630
+L22788:     // 0xcb54f0: ldur            x1, [fp, #-0x18]
+L22789:     // 0xcb54f4: r0 = LoadStaticField(0xe1c)
+L22790:     //     0xcb54f4: ldr             x0, [THR, #0x78]  ; THR::field_table_values
+L22791:     //     0xcb54f8: ldr             x0, [x0, #0x1c38]
+L22792:     // 0xcb54fc: ldr             x16, [THR, #0x90]  ; THR::object_sentinel
+L22793:     // 0xcb5500: cmp             w0, w16
+L22794:     // 0xcb5504: b.ne            #0xcb5514
+L22795:     // 0xcb5508: r2 = _instance
+L22796:     //     0xcb5508: add             x2, PP, #8, lsl #12  ; [pp+0x8c50] Field <MetricsLogger._instance@1138339652>: static late final (offset: 0xe1c)
+L22797:     //     0xcb550c: ldr             x2, [x2, #0xc50]
+L22798:     // 0xcb5510: r0 = InitLateFinalStaticField()
+L22799:     //     0xcb5510: bl              #0x1179d60  ; InitLateFinalStaticFieldStub
+L22800:     // 0xcb5514: LoadField: r3 = r0->field_7
+L22801:     //     0xcb5514: ldur            w3, [x0, #7]
+L22802:     // 0xcb5518: DecompressPointer r3
+L22803:     //     0xcb5518: add             x3, x3, HEAP, lsl #32
+L22804:     // 0xcb551c: ldr             x16, [THR, #0x90]  ; THR::object_sentinel
+L22805:     // 0xcb5520: cmp             w3, w16
+L22806:     // 0xcb5524: b.eq            #0xcb58c0
+L22807:     // 0xcb5528: stur            x3, [fp, #-0x30]
+L22808:     // 0xcb552c: r1 = Null
+L22809:     //     0xcb552c: mov             x1, NULL
+L22810:     // 0xcb5530: r2 = 8
+L22811:     //     0xcb5530: mov             x2, #8
+L22812:     // 0xcb5534: r0 = AllocateArray()
+L22813:     //     0xcb5534: bl              #0x117bc9c  ; AllocateArrayStub
+L22814:     // 0xcb5538: mov             x2, x0
+L22815:     // 0xcb553c: stur            x2, [fp, #-0x38]
+L22816:     // 0xcb5540: r16 = "identifier"
+L22817:     //     0xcb5540: add             x16, PP, #0x15, lsl #12  ; [pp+0x15f28] "identifier"
+L22818:     //     0xcb5544: ldr             x16, [x16, #0xf28]
+L22819:     // 0xcb5548: StoreField: r2->field_f = r16
+L22820:     //     0xcb5548: stur            w16, [x2, #0xf]
+L22821:     // 0xcb554c: ldur            x3, [fp, #-0x18]
+L22822:     // 0xcb5550: LoadField: r0 = r3->field_7
+L22823:     //     0xcb5550: ldur            w0, [x3, #7]
+L22824:     // 0xcb5554: DecompressPointer r0
+L22825:     //     0xcb5554: add             x0, x0, HEAP, lsl #32
+L22826:     // 0xcb5558: cmp             w0, NULL
+L22827:     // 0xcb555c: b.ne            #0xcb5568
+L22828:     // 0xcb5560: r0 = Null
+L22829:     //     0xcb5560: mov             x0, NULL
+L22830:     // 0xcb5564: b               #0xcb5580
+L22831:     // 0xcb5568: LoadField: r4 = r0->field_7
+L22832:     //     0xcb5568: ldur            x4, [x0, #7]
+L22833:     // 0xcb556c: r0 = BoxInt64Instr(r4)
+L22834:     //     0xcb556c: sbfiz           x0, x4, #1, #0x1f
+L22835:     //     0xcb5570: cmp             x4, x0, asr #1
+L22836:     //     0xcb5574: b.eq            #0xcb5580
+L22837:     //     0xcb5578: bl              #0x117bf28  ; AllocateMintSharedWithoutFPURegsStub
+L22838:     //     0xcb557c: stur            x4, [x0, #7]
+L22839:     // 0xcb5580: cmp             w0, NULL
+L22840:     // 0xcb5584: b.eq            #0xcb559c
+L22841:     // 0xcb5588: r1 = LoadInt32Instr(r0)
+L22842:     //     0xcb5588: sbfx            x1, x0, #1, #0x1f
+L22843:     //     0xcb558c: tbz             w0, #0, #0xcb5594
+L22844:     //     0xcb5590: ldur            x1, [x0, #7]
+L22845:     // 0xcb5594: mov             x5, x1
+L22846:     // 0xcb5598: b               #0xcb55a0
+L22847:     // 0xcb559c: r5 = -1
+L22848:     //     0xcb559c: mov             x5, #-1
+L22849:     // 0xcb55a0: ldur            x4, [fp, #-0x30]
+L22850:     // 0xcb55a4: r0 = BoxInt64Instr(r5)
+L22851:     //     0xcb55a4: sbfiz           x0, x5, #1, #0x1f
+L22852:     //     0xcb55a8: cmp             x5, x0, asr #1
+L22853:     //     0xcb55ac: b.eq            #0xcb55b8
+L22854:     //     0xcb55b0: bl              #0x117bf28  ; AllocateMintSharedWithoutFPURegsStub
+L22855:     //     0xcb55b4: stur            x5, [x0, #7]
+L22856:     // 0xcb55b8: StoreField: r2->field_13 = r0
+L22857:     //     0xcb55b8: stur            w0, [x2, #0x13]
+L22858:     // 0xcb55bc: r16 = "name"
+L22859:     //     0xcb55bc: ldr             x16, [PP, #0x6ab0]  ; [pp+0x6ab0] "name"
+L22860:     // 0xcb55c0: ArrayStore: r2[0] = r16  ; List_4
+L22861:     //     0xcb55c0: stur            w16, [x2, #0x17]
+L22862:     // 0xcb55c4: mov             x1, x3
+L22863:     // 0xcb55c8: r0 = tagName()
+L22864:     //     0xcb55c8: bl              #0x710754  ; [package:avaz_vocabulary/src/model/vocabulary/vocabulary_item.dart] VocabularyItem::tagName
+L22865:     // 0xcb55cc: ldur            x1, [fp, #-0x38]
+L22866:     // 0xcb55d0: ArrayStore: r1[3] = r0  ; List_4
+L22867:     //     0xcb55d0: add             x25, x1, #0x1b
+L22868:     //     0xcb55d4: str             w0, [x25]
+L22869:     //     0xcb55d8: tbz             w0, #0, #0xcb55f4
+L22870:     //     0xcb55dc: ldurb           w16, [x1, #-1]
+L22871:     //     0xcb55e0: ldurb           w17, [x0, #-1]
+L22872:     //     0xcb55e4: and             x16, x17, x16, lsr #2
+L22873:     //     0xcb55e8: tst             x16, HEAP, lsr #32
+L22874:     //     0xcb55ec: b.eq            #0xcb55f4
+L22875:     //     0xcb55f0: bl              #0x1179ec4  ; ArrayWriteBarrierStub
+L22876:     // 0xcb55f4: r16 = <String, dynamic>
+L22877:     //     0xcb55f4: ldr             x16, [PP, #0x2e48]  ; [pp+0x2e48] TypeArguments: <String, dynamic>
+L22878:     // 0xcb55f8: ldur            lr, [fp, #-0x38]
+L22879:     // 0xcb55fc: stp             lr, x16, [SP]
+L22880:     // 0xcb5600: r0 = Map._fromLiteral()
+L22881:     //     0xcb5600: bl              #0x6df014  ; [dart:core] Map::Map._fromLiteral
+L22882:     // 0xcb5604: ldur            x1, [fp, #-0x30]
+L22883:     // 0xcb5608: r2 = LoadClassIdInstr(r1)
+L22884:     //     0xcb5608: ldur            x2, [x1, #-1]
+L22885:     //     0xcb560c: ubfx            x2, x2, #0xc, #0x14
+L22886:     // 0xcb5610: mov             x3, x0
+L22887:     // 0xcb5614: mov             x0, x2
+L22888:     // 0xcb5618: r2 = "Selected Word"
+L22889:     //     0xcb5618: add             x2, PP, #0x19, lsl #12  ; [pp+0x19870] "Selected Word"
+L22890:     //     0xcb561c: ldr             x2, [x2, #0x870]
+L22891:     // 0xcb5620: r0 = GDT[cid_x0 + -0x1000]()
+L22892:     //     0xcb5620: sub             lr, x0, #1, lsl #12
+L22893:     //     0xcb5624: ldr             lr, [x21, lr, lsl #3]
+L22894:     //     0xcb5628: blr             lr
+L22895:     // 0xcb562c: b               #0xcb576c
+L22896:     // 0xcb5630: ldur            x1, [fp, #-0x18]
+L22897:     // 0xcb5634: r0 = LoadStaticField(0xe1c)
+L22898:     //     0xcb5634: ldr             x0, [THR, #0x78]  ; THR::field_table_values
+L22899:     //     0xcb5638: ldr             x0, [x0, #0x1c38]
+L22900:     // 0xcb563c: ldr             x16, [THR, #0x90]  ; THR::object_sentinel
+L22901:     // 0xcb5640: cmp             w0, w16
+L22902:     // 0xcb5644: b.ne            #0xcb5654
+L22903:     // 0xcb5648: r2 = _instance
+L22904:     //     0xcb5648: add             x2, PP, #8, lsl #12  ; [pp+0x8c50] Field <MetricsLogger._instance@1138339652>: static late final (offset: 0xe1c)
+L22905:     //     0xcb564c: ldr             x2, [x2, #0xc50]
+L22906:     // 0xcb5650: r0 = InitLateFinalStaticField()
+L22907:     //     0xcb5650: bl              #0x1179d60  ; InitLateFinalStaticFieldStub
+L22908:     // 0xcb5654: LoadField: r3 = r0->field_7
+L22909:     //     0xcb5654: ldur            w3, [x0, #7]
+L22910:     // 0xcb5658: DecompressPointer r3
+L22911:     //     0xcb5658: add             x3, x3, HEAP, lsl #32
+L22912:     // 0xcb565c: ldr             x16, [THR, #0x90]  ; THR::object_sentinel
+L22913:     // 0xcb5660: cmp             w3, w16
+L22914:     // 0xcb5664: b.eq            #0xcb58cc
+L22915:     // 0xcb5668: stur            x3, [fp, #-0x30]
+L22916:     // 0xcb566c: r1 = Null
+L22917:     //     0xcb566c: mov             x1, NULL
+L22918:     // 0xcb5670: r2 = 8
+L22919:     //     0xcb5670: mov             x2, #8
+L22920:     // 0xcb5674: r0 = AllocateArray()
+L22921:     //     0xcb5674: bl              #0x117bc9c  ; AllocateArrayStub
+L22922:     // 0xcb5678: mov             x2, x0
+L22923:     // 0xcb567c: stur            x2, [fp, #-0x38]
+L22924:     // 0xcb5680: r16 = "identifier"
+L22925:     //     0xcb5680: add             x16, PP, #0x15, lsl #12  ; [pp+0x15f28] "identifier"
+L22926:     //     0xcb5684: ldr             x16, [x16, #0xf28]
+L22927:     // 0xcb5688: StoreField: r2->field_f = r16
+L22928:     //     0xcb5688: stur            w16, [x2, #0xf]
+L22929:     // 0xcb568c: ldur            x3, [fp, #-0x18]
+L22930:     // 0xcb5690: LoadField: r0 = r3->field_7
+L22931:     //     0xcb5690: ldur            w0, [x3, #7]
+L22932:     // 0xcb5694: DecompressPointer r0
+L22933:     //     0xcb5694: add             x0, x0, HEAP, lsl #32
+L22934:     // 0xcb5698: cmp             w0, NULL
+L22935:     // 0xcb569c: b.ne            #0xcb56a8
+L22936:     // 0xcb56a0: r0 = Null
+L22937:     //     0xcb56a0: mov             x0, NULL
+L22938:     // 0xcb56a4: b               #0xcb56c0
+L22939:     // 0xcb56a8: LoadField: r4 = r0->field_7
+L22940:     //     0xcb56a8: ldur            x4, [x0, #7]
+L22941:     // 0xcb56ac: r0 = BoxInt64Instr(r4)
+L22942:     //     0xcb56ac: sbfiz           x0, x4, #1, #0x1f
+L22943:     //     0xcb56b0: cmp             x4, x0, asr #1
+L22944:     //     0xcb56b4: b.eq            #0xcb56c0
+L22945:     //     0xcb56b8: bl              #0x117bf28  ; AllocateMintSharedWithoutFPURegsStub
+L22946:     //     0xcb56bc: stur            x4, [x0, #7]
+L22947:     // 0xcb56c0: cmp             w0, NULL
+L22948:     // 0xcb56c4: b.eq            #0xcb56dc
+L22949:     // 0xcb56c8: r1 = LoadInt32Instr(r0)
+L22950:     //     0xcb56c8: sbfx            x1, x0, #1, #0x1f
+L22951:     //     0xcb56cc: tbz             w0, #0, #0xcb56d4
+L22952:     //     0xcb56d0: ldur            x1, [x0, #7]
+L22953:     // 0xcb56d4: mov             x5, x1
+L22954:     // 0xcb56d8: b               #0xcb56e0
+L22955:     // 0xcb56dc: r5 = -1
+L22956:     //     0xcb56dc: mov             x5, #-1
+L22957:     // 0xcb56e0: ldur            x4, [fp, #-0x30]
+L22958:     // 0xcb56e4: r0 = BoxInt64Instr(r5)
+L22959:     //     0xcb56e4: sbfiz           x0, x5, #1, #0x1f
+L22960:     //     0xcb56e8: cmp             x5, x0, asr #1
+L22961:     //     0xcb56ec: b.eq            #0xcb56f8
+L22962:     //     0xcb56f0: bl              #0x117bf28  ; AllocateMintSharedWithoutFPURegsStub
+L22963:     //     0xcb56f4: stur            x5, [x0, #7]
+L22964:     // 0xcb56f8: StoreField: r2->field_13 = r0
+L22965:     //     0xcb56f8: stur            w0, [x2, #0x13]
+L22966:     // 0xcb56fc: r16 = "name"
+L22967:     //     0xcb56fc: ldr             x16, [PP, #0x6ab0]  ; [pp+0x6ab0] "name"
+L22968:     // 0xcb5700: ArrayStore: r2[0] = r16  ; List_4
+L22969:     //     0xcb5700: stur            w16, [x2, #0x17]
+L22970:     // 0xcb5704: mov             x1, x3
+L22971:     // 0xcb5708: r0 = tagName()
+L22972:     //     0xcb5708: bl              #0x710754  ; [package:avaz_vocabulary/src/model/vocabulary/vocabulary_item.dart] VocabularyItem::tagName
+L22973:     // 0xcb570c: ldur            x1, [fp, #-0x38]
+L22974:     // 0xcb5710: ArrayStore: r1[3] = r0  ; List_4
+L22975:     //     0xcb5710: add             x25, x1, #0x1b
+L22976:     //     0xcb5714: str             w0, [x25]
+L22977:     //     0xcb5718: tbz             w0, #0, #0xcb5734
+L22978:     //     0xcb571c: ldurb           w16, [x1, #-1]
+L22979:     //     0xcb5720: ldurb           w17, [x0, #-1]
+L22980:     //     0xcb5724: and             x16, x17, x16, lsr #2
+L22981:     //     0xcb5728: tst             x16, HEAP, lsr #32
+L22982:     //     0xcb572c: b.eq            #0xcb5734
+L22983:     //     0xcb5730: bl              #0x1179ec4  ; ArrayWriteBarrierStub
+L22984:     // 0xcb5734: r16 = <String, dynamic>
+L22985:     //     0xcb5734: ldr             x16, [PP, #0x2e48]  ; [pp+0x2e48] TypeArguments: <String, dynamic>
+L22986:     // 0xcb5738: ldur            lr, [fp, #-0x38]
+L22987:     // 0xcb573c: stp             lr, x16, [SP]
+L22988:     // 0xcb5740: r0 = Map._fromLiteral()
+L22989:     //     0xcb5740: bl              #0x6df014  ; [dart:core] Map::Map._fromLiteral
+L22990:     // 0xcb5744: ldur            x1, [fp, #-0x30]
+L22991:     // 0xcb5748: r2 = LoadClassIdInstr(r1)
+L22992:     //     0xcb5748: ldur            x2, [x1, #-1]
+L22993:     //     0xcb574c: ubfx            x2, x2, #0xc, #0x14
+L22994:     // 0xcb5750: mov             x3, x0
+L22995:     // 0xcb5754: mov             x0, x2
+L22996:     // 0xcb5758: r2 = "Selected Category"
+L22997:     //     0xcb5758: add             x2, PP, #0x19, lsl #12  ; [pp+0x19878] "Selected Category"
+L22998:     //     0xcb575c: ldr             x2, [x2, #0x878]
+L22999:     // 0xcb5760: r0 = GDT[cid_x0 + -0x1000]()
+L23000:     //     0xcb5760: sub             lr, x0, #1, lsl #12
+L23001:     //     0xcb5764: ldr             lr, [x21, lr, lsl #3]
+L23002:     //     0xcb5768: blr             lr
+L23003:     // 0xcb576c: ldur            x0, [fp, #-0x10]
+L23004:     // 0xcb5770: LoadField: r1 = r0->field_13
+L23005:     //     0xcb5770: ldur            w1, [x0, #0x13]
+L23006:     // 0xcb5774: DecompressPointer r1
+L23007:     //     0xcb5774: add             x1, x1, HEAP, lsl #32
+L23008:     // 0xcb5778: LoadField: r2 = r1->field_7
+L23009:     //     0xcb5778: ldur            w2, [x1, #7]
+L23010:     // 0xcb577c: DecompressPointer r2
+L23011:     //     0xcb577c: add             x2, x2, HEAP, lsl #32
+L23012:     // 0xcb5780: mov             x1, x2
+L23013:     // 0xcb5784: ldur            x2, [fp, #-0x18]
+L23014:     // 0xcb5788: r0 = toggleSelection()
+L23015:     //     0xcb5788: bl              #0xcb58d8  ; [package:avaz_pictures_grid/src/model/picture_grid_model.dart] PictureGridModel::toggleSelection
+L23016:     // 0xcb578c: stur            x0, [fp, #-0x30]
+L23017:     // 0xcb5790: LoadField: r1 = r0->field_13
+L23018:     //     0xcb5790: ldur            w1, [x0, #0x13]
+L23019:     // 0xcb5794: ArrayLoad: r2 = r0[0]  ; List_4
+L23020:     //     0xcb5794: ldur            w2, [x0, #0x17]
+L23021:     // 0xcb5798: r3 = LoadInt32Instr(r1)
+L23022:     //     0xcb5798: sbfx            x3, x1, #1, #0x1f
+L23023:     // 0xcb579c: r1 = LoadInt32Instr(r2)
+L23024:     //     0xcb579c: sbfx            x1, x2, #1, #0x1f
+L23025:     // 0xcb57a0: sub             x2, x3, x1
+L23026:     // 0xcb57a4: cmp             x2, #1
+L23027:     // 0xcb57a8: b.ne            #0xcb57e4
+L23028:     // 0xcb57ac: ldur            x2, [fp, #-0x10]
+L23029:     // 0xcb57b0: LoadField: r1 = r2->field_13
+L23030:     //     0xcb57b0: ldur            w1, [x2, #0x13]
+L23031:     // 0xcb57b4: DecompressPointer r1
+L23032:     //     0xcb57b4: add             x1, x1, HEAP, lsl #32
+L23033:     // 0xcb57b8: LoadField: r3 = r1->field_7
+L23034:     //     0xcb57b8: ldur            w3, [x1, #7]
+L23035:     // 0xcb57bc: DecompressPointer r3
+L23036:     //     0xcb57bc: add             x3, x3, HEAP, lsl #32
+L23037:     // 0xcb57c0: mov             x1, x0
+L23038:     // 0xcb57c4: stur            x3, [fp, #-0x18]
+L23039:     // 0xcb57c8: r0 = first()
+L23040:     //     0xcb57c8: bl              #0x8e24dc  ; [dart:_compact_hash] __Set&_HashVMBase&SetMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashSetMixin::first
+L23041:     // 0xcb57cc: ldur            x1, [fp, #-0x18]
+L23042:     // 0xcb57d0: mov             x2, x0
+L23043:     // 0xcb57d4: r0 = isItemEnabled()
+L23044:     //     0xcb57d4: bl              #0xca89d4  ; [package:avaz_pictures_grid/src/model/picture_grid_model.dart] PictureGridModel::isItemEnabled
+L23045:     // 0xcb57d8: mov             x1, x0
+L23046:     // 0xcb57dc: ldur            x0, [fp, #-0x10]
+L23047:     // 0xcb57e0: b               #0xcb5800
+L23048:     // 0xcb57e4: ldur            x0, [fp, #-0x10]
+L23049:     // 0xcb57e8: LoadField: r1 = r0->field_13
+L23050:     //     0xcb57e8: ldur            w1, [x0, #0x13]
+L23051:     // 0xcb57ec: DecompressPointer r1
+L23052:     //     0xcb57ec: add             x1, x1, HEAP, lsl #32
+L23053:     // 0xcb57f0: LoadField: r2 = r1->field_7
+L23054:     //     0xcb57f0: ldur            w2, [x1, #7]
+L23055:     // 0xcb57f4: DecompressPointer r2
+L23056:     //     0xcb57f4: add             x2, x2, HEAP, lsl #32
+L23057:     // 0xcb57f8: LoadField: r1 = r2->field_2b
+L23058:     //     0xcb57f8: ldur            w1, [x2, #0x2b]
+L23059:     // 0xcb57fc: DecompressPointer r1
+L23060:     //     0xcb57fc: add             x1, x1, HEAP, lsl #32
+L23061:     // 0xcb5800: LoadField: r2 = r0->field_13
+L23062:     //     0xcb5800: ldur            w2, [x0, #0x13]
+L23063:     // 0xcb5804: DecompressPointer r2
+L23064:     //     0xcb5804: add             x2, x2, HEAP, lsl #32
+L23065:     // 0xcb5808: LoadField: r0 = r2->field_7
+L23066:     //     0xcb5808: ldur            w0, [x2, #7]
+L23067:     // 0xcb580c: DecompressPointer r0
+L23068:     //     0xcb580c: add             x0, x0, HEAP, lsl #32
+L23069:     // 0xcb5810: ldur            x16, [fp, #-8]
+L23070:     // 0xcb5814: stp             x1, x16, [SP, #8]
+L23071:     // 0xcb5818: ldur            x16, [fp, #-0x30]
+L23072:     // 0xcb581c: str             x16, [SP]
+L23073:     // 0xcb5820: mov             x2, x0
+L23074:     // 0xcb5824: r1 = Null
+L23075:     //     0xcb5824: mov             x1, NULL
+L23076:     // 0xcb5828: r4 = const [0, 0x5, 0x3, 0x2, hasShownDoubleTapWarning, 0x2, isEnabled, 0x3, selectedItems, 0x4, null]
+L23077:     //     0xcb5828: add             x4, PP, #0x19, lsl #12  ; [pp+0x19880] List(11) [0, 0x5, 0x3, 0x2, "hasShownDoubleTapWarning", 0x2, "isEnabled", 0x3, "selectedItems", 0x4, Null]
+L23078:     //     0xcb582c: ldr             x4, [x4, #0x880]
+L23079:     // 0xcb5830: r0 = PictureGridModel.from()
+L23080:     //     0xcb5830: bl              #0x78f3cc  ; [package:avaz_pictures_grid/src/model/picture_grid_model.dart] PictureGridModel::PictureGridModel.from
+L23081:     // 0xcb5834: stur            x0, [fp, #-8]
+L23082:     // 0xcb5838: r0 = CurrentPictureGrid()
+L23083:     //     0xcb5838: bl              #0xcb7300  ; AllocateCurrentPictureGridStub -> CurrentPictureGrid (size=0x24)
+L23084:     // 0xcb583c: mov             x1, x0
+L23085:     // 0xcb5840: r0 = false
+L23086:     //     0xcb5840: add             x0, NULL, #0x30  ; false
+L23087:     // 0xcb5844: ArrayStore: r1[0] = r0  ; List_4
+L23088:     //     0xcb5844: stur            w0, [x1, #0x17]
+L23089:     // 0xcb5848: StoreField: r1->field_1f = r0
+L23090:     //     0xcb5848: stur            w0, [x1, #0x1f]
+L23091:     // 0xcb584c: ldur            x2, [fp, #-8]
+L23092:     // 0xcb5850: StoreField: r1->field_7 = r2
+L23093:     //     0xcb5850: stur            w2, [x1, #7]
+L23094:     // 0xcb5854: StoreField: r1->field_f = r0
+L23095:     //     0xcb5854: stur            w0, [x1, #0xf]
+L23096:     // 0xcb5858: StoreField: r1->field_13 = r0
+L23097:     //     0xcb5858: stur            w0, [x1, #0x13]
+L23098:     // 0xcb585c: mov             x2, x1
+L23099:     // 0xcb5860: ldur            x1, [fp, #-0x20]
+L23100:     // 0xcb5864: r0 = call()
+L23101:     //     0xcb5864: bl              #0x9a37a8  ; [package:bloc/src/bloc.dart] _Emitter::call
+L23102:     // 0xcb5868: r0 = Null
+L23103:     //     0xcb5868: mov             x0, NULL
+L23104:     // 0xcb586c: LeaveFrame
+L23105:     //     0xcb586c: mov             SP, fp
+L23106:     //     0xcb5870: ldp             fp, lr, [SP], #0x10
+L23107:     // 0xcb5874: ret
+L23108:     //     0xcb5874: ret             
+L23109:     // 0xcb5878: r0 = StackOverflowSharedWithoutFPURegs()
+L23110:     //     0xcb5878: bl              #0x117bda8  ; StackOverflowSharedWithoutFPURegsStub
+L23111:     // 0xcb587c: b               #0xcb52c0
+L23112:     // 0xcb5880: r9 = settingsData
+L23113:     //     0xcb5880: add             x9, PP, #0x17, lsl #12  ; [pp+0x174e8] Field <SettingsBloc.settingsData>: late (offset: 0x34)
+L23114:     //     0xcb5884: ldr             x9, [x9, #0x4e8]
+L23115:     // 0xcb5888: r0 = LateInitializationErrorSharedWithoutFPURegs()
+L23116:     //     0xcb5888: bl              #0x117c6c0  ; LateInitializationErrorSharedWithoutFPURegsStub
+L23117:     // 0xcb588c: r9 = commonSettingsData
+L23118:     //     0xcb588c: add             x9, PP, #8, lsl #12  ; [pp+0x8630] Field <UserSettingsData.commonSettingsData>: late (offset: 0x20)
+L23119:     //     0xcb5890: ldr             x9, [x9, #0x630]
+L23120:     // 0xcb5894: r0 = LateInitializationErrorSharedWithoutFPURegs()
+L23121:     //     0xcb5894: bl              #0x117c6c0  ; LateInitializationErrorSharedWithoutFPURegsStub
+L23122:     // 0xcb5898: r9 = _context
+L23123:     //     0xcb5898: add             x9, PP, #0x10, lsl #12  ; [pp+0x103b0] Field <AvazStrings._context@1174154931>: late (offset: 0x8)
+L23124:     //     0xcb589c: ldr             x9, [x9, #0x3b0]
+L23125:     // 0xcb58a0: r0 = LateInitializationErrorSharedWithoutFPURegs()
+L23126:     //     0xcb58a0: bl              #0x117c6c0  ; LateInitializationErrorSharedWithoutFPURegsStub
+L23127:     // 0xcb58a4: r0 = NullCastErrorSharedWithoutFPURegs()
+L23128:     //     0xcb58a4: bl              #0x117c438  ; NullCastErrorSharedWithoutFPURegsStub
+L23129:     // 0xcb58a8: r9 = settingsData
+L23130:     //     0xcb58a8: add             x9, PP, #0x17, lsl #12  ; [pp+0x174e8] Field <SettingsBloc.settingsData>: late (offset: 0x34)
+
+## MessageBox add-vocabulary handler
+Source: asm/avaz_home_screen_commons/src/bloc/message_box/message_box_bloc.dart
+Original generated lines: 6138-6403
+
+L6138:   _ _mapAddVocabItemEventToState(/* No info */) {
+L6139:     // ** addr: 0xb45004, size: 0x304
+L6140:     // 0xb45004: EnterFrame
+L6141:     //     0xb45004: stp             fp, lr, [SP, #-0x10]!
+L6142:     //     0xb45008: mov             fp, SP
+L6143:     // 0xb4500c: AllocStack(0x68)
+L6144:     //     0xb4500c: sub             SP, SP, #0x68
+L6145:     // 0xb45010: SetupParameters(MessageBoxBloc this /* r1 => r3, fp-0x8 */, dynamic _ /* r2 => r2, fp-0x10 */, dynamic _ /* r3 => r0, fp-0x18 */)
+L6146:     //     0xb45010: mov             x0, x3
+L6147:     //     0xb45014: stur            x3, [fp, #-0x18]
+L6148:     //     0xb45018: mov             x3, x1
+L6149:     //     0xb4501c: stur            x1, [fp, #-8]
+L6150:     //     0xb45020: stur            x2, [fp, #-0x10]
+L6151:     // 0xb45024: CheckStackOverflow
+L6152:     //     0xb45024: ldr             x16, [THR, #0x48]  ; THR::stack_limit
+L6153:     //     0xb45028: cmp             SP, x16
+L6154:     //     0xb4502c: b.ls            #0xb452f4
+L6155:     // 0xb45030: mov             x1, x3
+L6156:     // 0xb45034: r0 = removeOverlay()
+L6157:     //     0xb45034: bl              #0xacabcc  ; [package:avaz_home_screen_commons/src/bloc/message_box/message_box_bloc.dart] MessageBoxBloc::removeOverlay
+L6158:     // 0xb45038: ldur            x0, [fp, #-0x10]
+L6159:     // 0xb4503c: LoadField: r1 = r0->field_b
+L6160:     //     0xb4503c: ldur            w1, [x0, #0xb]
+L6161:     // 0xb45040: DecompressPointer r1
+L6162:     //     0xb45040: add             x1, x1, HEAP, lsl #32
+L6163:     // 0xb45044: r16 = Instance_HomeScreenModes
+L6164:     //     0xb45044: add             x16, PP, #0x19, lsl #12  ; [pp+0x19220] Obj!HomeScreenModes@fb8f91
+L6165:     //     0xb45048: ldr             x16, [x16, #0x220]
+L6166:     // 0xb4504c: cmp             w1, w16
+L6167:     // 0xb45050: b.eq            #0xb452e4
+L6168:     // 0xb45054: LoadField: r2 = r0->field_7
+L6169:     //     0xb45054: ldur            w2, [x0, #7]
+L6170:     // 0xb45058: DecompressPointer r2
+L6171:     //     0xb45058: add             x2, x2, HEAP, lsl #32
+L6172:     // 0xb4505c: mov             x1, x2
+L6173:     // 0xb45060: stur            x2, [fp, #-0x20]
+L6174:     // 0xb45064: r0 = itemType()
+L6175:     //     0xb45064: bl              #0x718780  ; [package:avaz_vocabulary/src/model/vocabulary/vocabulary_item.dart] VocabularyItem::itemType
+L6176:     // 0xb45068: r16 = Instance_VocabularyItemType
+L6177:     //     0xb45068: add             x16, PP, #0x17, lsl #12  ; [pp+0x17cc8] Obj!VocabularyItemType@fb5251
+L6178:     //     0xb4506c: ldr             x16, [x16, #0xcc8]
+L6179:     // 0xb45070: cmp             w0, w16
+L6180:     // 0xb45074: b.eq            #0xb452e4
+L6181:     // 0xb45078: ldur            x0, [fp, #-8]
+L6182:     // 0xb4507c: ldur            x2, [fp, #-0x20]
+L6183:     // 0xb45080: LoadField: r1 = r0->field_13
+L6184:     //     0xb45080: ldur            w1, [x0, #0x13]
+L6185:     // 0xb45084: DecompressPointer r1
+L6186:     //     0xb45084: add             x1, x1, HEAP, lsl #32
+L6187:     // 0xb45088: LoadField: r3 = r1->field_7
+L6188:     //     0xb45088: ldur            w3, [x1, #7]
+L6189:     // 0xb4508c: DecompressPointer r3
+L6190:     //     0xb4508c: add             x3, x3, HEAP, lsl #32
+L6191:     // 0xb45090: stur            x3, [fp, #-0x30]
+L6192:     // 0xb45094: LoadField: r4 = r2->field_7
+L6193:     //     0xb45094: ldur            w4, [x2, #7]
+L6194:     // 0xb45098: DecompressPointer r4
+L6195:     //     0xb45098: add             x4, x4, HEAP, lsl #32
+L6196:     // 0xb4509c: stur            x4, [fp, #-0x10]
+L6197:     // 0xb450a0: cmp             w4, NULL
+L6198:     // 0xb450a4: b.ne            #0xb450b0
+L6199:     // 0xb450a8: r0 = Null
+L6200:     //     0xb450a8: mov             x0, NULL
+L6201:     // 0xb450ac: b               #0xb450c8
+L6202:     // 0xb450b0: LoadField: r5 = r4->field_7
+L6203:     //     0xb450b0: ldur            x5, [x4, #7]
+L6204:     // 0xb450b4: r0 = BoxInt64Instr(r5)
+L6205:     //     0xb450b4: sbfiz           x0, x5, #1, #0x1f
+L6206:     //     0xb450b8: cmp             x5, x0, asr #1
+L6207:     //     0xb450bc: b.eq            #0xb450c8
+L6208:     //     0xb450c0: bl              #0x117bf28  ; AllocateMintSharedWithoutFPURegsStub
+L6209:     //     0xb450c4: stur            x5, [x0, #7]
+L6210:     // 0xb450c8: cmp             w0, NULL
+L6211:     // 0xb450cc: b.eq            #0xb450e4
+L6212:     // 0xb450d0: r1 = LoadInt32Instr(r0)
+L6213:     //     0xb450d0: sbfx            x1, x0, #1, #0x1f
+L6214:     //     0xb450d4: tbz             w0, #0, #0xb450dc
+L6215:     //     0xb450d8: ldur            x1, [x0, #7]
+L6216:     // 0xb450dc: mov             x0, x1
+L6217:     // 0xb450e0: b               #0xb450e8
+L6218:     // 0xb450e4: r0 = -1
+L6219:     //     0xb450e4: mov             x0, #-1
+L6220:     // 0xb450e8: stur            x0, [fp, #-0x28]
+L6221:     // 0xb450ec: LoadField: r1 = r2->field_b
+L6222:     //     0xb450ec: ldur            w1, [x2, #0xb]
+L6223:     // 0xb450f0: DecompressPointer r1
+L6224:     //     0xb450f0: add             x1, x1, HEAP, lsl #32
+L6225:     // 0xb450f4: cmp             w1, NULL
+L6226:     // 0xb450f8: b.ne            #0xb45104
+L6227:     // 0xb450fc: r1 = Null
+L6228:     //     0xb450fc: mov             x1, NULL
+L6229:     // 0xb45100: b               #0xb45110
+L6230:     // 0xb45104: ArrayLoad: r5 = r1[0]  ; List_4
+L6231:     //     0xb45104: ldur            w5, [x1, #0x17]
+L6232:     // 0xb45108: DecompressPointer r5
+L6233:     //     0xb45108: add             x5, x5, HEAP, lsl #32
+L6234:     // 0xb4510c: mov             x1, x5
+L6235:     // 0xb45110: cmp             w1, NULL
+L6236:     // 0xb45114: b.eq            #0xb45120
+L6237:     // 0xb45118: mov             x5, x1
+L6238:     // 0xb4511c: b               #0xb45124
+L6239:     // 0xb45120: r5 = ""
+L6240:     //     0xb45120: ldr             x5, [PP, #0x150]  ; [pp+0x150] ""
+L6241:     // 0xb45124: mov             x1, x2
+L6242:     // 0xb45128: stur            x5, [fp, #-8]
+L6243:     // 0xb4512c: r0 = hasAudioData()
+L6244:     //     0xb4512c: bl              #0x9b6124  ; [package:avaz_vocabulary/src/model/vocabulary/vocabulary_item.dart] VocabularyItem::hasAudioData
+L6245:     // 0xb45130: tbnz            w0, #4, #0xb45144
+L6246:     // 0xb45134: ldur            x1, [fp, #-0x20]
+L6247:     // 0xb45138: r0 = audioData()
+L6248:     //     0xb45138: bl              #0x9b619c  ; [package:avaz_vocabulary/src/model/vocabulary/vocabulary_item.dart] VocabularyItem::audioData
+L6249:     // 0xb4513c: mov             x2, x0
+L6250:     // 0xb45140: b               #0xb45148
+L6251:     // 0xb45144: r2 = Null
+L6252:     //     0xb45144: mov             x2, NULL
+L6253:     // 0xb45148: ldur            x0, [fp, #-0x10]
+L6254:     // 0xb4514c: ldur            x1, [fp, #-0x20]
+L6255:     // 0xb45150: stur            x2, [fp, #-0x38]
+L6256:     // 0xb45154: r0 = imagePath()
+L6257:     //     0xb45154: bl              #0x9b8fb4  ; [package:avaz_vocabulary/src/model/vocabulary/vocabulary_item.dart] VocabularyItem::imagePath
+L6258:     // 0xb45158: ldur            x1, [fp, #-0x20]
+L6259:     // 0xb4515c: stur            x0, [fp, #-0x40]
+L6260:     // 0xb45160: r0 = tagName()
+L6261:     //     0xb45160: bl              #0x710754  ; [package:avaz_vocabulary/src/model/vocabulary/vocabulary_item.dart] VocabularyItem::tagName
+L6262:     // 0xb45164: mov             x2, x0
+L6263:     // 0xb45168: ldur            x0, [fp, #-0x10]
+L6264:     // 0xb4516c: stur            x2, [fp, #-0x48]
+L6265:     // 0xb45170: cmp             w0, NULL
+L6266:     // 0xb45174: b.ne            #0xb45180
+L6267:     // 0xb45178: r0 = Null
+L6268:     //     0xb45178: mov             x0, NULL
+L6269:     // 0xb4517c: b               #0xb451a8
+L6270:     // 0xb45180: LoadField: r1 = r0->field_6f
+L6271:     //     0xb45180: ldur            w1, [x0, #0x6f]
+L6272:     // 0xb45184: DecompressPointer r1
+L6273:     //     0xb45184: add             x1, x1, HEAP, lsl #32
+L6274:     // 0xb45188: ldr             x16, [THR, #0x90]  ; THR::object_sentinel
+L6275:     // 0xb4518c: cmp             w1, w16
+L6276:     // 0xb45190: b.eq            #0xb452fc
+L6277:     // 0xb45194: cmp             w1, NULL
+L6278:     // 0xb45198: b.ne            #0xb451a4
+L6279:     // 0xb4519c: r0 = Null
+L6280:     //     0xb4519c: mov             x0, NULL
+L6281:     // 0xb451a0: b               #0xb451a8
+L6282:     // 0xb451a4: r0 = customMorphsAsCommaSeparated()
+L6283:     //     0xb451a4: bl              #0xb45308  ; [package:avaz_vocabulary/src/model/vocabulary/vocabulary_item_property.dart] VocabularyItemProperties::customMorphsAsCommaSeparated
+L6284:     // 0xb451a8: cmp             w0, NULL
+L6285:     // 0xb451ac: b.ne            #0xb451d0
+L6286:     // 0xb451b0: ldur            x0, [fp, #-0x10]
+L6287:     // 0xb451b4: cmp             w0, NULL
+L6288:     // 0xb451b8: b.ne            #0xb451c4
+L6289:     // 0xb451bc: r0 = Null
+L6290:     //     0xb451bc: mov             x0, NULL
+L6291:     // 0xb451c0: b               #0xb451d0
+L6292:     // 0xb451c4: LoadField: r1 = r0->field_67
+L6293:     //     0xb451c4: ldur            w1, [x0, #0x67]
+L6294:     // 0xb451c8: DecompressPointer r1
+L6295:     //     0xb451c8: add             x1, x1, HEAP, lsl #32
+L6296:     // 0xb451cc: mov             x0, x1
+L6297:     // 0xb451d0: ldur            x1, [fp, #-0x20]
+L6298:     // 0xb451d4: stur            x0, [fp, #-0x10]
+L6299:     // 0xb451d8: r0 = itemColor()
+L6300:     //     0xb451d8: bl              #0x9bc89c  ; [package:avaz_vocabulary/src/model/vocabulary/vocabulary_item.dart] VocabularyItem::itemColor
+L6301:     // 0xb451dc: LoadField: r2 = r0->field_7
+L6302:     //     0xb451dc: ldur            x2, [x0, #7]
+L6303:     // 0xb451e0: cmp             x2, #0x17
+L6304:     // 0xb451e4: b.gt            #0xb45278
+L6305:     // 0xb451e8: r0 = BoxInt64Instr(r2)
+L6306:     //     0xb451e8: sbfiz           x0, x2, #1, #0x1f
+L6307:     //     0xb451ec: cmp             x2, x0, asr #1
+L6308:     //     0xb451f0: b.eq            #0xb451fc
+L6309:     //     0xb451f4: bl              #0x117bf28  ; AllocateMintSharedWithoutFPURegsStub
+L6310:     //     0xb451f8: stur            x2, [x0, #7]
+L6311:     // 0xb451fc: r1 = _Int32List
+L6312:     //     0xb451fc: add             x1, PP, #0x1b, lsl #12  ; [pp+0x1bde0] _Int32List(24) [0x214, 0x214, 0x214, 0x220, 0x220, 0x220, 0x22c, 0x22c, 0x22c, 0x238, 0x238, 0x238, 0x244, 0x244, 0x244, 0x250, 0x250, 0x250, 0x25c, 0x25c, 0x25c, 0x268, 0x268, 0x268]
+L6313:     //     0xb45200: ldr             x1, [x1, #0xde0]
+L6314:     // 0xb45204: ArrayLoad: r1 = r1[r0]  ; TypedSigned_4
+L6315:     //     0xb45204: add             x16, x1, w0, sxtw #1
+L6316:     //     0xb45208: ldursw          x1, [x16, #0x17]
+L6317:     // 0xb4520c: adr             x2, #0xb45004
+L6318:     // 0xb45210: add             x2, x2, x1
+L6319:     // 0xb45214: br              x2
+L6320:     // 0xb45218: r0 = "thing"
+L6321:     //     0xb45218: add             x0, PP, #0x19, lsl #12  ; [pp+0x19288] "thing"
+L6322:     //     0xb4521c: ldr             x0, [x0, #0x288]
+L6323:     // 0xb45220: b               #0xb4527c
+L6324:     // 0xb45224: r0 = "verb"
+L6325:     //     0xb45224: add             x0, PP, #0x19, lsl #12  ; [pp+0x19290] "verb"
+L6326:     //     0xb45228: ldr             x0, [x0, #0x290]
+L6327:     // 0xb4522c: b               #0xb4527c
+L6328:     // 0xb45230: r0 = "phrases"
+L6329:     //     0xb45230: add             x0, PP, #0x16, lsl #12  ; [pp+0x165f8] "phrases"
+L6330:     //     0xb45234: ldr             x0, [x0, #0x5f8]
+L6331:     // 0xb45238: b               #0xb4527c
+L6332:     // 0xb4523c: r0 = "people"
+L6333:     //     0xb4523c: add             x0, PP, #0x19, lsl #12  ; [pp+0x19298] "people"
+L6334:     //     0xb45240: ldr             x0, [x0, #0x298]
+L6335:     // 0xb45244: b               #0xb4527c
+L6336:     // 0xb45248: r0 = "place"
+L6337:     //     0xb45248: add             x0, PP, #0x19, lsl #12  ; [pp+0x192a0] "place"
+L6338:     //     0xb4524c: ldr             x0, [x0, #0x2a0]
+L6339:     // 0xb45250: b               #0xb4527c
+L6340:     // 0xb45254: r0 = "questions and time"
+L6341:     //     0xb45254: add             x0, PP, #0x19, lsl #12  ; [pp+0x192a8] "questions and time"
+L6342:     //     0xb45258: ldr             x0, [x0, #0x2a8]
+L6343:     // 0xb4525c: b               #0xb4527c
+L6344:     // 0xb45260: r0 = "adjective"
+L6345:     //     0xb45260: add             x0, PP, #0x16, lsl #12  ; [pp+0x165e0] "adjective"
+L6346:     //     0xb45264: ldr             x0, [x0, #0x5e0]
+L6347:     // 0xb45268: b               #0xb4527c
+L6348:     // 0xb4526c: r0 = "short words"
+L6349:     //     0xb4526c: add             x0, PP, #0x19, lsl #12  ; [pp+0x192b0] "short words"
+L6350:     //     0xb45270: ldr             x0, [x0, #0x2b0]
+L6351:     // 0xb45274: b               #0xb4527c
+L6352:     // 0xb45278: r0 = ""
+L6353:     //     0xb45278: ldr             x0, [PP, #0x150]  ; [pp+0x150] ""
+L6354:     // 0xb4527c: ldur            x16, [fp, #-8]
+L6355:     // 0xb45280: ldur            lr, [fp, #-0x38]
+L6356:     // 0xb45284: stp             lr, x16, [SP, #0x10]
+L6357:     // 0xb45288: ldur            x16, [fp, #-0x10]
+L6358:     // 0xb4528c: stp             x0, x16, [SP]
+L6359:     // 0xb45290: ldur            x1, [fp, #-0x30]
+L6360:     // 0xb45294: ldur            x2, [fp, #-0x28]
+L6361:     // 0xb45298: ldur            x3, [fp, #-0x40]
+L6362:     // 0xb4529c: ldur            x5, [fp, #-0x48]
+L6363:     // 0xb452a0: r4 = const [0, 0x8, 0x4, 0x4, audioData, 0x5, overrideWordForms, 0x6, partOfSpeech, 0x4, wordTypeForOverride, 0x7, null]
+L6364:     //     0xb452a0: add             x4, PP, #0x1b, lsl #12  ; [pp+0x1bde8] List(13) [0, 0x8, 0x4, 0x4, "audioData", 0x5, "overrideWordForms", 0x6, "partOfSpeech", 0x4, "wordTypeForOverride", 0x7, Null]
+L6365:     //     0xb452a4: ldr             x4, [x4, #0xde8]
+L6366:     // 0xb452a8: r0 = addItemToMessageBox()
+L6367:     //     0xb452a8: bl              #0xb40f34  ; [package:avaz_home_screen_commons/src/model/message_box/message_box_model.dart] MessageBoxModel::addItemToMessageBox
+L6368:     // 0xb452ac: str             x0, [SP]
+L6369:     // 0xb452b0: ldur            x2, [fp, #-0x30]
+L6370:     // 0xb452b4: r1 = Null
+L6371:     //     0xb452b4: mov             x1, NULL
+L6372:     // 0xb452b8: r4 = const [0, 0x3, 0x1, 0x2, messageBoxItems, 0x2, null]
+L6373:     //     0xb452b8: add             x4, PP, #0x1a, lsl #12  ; [pp+0x1add8] List(7) [0, 0x3, 0x1, 0x2, "messageBoxItems", 0x2, Null]
+L6374:     //     0xb452bc: ldr             x4, [x4, #0xdd8]
+L6375:     // 0xb452c0: r0 = MessageBoxModel.from()
+L6376:     //     0xb452c0: bl              #0xb3ec64  ; [package:avaz_home_screen_commons/src/model/message_box/message_box_model.dart] MessageBoxModel::MessageBoxModel.from
+L6377:     // 0xb452c4: stur            x0, [fp, #-8]
+L6378:     // 0xb452c8: r0 = CurrentMessageBoxState()
+L6379:     //     0xb452c8: bl              #0xb4570c  ; AllocateCurrentMessageBoxStateStub -> CurrentMessageBoxState (size=0xc)
+L6380:     // 0xb452cc: mov             x1, x0
+L6381:     // 0xb452d0: ldur            x0, [fp, #-8]
+L6382:     // 0xb452d4: StoreField: r1->field_7 = r0
+L6383:     //     0xb452d4: stur            w0, [x1, #7]
+L6384:     // 0xb452d8: mov             x2, x1
+L6385:     // 0xb452dc: ldur            x1, [fp, #-0x18]
+L6386:     // 0xb452e0: r0 = call()
+L6387:     //     0xb452e0: bl              #0x9a37a8  ; [package:bloc/src/bloc.dart] _Emitter::call
+L6388:     // 0xb452e4: r0 = Null
+L6389:     //     0xb452e4: mov             x0, NULL
+L6390:     // 0xb452e8: LeaveFrame
+L6391:     //     0xb452e8: mov             SP, fp
+L6392:     //     0xb452ec: ldp             fp, lr, [SP], #0x10
+L6393:     // 0xb452f0: ret
+L6394:     //     0xb452f0: ret             
+L6395:     // 0xb452f4: r0 = StackOverflowSharedWithoutFPURegs()
+L6396:     //     0xb452f4: bl              #0x117bda8  ; StackOverflowSharedWithoutFPURegsStub
+L6397:     // 0xb452f8: b               #0xb45030
+L6398:     // 0xb452fc: r9 = extraPropsObjs
+L6399:     //     0xb452fc: add             x9, PP, #0x16, lsl #12  ; [pp+0x161a0] Field <PagesetItem.extraPropsObjs>: late final (offset: 0x70)
+L6400:     //     0xb45300: ldr             x9, [x9, #0x1a0]
+L6401:     // 0xb45304: r0 = LateInitializationErrorSharedWithoutFPURegs()
+L6402:     //     0xb45304: bl              #0x117c6c0  ; LateInitializationErrorSharedWithoutFPURegsStub
+L6403:   }
+

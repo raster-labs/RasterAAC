@@ -1,0 +1,214 @@
+{
+  "recordedAt": "2026-11-03T15:14:02.570Z",
+  "scope": "Isolated local startup and synthetic integration; not production or physical authenticator qualification",
+  "project": "avaz-react",
+  "appOrigin": "http://localhost:8089",
+  "identityOrigin": "http://localhost:8180",
+  "portDeviation": "8088 belonged to an unrelated existing service; left untouched; local8089 used instead",
+  "checks": {
+    "composeDevelopmentParsed": true,
+    "composeProductionParsedWithExplicitInputs": true,
+    "productionMissingInputsRejected": true,
+    "productionCaddyValidatedWithoutNetwork": true,
+    "nodeAndShellSyntax": true,
+    "secretGenerationIdempotent": true,
+    "secretSourceFiles0600": true,
+    "keycloakMigrationExited0": true,
+    "applicationMigrationExited0": true,
+    "runtimeDatabaseCrossConnectDenied": true,
+    "runtimeSchemaCreateDenied": true,
+    "rolesNoSuperuserCreateRoleCreateDbBypassRls": true,
+    "keycloakRuntimeValidateOnlyReady": true,
+    "keycloakPublicTables": 101,
+    "appliedApplicationMigrations": [
+      "001_initial.sql",
+      "002_audit_permissions.sql"
+    ],
+    "runtimeAuditAppendOnly": {
+      "select": true,
+      "insert": true,
+      "update": false,
+      "delete": false,
+      "truncate": false
+    },
+    "mediaVolume": {
+      "uid": 1000,
+      "gid": 1000,
+      "mode": "0700",
+      "apiUserWriteVerified": true,
+      "nocopyConfigured": true
+    },
+    "mediaReadiness": {
+      "testedAt": "2026-11-03T15:14:02.570Z",
+      "readyStatus": 200,
+      "database": true,
+      "mediaWritable": true,
+      "identityConfigured": true,
+      "nonrootUid": 1000,
+      "writeReadRemovePassed": true,
+      "missingMediaReadyStatus": 503,
+      "missingMediaDatabase": true,
+      "missingMediaWritable": false,
+      "liveMediaMountNoCopy": true
+    }
+  },
+  "containers": [
+    {
+      "service": "postgres",
+      "running": true,
+      "health": "healthy",
+      "imageId": "sha256:5c4783a8cc3f0074912164f94dfa1be4e043438f0f707cf968d7af9a0d31a2c8",
+      "imageReference": "postgres:18.6-bookworm@sha256:5c4783a8cc3f0074912164f94dfa1be4e043438f0f707cf968d7af9a0d31a2c8",
+      "user": "999:999",
+      "readonlyRootfs": true,
+      "capDrop": [
+        "ALL"
+      ],
+      "hostPorts": {}
+    },
+    {
+      "service": "keycloak",
+      "running": true,
+      "health": "healthy",
+      "imageId": "sha256:e4a36a0cb2751a285cfffe38c338f31a0e26d5dd230e76ccedc1707a588f9a1a",
+      "imageReference": "avaz-react-keycloak:local",
+      "user": "1000",
+      "readonlyRootfs": true,
+      "capDrop": [
+        "ALL"
+      ],
+      "hostPorts": {
+        "8080/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "8180"
+          }
+        ]
+      }
+    },
+    {
+      "service": "api",
+      "running": true,
+      "health": "healthy",
+      "imageId": "sha256:f84c805d4c259b708f55dc101e0599b5fd5a885ed2f369df3f3392fadf841d64",
+      "imageReference": "avaz-react-api:local",
+      "user": "node",
+      "readonlyRootfs": true,
+      "capDrop": [
+        "ALL"
+      ],
+      "hostPorts": {}
+    },
+    {
+      "service": "edge",
+      "running": true,
+      "health": "healthy",
+      "imageId": "sha256:d2d449a621f75858e0432336b3501812693b4403382bdc295cc669f9ffe3b58c",
+      "imageReference": "avaz-react-edge:local",
+      "user": "1000:1000",
+      "readonlyRootfs": true,
+      "capDrop": [
+        "ALL"
+      ],
+      "hostPorts": {
+        "8080/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "8089"
+          }
+        ]
+      }
+    },
+    {
+      "service": "mail-sink",
+      "running": true,
+      "health": null,
+      "imageId": "sha256:bc0a2afd3b74ce12222fc8bab99271e66257f021078f5f4a5d687a77d280c1d9",
+      "imageReference": "node:26.13.0-bookworm-slim@sha256:bc0a2afd3b74ce12222fc8bab99271e66257f021078f5f4a5d687a77d280c1d9",
+      "user": "1000:1000",
+      "readonlyRootfs": true,
+      "capDrop": [
+        "ALL"
+      ],
+      "hostPorts": {}
+    }
+  ],
+  "passkeyIntegration": {
+    "result": "passed",
+    "testedAt": "2026-11-03T14:48:27.141Z",
+    "baseOrigin": "http://localhost:8089",
+    "virtualAuthenticator": true,
+    "physicalAuthenticatorQualified": false,
+    "assertionCount": 3,
+    "checks": [
+      "missing/plain PKCE and password grant rejected by actual identity server",
+      "real Keycloak registration with resident virtual authenticator",
+      "passkey assertion, code PKCE exchange and opaque HttpOnly BFF cookie",
+      "state-changing request rejects missing CSRF; scoped profile creation works",
+      "stale auth rejected, fresh WebAuthn step-up rotates session and rejects old cookie",
+      "CSRF-protected BFF logout and IdP logout remove access",
+      "real Keycloak signed backchannel revocation removes BFF session"
+    ]
+  },
+  "sourceHashes": {
+    "compose.yaml": "43095722611a1399207a9609b77f0be7a87294e8845a8fd991bf56eb931fdce8",
+    "compose.production.yaml": "64b573d7b74510c4b5c40a336c152ee0c2403babc1840a6f0a3a53f6808f46e7",
+    "infra/keycloak/avaz-realm.json": "3c7193e031f770ce5b6490ee37a3bebf8f453c835d8f884d0fafe1e63bf287b9",
+    "infra/postgres/10-databases.sh": "3e1d3293e933493522cb678d048d682afee0a7791e999449ed815aff5611204f",
+    "tests/auth-passkey.mjs": "43d11c77b815ff40a88819f6422cb54d8dc0fc3577204a1cf11d7192b56a5eb6",
+    "scripts/backup-local.mjs": "daacf06f3c5a9e58fc73a7ea0ac82381a325b1edc882fbd8194f945a99b91efd",
+    "infra/backup/media-stream.mjs": "430429e8fade9d57659779c997a994c18c105662a970f65f5b27f61cf9a58da7",
+    "infra/backup/verify.mjs": "4c7a547fefd5b87393ec4f4fa2e9d66382c2f738f05cfaf34aee591f44289123",
+    "docs/OPERATIONS.md": "64a0dc6af4ea6389e9a372a8910c14022fd958bf73522a7c4ea711095ac9caa6"
+  },
+  "limits": [
+    "Real physical authenticator and tablet/browser qualification outstanding",
+    "Production domains, TLS issuance, external secret storage and deployment not exercised",
+    "Keycloak recovery and production administrator enrollment are not supplied by the synthetic fixture",
+    "Source/image revisions continue to evolve during implementation; rerun integrated tests on final images",
+    "Local encrypted dump/media drill passed; production ACL restoration, off-host key custody, WAL/PITR and RPO/RTO remain unqualified"
+  ],
+  "encryptedBackupIntegration": {
+    "result": "passed",
+    "testedAt": "2026-11-03T15:11:25.808Z",
+    "checks": [
+      "Database schema/counts and nonempty synthetic media restore verified",
+      "Unauthenticated manifest rejected before restore",
+      "Ciphertext tampering rejected before restore",
+      "Truncated component rejected before restore",
+      "Symlink component rejected before restore",
+      "Directory outside private backup root rejected",
+      "Backup root traversal rejected"
+    ],
+    "restoration": {
+      "result": "passed",
+      "testedAt": "2026-11-03T15:11:25.526Z",
+      "backupId": "backup-20261103T151120934Z-8a4f2014e01e456d",
+      "manifestAuthenticated": true,
+      "allComponentsAuthenticatedBeforeRestore": true,
+      "databases": [
+        {
+          "database": "avaz",
+          "tables": 12,
+          "rowsVerified": true,
+          "schemaVerified": true
+        },
+        {
+          "database": "keycloak",
+          "tables": 101,
+          "rowsVerified": true,
+          "schemaVerified": true
+        }
+      ],
+      "media": {
+        "files": 1,
+        "bytes": 131073,
+        "treeSha256": "39ed115bfd8a29bb1b7be8b6ec3b059eed15359c2b12efa89b43da8b5081a7c1"
+      },
+      "liveDatabasesRestored": false,
+      "disposableCleanup": true,
+      "aclRestorationQualified": false
+    },
+    "fixtureRemoved": true
+  }
+}

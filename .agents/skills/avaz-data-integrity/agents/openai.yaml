@@ -1,0 +1,4 @@
+interface:
+  display_name: "Avaz Data Integrity"
+  short_description: "Preserve vocabulary identity and recoverability"
+  default_prompt: "Use $avaz-data-integrity for the authorized Avaz React task in this workspace."

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "phase": "implementation",
+  "implementationStarted": true,
+  "backendRuntimeMajor": 26,
+  "databaseMajor": 18,
+  "identityProvider": "Keycloak",
+  "passkeysRequiredForPrimaryOnlineSignIn": true,
+  "authFlow": "OIDC Authorization Code with PKCE S256 via confidential Node BFF",
+  "browserCredential": "Opaque Secure HttpOnly host-only session cookie",
+  "authorizationAuthority": "Node policy using current PostgreSQL profile grants/ownership; no browser decision is authoritative",
+  "offlineCommunication": "Separate locally provisioned access policy; not a server identity assertion and not remotely revocable while disconnected",
+  "secretsInBrowser": false,
+  "reverseEngineeringPreventionGuaranteed": false,
+  "docker": {
+    "planned": true,
+    "provisioned": true,
+    "publicEntry": "TLS edge only; protocol auth endpoints routed deliberately",
+    "databasePublic": false,
+    "adminPublic": false,
+    "secretsInImage": false,
+    "rootlessPreferred": true,
+    "nonRootServicesRequiredWhereSupported": true,
+    "leastPrivilegeExceptionsRequireEvidence": true,
+    "scope": "Isolated local development; production not deployed"
+  },
+  "milestones": [
+    "S01",
+    "B01",
+    "B02",
+    "M13",
+    "M15",
+    "M16"
+  ],
+  "sourcesReviewedOn": "2026-11-03"
+}

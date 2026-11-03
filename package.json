@@ -1,0 +1,32 @@
+{
+  "name": "avaz-react-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "React AAC workspace with Node.js, PostgreSQL, passkey identity and Docker",
+  "engines": {
+    "node": ">=26 <27"
+  },
+  "scripts": {
+    "setup:check": "node scripts/check-setup.mjs",
+    "dev": "npm run dev -w @avaz/web",
+    "build": "npm run build -w @avaz/api && npm run build -w @avaz/web",
+    "typecheck": "npm run typecheck -w @avaz/domain && npm run typecheck -w @avaz/web && npm run build -w @avaz/api",
+    "test": "npm run test -w @avaz/domain && npm run test -w @avaz/web && npm run test -w @avaz/api",
+    "test:e2e": "playwright test",
+    "dev:secrets": "node scripts/dev-secrets.mjs",
+    "stack:up": "node scripts/dev-stack.mjs up",
+    "stack:down": "node scripts/dev-stack.mjs down"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "@types/node": "26.6.6",
+    "fake-indexeddb": "6.2.7",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "realm": "avaz",
+  "enabled": true,
+  "displayName": "Avaz Web",
+  "sslRequired": "${AVAZ_REALM_SSL_REQUIRED}",
+  "registrationAllowed": false,
+  "resetPasswordAllowed": false,
+  "rememberMe": false,
+  "loginWithEmailAllowed": false,
+  "duplicateEmailsAllowed": false,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": true,
+  "failureFactor": 5,
+  "waitIncrementSeconds": 60,
+  "maxFailureWaitSeconds": 900,
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 28800,
+  "accessTokenLifespan": 300,
+  "accessCodeLifespan": 60,
+  "actionTokenGeneratedByAdminLifespan": 300,
+  "revokeRefreshToken": true,
+  "refreshTokenMaxReuse": 0,
+  "webAuthnPolicyPasswordlessRpEntityName": "Avaz Web",
+  "webAuthnPolicyPasswordlessRpId": "${AVAZ_RP_ID}",
+  "webAuthnPolicyPasswordlessSignatureAlgorithms": [
+    "ES256",
+    "RS256"
+  ],
+  "webAuthnPolicyPasswordlessAttestationConveyancePreference": "none",
+  "webAuthnPolicyPasswordlessResidentKey": "required",
+  "webAuthnPolicyPasswordlessUserVerificationRequirement": "required",
+  "webAuthnPolicyPasswordlessAvoidSameAuthenticatorRegister": true,
+  "browserFlow": "avaz-passkey-browser",
+  "authenticationFlows": [
+    {
+      "alias": "avaz-passkey-browser",
+      "description": "Passkey-only login; no password or OTP fallback",
+      "providerId": "basic-flow",
+      "topLevel": true,
+      "builtIn": false,
+      "authenticationExecutions": [
+        {
+          "authenticator": "auth-cookie",
+          "requirement": "ALTERNATIVE",
+          "priority": 10,
+          "authenticatorFlow": false,
+          "userSetupAllowed": false
+        },
+        {
+          "authenticator": "webauthn-authenticator-passwordless",
+          "requirement": "ALTERNATIVE",
+          "priority": 20,
+          "authenticatorFlow": false,
+          "userSetupAllowed": false
+        }
+      ]
+    }
+  ],
+  "requiredActions": [
+    {
+      "alias": "webauthn-register-passwordless",
+      "name": "Register passkey",
+      "providerId": "webauthn-register-passwordless",
+      "enabled": true,
+      "defaultAction": false,
+      "priority": 10
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "avaz-bff",
+      "name": "Avaz confidential BFF",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${AVAZ_CLIENT_SECRET}",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "fullScopeAllowed": false,
+      "redirectUris": [
+        "${AVAZ_APP_ORIGIN}/auth/callback"
+      ],
+      "webOrigins": [
+        "${AVAZ_APP_ORIGIN}"
+      ],
+      "rootUrl": "${AVAZ_APP_ORIGIN}",
+      "baseUrl": "${AVAZ_APP_ORIGIN}/",
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "${AVAZ_APP_ORIGIN}/",
+        "backchannel.logout.url": "${AVAZ_BACKCHANNEL_URL}",
+        "backchannel.logout.session.required": "true",
+        "backchannel.logout.revoke.offline.tokens": "true"
+      },
+      "defaultClientScopes": [
+        "basic",
+        "profile",
+        "email"
+      ],
+      "optionalClientScopes": []
+    }
+  ],
+  "smtpServer": {
+    "host": "${AVAZ_SMTP_HOST}",
+    "port": "1025",
+    "from": "${AVAZ_SMTP_FROM}",
+    "ssl": "false",
+    "starttls": "false",
+    "auth": "false"
+  }
+}

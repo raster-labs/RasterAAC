@@ -1,0 +1,30 @@
+flowchart TD
+  %% Proposed reconstruction. Arrows show supplied data or capability.
+  store["Vocabulary repository<br/>ZID joins and grid variants"]
+  settings["Settings adapter<br/>41 exported keys and local prefs"]
+  edit["Backup and edit services<br/>Decode, validate and commit"]
+  board["Board resolver<br/>Parents, pointers and coordinates"]
+  language["Language services<br/>Keyboard, prediction, word forms"]
+  audio["Speech and media adapters<br/>Audio refs, TTS and missing assets"]
+  actions["Interaction controller<br/>Word, folder, morphology, actions"]
+  input["Accessible input<br/>Touch, keyboard, switch adapter"]
+  navigation["Navigation state<br/>Context stack and scroll viewport"]
+  sentence["Composition state<br/>Shared tokens and typed text"]
+  playback["Playback state<br/>Queue, cancellation, errors"]
+  ui["Persistent React shell<br/>Grid or keyboard and sentence strip"]
+  settings --> board
+  settings --> language
+  store --> board
+  store --> language
+  store --> audio
+  edit --> store
+  board --> actions
+  language --> actions
+  input --> actions
+  actions --> navigation
+  actions --> sentence
+  actions --> playback
+  audio --> playback
+  navigation --> ui
+  sentence --> ui
+  playback --> ui

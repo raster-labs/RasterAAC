@@ -1,0 +1,4 @@
+interface:
+  display_name: "Avaz Passkey Identity"
+  short_description: "Design passkey sessions and recovery boundaries"
+  default_prompt: "Use $avaz-passkey-identity for the authorized Avaz task in this workspace."

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "agents": [
+    ".codex/agents/avaz-backend-engineer.toml",
+    ".codex/agents/avaz-data-engineer.toml",
+    ".codex/agents/avaz-identity-engineer.toml",
+    ".codex/agents/avaz-parity-reviewer.toml",
+    ".codex/agents/avaz-platform-engineer.toml",
+    ".codex/agents/avaz-runtime-engineer.toml",
+    ".codex/agents/avaz-security-reviewer.toml",
+    ".codex/agents/avaz-ui-engineer.toml"
+  ],
+  "skills": [
+    "avaz-container-operations",
+    "avaz-data-integrity",
+    "avaz-milestone-delivery",
+    "avaz-parity-audit",
+    "avaz-passkey-identity",
+    "avaz-secure-backend",
+    "avaz-security-review"
+  ],
+  "maxConcurrentChildren": 3,
+  "runningWorkersStartedBySetup": false,
+  "automaticImplementation": false
+}

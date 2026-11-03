@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1020" viewBox="0 0 1280 1020">
+<rect width="1280" height="1020" fill="white"/>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#64748b"/></marker></defs>
+<path d="M230,150 C230,195.0 230,195.0 230,240" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M345,150 C345,195.0 525,195.0 525,240" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M525,150 C525,195.0 230,195.0 230,240" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M640,150 C640,195.0 640,195.0 640,240" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M755,150 C755,195.0 1050,195.0 1050,240" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M880,100 L810,100" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M230,340 C230,385.0 640,385.0 640,430" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M640,340 C640,385.0 640,385.0 640,430" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M400,480 L470,480" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M640,530 C640,575.0 230,575.0 230,620" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M640,530 C640,575.0 640,575.0 640,620" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M640,530 C640,575.0 1050,575.0 1050,620" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M1050,340 C1050,480.0 1050,480.0 1050,620" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M230,720 C230,765.0 640,765.0 640,810" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M640,720 C640,765.0 640,765.0 640,810" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M1050,720 C1050,765.0 640,765.0 640,810" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="470" y="50" width="340" height="100" rx="10" fill="#eaf2f8" stroke="#60768b" stroke-width="1.5"/>
+<text x="640" y="90" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="600" fill="#172b3e">Vocabulary repository</text>
+<text x="640" y="118" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#172b3e">ZID joins and grid variants</text>
+<rect x="60" y="50" width="340" height="100" rx="10" fill="#eaf2f8" stroke="#60768b" stroke-width="1.5"/>
+<text x="230" y="90" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="600" fill="#172b3e">Settings adapter</text>
+<text x="230" y="118" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#172b3e">41 exported keys and local prefs</text>
+<rect x="880" y="50" width="340" height="100" rx="10" fill="#eaf2f8" stroke="#60768b" stroke-width="1.5"/>
+<text x="1050" y="90" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="600" fill="#172b3e">Backup and edit services</text>
+<text x="1050" y="118" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#172b3e">Decode, validate and commit</text>
+<rect x="60" y="240" width="340" height="100" rx="10" fill="#f4f6f8" stroke="#60768b" stroke-width="1.5"/>
+<text x="230" y="280" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="600" fill="#172b3e">Board resolver</text>
+<text x="230" y="308" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#172b3e">Parents, pointers and coordinates</text>
+<rect x="470" y="240" width="340" height="100" rx="10" fill="#f4f6f8" stroke="#60768b" stroke-width="1.5"/>
+<text x="640" y="280" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="600" fill="#172b3e">Language services</text>
+<text x="640" y="308" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#172b3e">Keyboard, prediction, word forms</text>
+<rect x="880" y="240" width="340" height="100" rx="10" fill="#f4f6f8" stroke="#60768b" stroke-width="1.5"/>
+<text x="1050" y="280" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="600" fill="#172b3e">Speech and media adapters</text>
+<text x="1050" y="308" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#172b3e">Audio refs, TTS and missing assets</text>
+<rect x="470" y="430" width="340" height="100" rx="10" fill="#dbe9f4" stroke="#60768b" stroke-width="1.5"/>
+<text x="640" y="470" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="600" fill="#172b3e">Interaction controller</text>
+<text x="640" y="498" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#172b3e">Word, folder, morphology, actions</text>
+<rect x="60" y="430" width="340" height="100" rx="10" fill="#f4f6f8" stroke="#60768b" stroke-width="1.5"/>
+<text x="230" y="470" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="600" fill="#172b3e">Accessible input</text>
+<text x="230" y="498" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#172b3e">Touch, keyboard, switch adapter</text>
+<rect x="60" y="620" width="340" height="100" rx="10" fill="#f4f6f8" stroke="#60768b" stroke-width="1.5"/>
+<text x="230" y="660" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="600" fill="#172b3e">Navigation state</text>
+<text x="230" y="688" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#172b3e">Context stack and scroll viewport</text>
+<rect x="470" y="620" width="340" height="100" rx="10" fill="#f4f6f8" stroke="#60768b" stroke-width="1.5"/>
+<text x="640" y="660" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="600" fill="#172b3e">Composition state</text>
+<text x="640" y="688" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#172b3e">Shared tokens and typed text</text>
+<rect x="880" y="620" width="340" height="100" rx="10" fill="#f4f6f8" stroke="#60768b" stroke-width="1.5"/>
+<text x="1050" y="660" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="600" fill="#172b3e">Playback state</text>
+<text x="1050" y="688" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#172b3e">Queue, cancellation, errors</text>
+<rect x="470" y="810" width="340" height="100" rx="10" fill="#dbe9f4" stroke="#60768b" stroke-width="1.5"/>
+<text x="640" y="850" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="600" fill="#172b3e">Persistent React shell</text>
+<text x="640" y="878" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#172b3e">Grid or keyboard and sentence strip</text>
+<text x="640" y="966" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#334155">Proposed React dependencies   •   Arrows show data or capability supplied</text>
+<text x="640" y="996" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#475569">Proposed React boundaries informed by decoded data and compiled Avaz handlers</text></svg>

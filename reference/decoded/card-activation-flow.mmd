@@ -1,0 +1,26 @@
+flowchart TD
+  Input[Pointer / keyboard / access activation] --> Mode{Communicate or edit?}
+  Mode -->|Edit single tap| Editor[Editor selection reducer]
+  Mode -->|Communicate; edit double tap is a separate route| Activate[Activation controller]
+  Activate --> SpeechPolicy[Speech policy]
+  SpeechPolicy --> Source[caption or audioData]
+  Source --> Resolver[Media classifier and resolver]
+  Resolver --> TTS[TTS adapter]
+  Resolver --> File[Recorded audio adapter]
+  Activate --> Compose[Message reducer]
+  Compose --> Category{CATEGORY or EDIT?}
+  Category -->|Yes| NoToken[No sentence append]
+  Category -->|No| Tokens[Sentence tokens / morphology]
+  Activate --> GridEvent[GridItemTapped dispatch]
+  GridEvent --> Folder{CATEGORY?}
+  Folder -->|Yes| Path[Path stack and linked context]
+  Folder -->|No| Grammar[Grammar / morphology policy]
+  Grammar --> Action{Configured jump identifier?}
+  Action -->|identifier present| Jump[JumpToPage dispatch]
+  Action -->|No| Return[Auto Home then Auto Back policy]
+  Jump --> Lookup[Lookup target; may be missing]
+  Lookup --> Path
+  Return --> Path
+  Path --> Board[Load board; preserve slot layout]
+  Tokens --> Prediction[Prediction candidates and ranking]
+  Prediction --> WordDB[Word / phonetic / multigram data]

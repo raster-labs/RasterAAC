@@ -1,0 +1,1280 @@
+# Sanitized annotated ARM64 AOT excerpts (not original Dart source)
+# Original generated lines are prefixed L<number>; AOT virtual addresses are retained.
+# Known embedded backup key is redacted. Only allowlisted model/activation/audio/archive snippets included.
+
+## Audio request and selected provider
+Source: asm/avaz_audio/src/provider/audio_provider.dart
+Original generated lines: 16-528
+
+L16:   _ speak(/* No info */) async {
+L17:     // ** addr: 0x9bec1c, size: 0x198
+L18:     // 0x9bec1c: EnterFrame
+L19:     //     0x9bec1c: stp             fp, lr, [SP, #-0x10]!
+L20:     //     0x9bec20: mov             fp, SP
+L21:     // 0x9bec24: AllocStack(0x38)
+L22:     //     0x9bec24: sub             SP, SP, #0x38
+L23:     // 0x9bec28: SetupParameters(AudioProvider this /* r1 => r1, fp-0x28 */, dynamic _ /* r2 => r2, fp-0x30 */, {dynamic isEncrypted = Null /* r5, fp-0x20 */, dynamic overrideAndSpeak = false /* r6, fp-0x18 */, dynamic speakOffline = false /* r3, fp-0x10 */})
+L24:     //     0x9bec28: stur            NULL, [fp, #-8]
+L25:     //     0x9bec2c: stur            x1, [fp, #-0x28]
+L26:     //     0x9bec30: stur            x2, [fp, #-0x30]
+L27:     //     0x9bec34: ldur            w0, [x4, #0x13]
+L28:     //     0x9bec38: ldur            w3, [x4, #0x1f]
+L29:     //     0x9bec3c: add             x3, x3, HEAP, lsl #32
+L30:     //     0x9bec40: add             x16, PP, #0x17, lsl #12  ; [pp+0x17f28] "isEncrypted"
+L31:     //     0x9bec44: ldr             x16, [x16, #0xf28]
+L32:     //     0x9bec48: cmp             w3, w16
+L33:     //     0x9bec4c: b.ne            #0x9bec70
+L34:     //     0x9bec50: ldur            w3, [x4, #0x23]
+L35:     //     0x9bec54: add             x3, x3, HEAP, lsl #32
+L36:     //     0x9bec58: sub             w5, w0, w3
+L37:     //     0x9bec5c: add             x3, fp, w5, sxtw #2
+L38:     //     0x9bec60: ldr             x3, [x3, #8]
+L39:     //     0x9bec64: mov             x5, x3
+L40:     //     0x9bec68: mov             x3, #1
+L41:     //     0x9bec6c: b               #0x9bec78
+L42:     //     0x9bec70: mov             x5, NULL
+L43:     //     0x9bec74: mov             x3, #0
+L44:     //     0x9bec78: stur            x5, [fp, #-0x20]
+L45:     //     0x9bec7c: lsl             x6, x3, #1
+L46:     //     0x9bec80: lsl             w7, w6, #1
+L47:     //     0x9bec84: add             w8, w7, #8
+L48:     //     0x9bec88: add             x16, x4, w8, sxtw #1
+L49:     //     0x9bec8c: ldur            w9, [x16, #0xf]
+L50:     //     0x9bec90: add             x9, x9, HEAP, lsl #32
+L51:     //     0x9bec94: add             x16, PP, #0x17, lsl #12  ; [pp+0x17f30] "overrideAndSpeak"
+L52:     //     0x9bec98: ldr             x16, [x16, #0xf30]
+L53:     //     0x9bec9c: cmp             w9, w16
+L54:     //     0x9beca0: b.ne            #0x9becd4
+L55:     //     0x9beca4: add             w3, w7, #0xa
+L56:     //     0x9beca8: add             x16, x4, w3, sxtw #1
+L57:     //     0x9becac: ldur            w7, [x16, #0xf]
+L58:     //     0x9becb0: add             x7, x7, HEAP, lsl #32
+L59:     //     0x9becb4: sub             w3, w0, w7
+L60:     //     0x9becb8: add             x7, fp, w3, sxtw #2
+L61:     //     0x9becbc: ldr             x7, [x7, #8]
+L62:     //     0x9becc0: add             w3, w6, #2
+L63:     //     0x9becc4: sbfx            x6, x3, #1, #0x1f
+L64:     //     0x9becc8: mov             x3, x6
+L65:     //     0x9beccc: mov             x6, x7
+L66:     //     0x9becd0: b               #0x9becd8
+L67:     //     0x9becd4: add             x6, NULL, #0x30  ; false
+L68:     //     0x9becd8: stur            x6, [fp, #-0x18]
+L69:     //     0x9becdc: lsl             x7, x3, #1
+L70:     //     0x9bece0: lsl             w3, w7, #1
+L71:     //     0x9bece4: add             w7, w3, #8
+L72:     //     0x9bece8: add             x16, x4, w7, sxtw #1
+L73:     //     0x9becec: ldur            w8, [x16, #0xf]
+L74:     //     0x9becf0: add             x8, x8, HEAP, lsl #32
+L75:     //     0x9becf4: add             x16, PP, #0x17, lsl #12  ; [pp+0x17f38] "speakOffline"
+L76:     //     0x9becf8: ldr             x16, [x16, #0xf38]
+L77:     //     0x9becfc: cmp             w8, w16
+L78:     //     0x9bed00: b.ne            #0x9bed28
+L79:     //     0x9bed04: add             w7, w3, #0xa
+L80:     //     0x9bed08: add             x16, x4, w7, sxtw #1
+L81:     //     0x9bed0c: ldur            w3, [x16, #0xf]
+L82:     //     0x9bed10: add             x3, x3, HEAP, lsl #32
+L83:     //     0x9bed14: sub             w4, w0, w3
+L84:     //     0x9bed18: add             x0, fp, w4, sxtw #2
+L85:     //     0x9bed1c: ldr             x0, [x0, #8]
+L86:     //     0x9bed20: mov             x3, x0
+L87:     //     0x9bed24: b               #0x9bed2c
+L88:     //     0x9bed28: add             x3, NULL, #0x30  ; false
+L89:     //     0x9bed2c: stur            x3, [fp, #-0x10]
+L90:     // 0x9bed30: CheckStackOverflow
+L91:     //     0x9bed30: ldr             x16, [THR, #0x48]  ; THR::stack_limit
+L92:     //     0x9bed34: cmp             SP, x16
+L93:     //     0x9bed38: b.ls            #0x9bedac
+L94:     // 0x9bed3c: InitAsync() -> Future<void?>
+L95:     //     0x9bed3c: ldr             x0, [PP, #0x388]  ; [pp+0x388] TypeArguments: <void?>
+L96:     //     0x9bed40: bl              #0x6ff9e0  ; InitAsyncStub
+L97:     // 0x9bed44: ldur            x1, [fp, #-0x28]
+L98:     // 0x9bed48: r0 = canSpeak()
+L99:     //     0x9bed48: bl              #0x9c2e90  ; [package:avaz_audio/src/provider/audio_provider.dart] AudioProvider::canSpeak
+L100:     // 0x9bed4c: tbz             w0, #4, #0x9bed58
+L101:     // 0x9bed50: ldur            x0, [fp, #-0x18]
+L102:     // 0x9bed54: tbnz            w0, #4, #0x9beda4
+L103:     // 0x9bed58: ldur            x0, [fp, #-0x28]
+L104:     // 0x9bed5c: ldur            x2, [fp, #-0x10]
+L105:     // 0x9bed60: mov             x1, x0
+L106:     // 0x9bed64: r0 = stopSpeaking()
+L107:     //     0x9bed64: bl              #0x9c2a8c  ; [package:avaz_audio/src/provider/audio_provider.dart] AudioProvider::stopSpeaking
+L108:     // 0x9bed68: mov             x1, x0
+L109:     // 0x9bed6c: stur            x1, [fp, #-0x18]
+L110:     // 0x9bed70: r0 = Await()
+L111:     //     0x9bed70: bl              #0x6ff788  ; AwaitStub
+L112:     // 0x9bed74: ldur            x1, [fp, #-0x28]
+L113:     // 0x9bed78: ldur            x0, [fp, #-0x10]
+L114:     // 0x9bed7c: StoreField: r1->field_33 = r0
+L115:     //     0x9bed7c: stur            w0, [x1, #0x33]
+L116:     // 0x9bed80: ldur            x16, [fp, #-0x20]
+L117:     // 0x9bed84: str             x16, [SP]
+L118:     // 0x9bed88: ldur            x2, [fp, #-0x30]
+L119:     // 0x9bed8c: r4 = const [0, 0x3, 0x1, 0x2, isEncrypted, 0x2, null]
+L120:     //     0x9bed8c: add             x4, PP, #0x17, lsl #12  ; [pp+0x17f40] List(7) [0, 0x3, 0x1, 0x2, "isEncrypted", 0x2, Null]
+L121:     //     0x9bed90: ldr             x4, [x4, #0xf40]
+L122:     // 0x9bed94: r0 = _speakWithAppropriateVoiceProvider()
+L123:     //     0x9bed94: bl              #0x9bedb4  ; [package:avaz_audio/src/provider/audio_provider.dart] AudioProvider::_speakWithAppropriateVoiceProvider
+L124:     // 0x9bed98: mov             x1, x0
+L125:     // 0x9bed9c: stur            x1, [fp, #-0x10]
+L126:     // 0x9beda0: r0 = Await()
+L127:     //     0x9beda0: bl              #0x6ff788  ; AwaitStub
+L128:     // 0x9beda4: r0 = Null
+L129:     //     0x9beda4: mov             x0, NULL
+L130:     // 0x9beda8: r0 = ReturnAsyncNotFuture()
+L131:     //     0x9beda8: b               #0x6ff514  ; ReturnAsyncNotFutureStub
+L132:     // 0x9bedac: r0 = StackOverflowSharedWithoutFPURegs()
+L133:     //     0x9bedac: bl              #0x117bda8  ; StackOverflowSharedWithoutFPURegsStub
+L134:     // 0x9bedb0: b               #0x9bed3c
+L135:   }
+L136:   _ _speakWithAppropriateVoiceProvider(/* No info */) async {
+L137:     // ** addr: 0x9bedb4, size: 0x458
+L138:     // 0x9bedb4: EnterFrame
+L139:     //     0x9bedb4: stp             fp, lr, [SP, #-0x10]!
+L140:     //     0x9bedb8: mov             fp, SP
+L141:     // 0x9bedbc: AllocStack(0x48)
+L142:     //     0x9bedbc: sub             SP, SP, #0x48
+L143:     // 0x9bedc0: SetupParameters(AudioProvider this /* r1 => r2, fp-0x18 */, dynamic _ /* r2 => r1, fp-0x20 */)
+L144:     //     0x9bedc0: stur            NULL, [fp, #-8]
+L145:     //     0x9bedc4: stur            x1, [fp, #-0x18]
+L146:     //     0x9bedc8: mov             x16, x2
+L147:     //     0x9bedcc: mov             x2, x1
+L148:     //     0x9bedd0: mov             x1, x16
+L149:     //     0x9bedd4: stur            x1, [fp, #-0x20]
+L150:     // 0x9bedd8: LoadField: r0 = r4->field_13
+L151:     //     0x9bedd8: ldur            w0, [x4, #0x13]
+L152:     // 0x9beddc: LoadField: r3 = r4->field_1f
+L153:     //     0x9beddc: ldur            w3, [x4, #0x1f]
+L154:     // 0x9bede0: DecompressPointer r3
+L155:     //     0x9bede0: add             x3, x3, HEAP, lsl #32
+L156:     // 0x9bede4: r16 = "isEncrypted"
+L157:     //     0x9bede4: add             x16, PP, #0x17, lsl #12  ; [pp+0x17f28] "isEncrypted"
+L158:     //     0x9bede8: ldr             x16, [x16, #0xf28]
+L159:     // 0x9bedec: cmp             w3, w16
+L160:     // 0x9bedf0: b.ne            #0x9bee10
+L161:     // 0x9bedf4: LoadField: r3 = r4->field_23
+L162:     //     0x9bedf4: ldur            w3, [x4, #0x23]
+L163:     // 0x9bedf8: DecompressPointer r3
+L164:     //     0x9bedf8: add             x3, x3, HEAP, lsl #32
+L165:     // 0x9bedfc: sub             w4, w0, w3
+L166:     // 0x9bee00: add             x0, fp, w4, sxtw #2
+L167:     // 0x9bee04: ldr             x0, [x0, #8]
+L168:     // 0x9bee08: mov             x3, x0
+L169:     // 0x9bee0c: b               #0x9bee14
+L170:     // 0x9bee10: r3 = Null
+L171:     //     0x9bee10: mov             x3, NULL
+L172:     // 0x9bee14: stur            x3, [fp, #-0x10]
+L173:     // 0x9bee18: CheckStackOverflow
+L174:     //     0x9bee18: ldr             x16, [THR, #0x48]  ; THR::stack_limit
+L175:     //     0x9bee1c: cmp             SP, x16
+L176:     //     0x9bee20: b.ls            #0x9bf1b4
+L177:     // 0x9bee24: InitAsync() -> Future<void?>
+L178:     //     0x9bee24: ldr             x0, [PP, #0x388]  ; [pp+0x388] TypeArguments: <void?>
+L179:     //     0x9bee28: bl              #0x6ff9e0  ; InitAsyncStub
+L180:     // 0x9bee2c: r0 = LoadStaticField(0xf60)
+L181:     //     0x9bee2c: ldr             x0, [THR, #0x78]  ; THR::field_table_values
+L182:     //     0x9bee30: ldr             x0, [x0, #0x1ec0]
+L183:     // 0x9bee34: ldr             x16, [THR, #0x90]  ; THR::object_sentinel
+L184:     // 0x9bee38: cmp             w0, w16
+L185:     // 0x9bee3c: b.ne            #0x9bee4c
+L186:     // 0x9bee40: r2 = instance
+L187:     //     0x9bee40: add             x2, PP, #0x17, lsl #12  ; [pp+0x17f48] Field <AvazTTS.instance>: static late final (offset: 0xf60)
+L188:     //     0x9bee44: ldr             x2, [x2, #0xf48]
+L189:     // 0x9bee48: r0 = InitLateFinalStaticField()
+L190:     //     0x9bee48: bl              #0x1179d60  ; InitLateFinalStaticFieldStub
+L191:     // 0x9bee4c: stur            x0, [fp, #-0x28]
+L192:     // 0x9bee50: LoadField: r2 = r0->field_7
+L193:     //     0x9bee50: ldur            w2, [x0, #7]
+L194:     // 0x9bee54: DecompressPointer r2
+L195:     //     0x9bee54: add             x2, x2, HEAP, lsl #32
+L196:     // 0x9bee58: cmp             w2, NULL
+L197:     // 0x9bee5c: b.eq            #0x9bf1bc
+L198:     // 0x9bee60: mov             x1, x0
+L199:     // 0x9bee64: r0 = getServiceInstance()
+L200:     //     0x9bee64: bl              #0x9c245c  ; [package:avaz_audio/src/provider/text_to_speech/avaz_tts.dart] AvazTTS::getServiceInstance
+L201:     // 0x9bee68: r1 = LoadClassIdInstr(r0)
+L202:     //     0x9bee68: ldur            x1, [x0, #-1]
+L203:     //     0x9bee6c: ubfx            x1, x1, #0xc, #0x14
+L204:     // 0x9bee70: mov             x16, x0
+L205:     // 0x9bee74: mov             x0, x1
+L206:     // 0x9bee78: mov             x1, x16
+L207:     // 0x9bee7c: r0 = GDT[cid_x0 + -0xef7]()
+L208:     //     0x9bee7c: sub             lr, x0, #0xef7
+L209:     //     0x9bee80: ldr             lr, [x21, lr, lsl #3]
+L210:     //     0x9bee84: blr             lr
+L211:     // 0x9bee88: cmp             w0, NULL
+L212:     // 0x9bee8c: b.eq            #0x9bf1ac
+L213:     // 0x9bee90: ldur            x0, [fp, #-0x18]
+L214:     // 0x9bee94: LoadField: r2 = r0->field_23
+L215:     //     0x9bee94: ldur            w2, [x0, #0x23]
+L216:     // 0x9bee98: DecompressPointer r2
+L217:     //     0x9bee98: add             x2, x2, HEAP, lsl #32
+L218:     // 0x9bee9c: ldr             x16, [THR, #0x90]  ; THR::object_sentinel
+L219:     // 0x9beea0: cmp             w2, w16
+L220:     // 0x9beea4: b.eq            #0x9bf1c0
+L221:     // 0x9beea8: ldur            x1, [fp, #-0x20]
+L222:     // 0x9beeac: r0 = isAudioData()
+L223:     //     0x9beeac: bl              #0x9c21f4  ; [package:avaz_infra/src/utils/asset/asset_path_utils.dart] AssetPathUtils::isAudioData
+L224:     // 0x9beeb0: tbnz            w0, #4, #0x9befd8
+L225:     // 0x9beeb4: ldur            x0, [fp, #-0x18]
+L226:     // 0x9beeb8: ldur            x3, [fp, #-0x10]
+L227:     // 0x9beebc: r1 = Instance_AudioProviderStates
+L228:     //     0x9beebc: add             x1, PP, #0x17, lsl #12  ; [pp+0x17f50] Obj!AudioProviderStates@fb9831
+L229:     //     0x9beec0: ldr             x1, [x1, #0xf50]
+L230:     // 0x9beec4: StoreField: r0->field_f = r1
+L231:     //     0x9beec4: stur            w1, [x0, #0xf]
+L232:     // 0x9beec8: LoadField: r1 = r0->field_23
+L233:     //     0x9beec8: ldur            w1, [x0, #0x23]
+L234:     // 0x9beecc: DecompressPointer r1
+L235:     //     0x9beecc: add             x1, x1, HEAP, lsl #32
+L236:     // 0x9beed0: ldur            x2, [fp, #-0x20]
+L237:     // 0x9beed4: r0 = getAudioPath()
+L238:     //     0x9beed4: bl              #0x9c2030  ; [package:avaz_infra/src/utils/asset/asset_path_utils.dart] AssetPathUtils::getAudioPath
+L239:     // 0x9beed8: mov             x2, x0
+L240:     // 0x9beedc: ldur            x0, [fp, #-0x18]
+L241:     // 0x9beee0: stur            x2, [fp, #-0x38]
+L242:     // 0x9beee4: LoadField: r3 = r0->field_23
+L243:     //     0x9beee4: ldur            w3, [x0, #0x23]
+L244:     // 0x9beee8: DecompressPointer r3
+L245:     //     0x9beee8: add             x3, x3, HEAP, lsl #32
+L246:     // 0x9beeec: stur            x3, [fp, #-0x30]
+L247:     // 0x9beef0: LoadField: r1 = r0->field_37
+L248:     //     0x9beef0: ldur            w1, [x0, #0x37]
+L249:     // 0x9beef4: DecompressPointer r1
+L250:     //     0x9beef4: add             x1, x1, HEAP, lsl #32
+L251:     // 0x9beef8: ldr             x16, [THR, #0x90]  ; THR::object_sentinel
+L252:     // 0x9beefc: cmp             w1, w16
+L253:     // 0x9bef00: b.eq            #0x9bf1cc
+L254:     // 0x9bef04: LoadField: r4 = r1->field_1f
+L255:     //     0x9bef04: ldur            w4, [x1, #0x1f]
+L256:     // 0x9bef08: DecompressPointer r4
+L257:     //     0x9bef08: add             x4, x4, HEAP, lsl #32
+L258:     // 0x9bef0c: ldr             x16, [THR, #0x90]  ; THR::object_sentinel
+L259:     // 0x9bef10: cmp             w4, w16
+L260:     // 0x9bef14: b.eq            #0x9bf1d8
+L261:     // 0x9bef18: mov             x1, x4
+L262:     // 0x9bef1c: r0 = getChildGender()
+L263:     //     0x9bef1c: bl              #0x9c1f8c  ; [package:avaz_settings/src/data/settings/common_settings_data.dart] CommonSettingsData::getChildGender
+L264:     // 0x9bef20: mov             x1, x0
+L265:     // 0x9bef24: r0 = getGender()
+L266:     //     0x9bef24: bl              #0x9c1dfc  ; [package:avaz_settings/src/constants/gender_types.dart] GenderHelper::getGender
+L267:     // 0x9bef28: mov             x2, x0
+L268:     // 0x9bef2c: ldur            x0, [fp, #-0x18]
+L269:     // 0x9bef30: stur            x2, [fp, #-0x40]
+L270:     // 0x9bef34: LoadField: r1 = r0->field_37
+L271:     //     0x9bef34: ldur            w1, [x0, #0x37]
+L272:     // 0x9bef38: DecompressPointer r1
+L273:     //     0x9bef38: add             x1, x1, HEAP, lsl #32
+L274:     // 0x9bef3c: LoadField: r3 = r1->field_1f
+L275:     //     0x9bef3c: ldur            w3, [x1, #0x1f]
+L276:     // 0x9bef40: DecompressPointer r3
+L277:     //     0x9bef40: add             x3, x3, HEAP, lsl #32
+L278:     // 0x9bef44: ldr             x16, [THR, #0x90]  ; THR::object_sentinel
+L279:     // 0x9bef48: cmp             w3, w16
+L280:     // 0x9bef4c: b.eq            #0x9bf1e4
+L281:     // 0x9bef50: mov             x1, x3
+L282:     // 0x9bef54: r0 = getAppLanguageUI()
+L283:     //     0x9bef54: bl              #0x9c1c9c  ; [package:avaz_settings/src/data/settings/common_settings_data.dart] CommonSettingsData::getAppLanguageUI
+L284:     // 0x9bef58: mov             x1, x0
+L285:     // 0x9bef5c: ldur            x2, [fp, #-0x30]
+L286:     // 0x9bef60: ldur            x3, [fp, #-0x40]
+L287:     // 0x9bef64: ldur            x5, [fp, #-0x38]
+L288:     // 0x9bef68: r0 = changeAudioPathBasedOnLanguageAndGender()
+L289:     //     0x9bef68: bl              #0x9c1ad4  ; [package:avaz_infra/src/utils/asset/asset_path_utils.dart] AssetPathUtils::changeAudioPathBasedOnLanguageAndGender
+L290:     // 0x9bef6c: mov             x1, x0
+L291:     // 0x9bef70: stur            x0, [fp, #-0x30]
+L292:     // 0x9bef74: r4 = const [0, 0x1, 0, 0x1, null]
+L293:     //     0x9bef74: ldr             x4, [PP, #0x218]  ; [pp+0x218] List(5) [0, 0x1, 0, 0x1, Null]
+L294:     // 0x9bef78: r0 = log()
+L295:     //     0x9bef78: bl              #0x714c18  ; [dart:developer] ::log
+L296:     // 0x9bef7c: r0 = LoadStaticField(0xf50)
+L297:     //     0x9bef7c: ldr             x0, [THR, #0x78]  ; THR::field_table_values
+L298:     //     0x9bef80: ldr             x0, [x0, #0x1ea0]
+L299:     // 0x9bef84: ldr             x16, [THR, #0x90]  ; THR::object_sentinel
+L300:     // 0x9bef88: cmp             w0, w16
+L301:     // 0x9bef8c: b.ne            #0x9bef9c
+L302:     // 0x9bef90: r2 = instance
+L303:     //     0x9bef90: add             x2, PP, #0x17, lsl #12  ; [pp+0x17f58] Field <AvazAudioPlayer.instance>: static late final (offset: 0xf50)
+L304:     //     0x9bef94: ldr             x2, [x2, #0xf58]
+L305:     // 0x9bef98: r0 = InitLateFinalStaticField()
+L306:     //     0x9bef98: bl              #0x1179d60  ; InitLateFinalStaticFieldStub
+L307:     // 0x9bef9c: mov             x3, x0
+L308:     // 0x9befa0: ldur            x0, [fp, #-0x10]
+L309:     // 0x9befa4: stur            x3, [fp, #-0x38]
+L310:     // 0x9befa8: cmp             w0, NULL
+L311:     // 0x9befac: b.ne            #0x9befc8
+L312:     // 0x9befb0: ldur            x1, [fp, #-0x18]
+L313:     // 0x9befb4: LoadField: r0 = r1->field_23
+L314:     //     0x9befb4: ldur            w0, [x1, #0x23]
+L315:     // 0x9befb8: DecompressPointer r0
+L316:     //     0x9befb8: add             x0, x0, HEAP, lsl #32
+L317:     // 0x9befbc: mov             x1, x0
+L318:     // 0x9befc0: ldur            x2, [fp, #-0x20]
+L319:     // 0x9befc4: r0 = isImageOrAudioEncrypted()
+L320:     //     0x9befc4: bl              #0x95e7ec  ; [package:avaz_infra/src/utils/asset/asset_path_utils.dart] AssetPathUtils::isImageOrAudioEncrypted
+L321:     // 0x9befc8: ldur            x1, [fp, #-0x38]
+L322:     // 0x9befcc: ldur            x2, [fp, #-0x30]
+L323:     // 0x9befd0: r0 = speak()
+L324:     //     0x9befd0: bl              #0x9c04f8  ; [package:avaz_audio/src/provider/audio_player/avaz_audio_player.dart] AvazAudioPlayer::speak
+L325:     // 0x9befd4: b               #0x9bf1ac
+L326:     // 0x9befd8: ldur            x1, [fp, #-0x18]
+L327:     // 0x9befdc: ldur            x0, [fp, #-0x20]
+L328:     // 0x9befe0: ldur            x2, [fp, #-0x28]
+L329:     // 0x9befe4: r3 = LoadClassIdInstr(r0)
+L330:     //     0x9befe4: ldur            x3, [x0, #-1]
+L331:     //     0x9befe8: ubfx            x3, x3, #0xc, #0x14
+L332:     // 0x9befec: str             x0, [SP]
+L333:     // 0x9beff0: mov             x0, x3
+L334:     // 0x9beff4: r0 = GDT[cid_x0 + -0x1000]()
+L335:     //     0x9beff4: sub             lr, x0, #1, lsl #12
+L336:     //     0x9beff8: ldr             lr, [x21, lr, lsl #3]
+L337:     //     0x9beffc: blr             lr
+L338:     // 0x9bf000: mov             x3, x0
+L339:     // 0x9bf004: ldur            x0, [fp, #-0x28]
+L340:     // 0x9bf008: stur            x3, [fp, #-0x10]
+L341:     // 0x9bf00c: LoadField: r2 = r0->field_7
+L342:     //     0x9bf00c: ldur            w2, [x0, #7]
+L343:     // 0x9bf010: DecompressPointer r2
+L344:     //     0x9bf010: add             x2, x2, HEAP, lsl #32
+L345:     // 0x9bf014: cmp             w2, NULL
+L346:     // 0x9bf018: b.eq            #0x9bf1f0
+L347:     // 0x9bf01c: mov             x1, x0
+L348:     // 0x9bf020: r0 = getServiceInstance()
+L349:     //     0x9bf020: bl              #0x9c245c  ; [package:avaz_audio/src/provider/text_to_speech/avaz_tts.dart] AvazTTS::getServiceInstance
+L350:     // 0x9bf024: r1 = LoadClassIdInstr(r0)
+L351:     //     0x9bf024: ldur            x1, [x0, #-1]
+L352:     //     0x9bf028: ubfx            x1, x1, #0xc, #0x14
+L353:     // 0x9bf02c: mov             x16, x0
+L354:     // 0x9bf030: mov             x0, x1
+L355:     // 0x9bf034: mov             x1, x16
+L356:     // 0x9bf038: r0 = GDT[cid_x0 + -0xef7]()
+L357:     //     0x9bf038: sub             lr, x0, #0xef7
+L358:     //     0x9bf03c: ldr             lr, [x21, lr, lsl #3]
+L359:     //     0x9bf040: blr             lr
+L360:     // 0x9bf044: cmp             w0, NULL
+L361:     // 0x9bf048: b.eq            #0x9bf1f4
+L362:     // 0x9bf04c: LoadField: r3 = r0->field_7
+L363:     //     0x9bf04c: ldur            w3, [x0, #7]
+L364:     // 0x9bf050: DecompressPointer r3
+L365:     //     0x9bf050: add             x3, x3, HEAP, lsl #32
+L366:     // 0x9bf054: ldur            x0, [fp, #-0x28]
+L367:     // 0x9bf058: LoadField: r1 = r0->field_7
+L368:     //     0x9bf058: ldur            w1, [x0, #7]
+L369:     // 0x9bf05c: DecompressPointer r1
+L370:     //     0x9bf05c: add             x1, x1, HEAP, lsl #32
+L371:     // 0x9bf060: cmp             w1, NULL
+L372:     // 0x9bf064: b.eq            #0x9bf1f8
+L373:     // 0x9bf068: LoadField: r5 = r1->field_f
+L374:     //     0x9bf068: ldur            w5, [x1, #0xf]
+L375:     // 0x9bf06c: DecompressPointer r5
+L376:     //     0x9bf06c: add             x5, x5, HEAP, lsl #32
+L377:     // 0x9bf070: ldur            x1, [fp, #-0x18]
+L378:     // 0x9bf074: ldur            x2, [fp, #-0x10]
+L379:     // 0x9bf078: r0 = _preprocessNumericPatterns()
+L380:     //     0x9bf078: bl              #0x9c0294  ; [package:avaz_audio/src/provider/audio_provider.dart] AudioProvider::_preprocessNumericPatterns
+L381:     // 0x9bf07c: stur            x0, [fp, #-0x10]
+L382:     // 0x9bf080: r0 = LoadStaticField(0xf2c)
+L383:     //     0x9bf080: ldr             x0, [THR, #0x78]  ; THR::field_table_values
+L384:     //     0x9bf084: ldr             x0, [x0, #0x1e58]
+L385:     // 0x9bf088: ldr             x16, [THR, #0x90]  ; THR::object_sentinel
+L386:     // 0x9bf08c: cmp             w0, w16
+L387:     // 0x9bf090: b.ne            #0x9bf0a0
+L388:     // 0x9bf094: r2 = instance
+L389:     //     0x9bf094: add             x2, PP, #0x17, lsl #12  ; [pp+0x17f60] Field <PronunciationOverrides.instance>: static late final (offset: 0xf2c)
+L390:     //     0x9bf098: ldr             x2, [x2, #0xf60]
+L391:     // 0x9bf09c: r0 = InitLateFinalStaticField()
+L392:     //     0x9bf09c: bl              #0x1179d60  ; InitLateFinalStaticFieldStub
+L393:     // 0x9bf0a0: mov             x3, x0
+L394:     // 0x9bf0a4: ldur            x0, [fp, #-0x28]
+L395:     // 0x9bf0a8: stur            x3, [fp, #-0x20]
+L396:     // 0x9bf0ac: LoadField: r2 = r0->field_7
+L397:     //     0x9bf0ac: ldur            w2, [x0, #7]
+L398:     // 0x9bf0b0: DecompressPointer r2
+L399:     //     0x9bf0b0: add             x2, x2, HEAP, lsl #32
+L400:     // 0x9bf0b4: cmp             w2, NULL
+L401:     // 0x9bf0b8: b.eq            #0x9bf1fc
+L402:     // 0x9bf0bc: mov             x1, x0
+L403:     // 0x9bf0c0: r0 = getServiceInstance()
+L404:     //     0x9bf0c0: bl              #0x9c245c  ; [package:avaz_audio/src/provider/text_to_speech/avaz_tts.dart] AvazTTS::getServiceInstance
+L405:     // 0x9bf0c4: r1 = LoadClassIdInstr(r0)
+L406:     //     0x9bf0c4: ldur            x1, [x0, #-1]
+L407:     //     0x9bf0c8: ubfx            x1, x1, #0xc, #0x14
+L408:     // 0x9bf0cc: mov             x16, x0
+L409:     // 0x9bf0d0: mov             x0, x1
+L410:     // 0x9bf0d4: mov             x1, x16
+L411:     // 0x9bf0d8: r0 = GDT[cid_x0 + -0xef7]()
+L412:     //     0x9bf0d8: sub             lr, x0, #0xef7
+L413:     //     0x9bf0dc: ldr             lr, [x21, lr, lsl #3]
+L414:     //     0x9bf0e0: blr             lr
+L415:     // 0x9bf0e4: cmp             w0, NULL
+L416:     // 0x9bf0e8: b.eq            #0x9bf200
+L417:     // 0x9bf0ec: LoadField: r3 = r0->field_7
+L418:     //     0x9bf0ec: ldur            w3, [x0, #7]
+L419:     // 0x9bf0f0: DecompressPointer r3
+L420:     //     0x9bf0f0: add             x3, x3, HEAP, lsl #32
+L421:     // 0x9bf0f4: ldur            x0, [fp, #-0x28]
+L422:     // 0x9bf0f8: LoadField: r1 = r0->field_7
+L423:     //     0x9bf0f8: ldur            w1, [x0, #7]
+L424:     // 0x9bf0fc: DecompressPointer r1
+L425:     //     0x9bf0fc: add             x1, x1, HEAP, lsl #32
+L426:     // 0x9bf100: cmp             w1, NULL
+L427:     // 0x9bf104: b.eq            #0x9bf204
+L428:     // 0x9bf108: LoadField: r5 = r1->field_f
+L429:     //     0x9bf108: ldur            w5, [x1, #0xf]
+L430:     // 0x9bf10c: DecompressPointer r5
+L431:     //     0x9bf10c: add             x5, x5, HEAP, lsl #32
+L432:     // 0x9bf110: ldur            x1, [fp, #-0x20]
+L433:     // 0x9bf114: ldur            x2, [fp, #-0x10]
+L434:     // 0x9bf118: r0 = getPronunciationOverrideFor()
+L435:     //     0x9bf118: bl              #0x9c0260  ; [package:avaz_audio/src/data/pronounciation_overrides.dart] PronunciationOverrides::getPronunciationOverrideFor
+L436:     // 0x9bf11c: cmp             w0, NULL
+L437:     // 0x9bf120: b.ne            #0x9bf12c
+L438:     // 0x9bf124: ldur            x5, [fp, #-0x10]
+L439:     // 0x9bf128: b               #0x9bf130
+L440:     // 0x9bf12c: mov             x5, x0
+L441:     // 0x9bf130: ldur            x0, [fp, #-0x18]
+L442:     // 0x9bf134: ldur            x1, [fp, #-0x28]
+L443:     // 0x9bf138: stur            x5, [fp, #-0x10]
+L444:     // 0x9bf13c: r0 = ttsConfig()
+L445:     //     0x9bf13c: bl              #0x9c0200  ; [package:avaz_audio/src/provider/text_to_speech/avaz_tts.dart] AvazTTS::ttsConfig
+L446:     // 0x9bf140: cmp             w0, NULL
+L447:     // 0x9bf144: b.eq            #0x9bf208
+L448:     // 0x9bf148: LoadField: r2 = r0->field_7
+L449:     //     0x9bf148: ldur            w2, [x0, #7]
+L450:     // 0x9bf14c: DecompressPointer r2
+L451:     //     0x9bf14c: add             x2, x2, HEAP, lsl #32
+L452:     // 0x9bf150: ldur            x1, [fp, #-0x28]
+L453:     // 0x9bf154: stur            x2, [fp, #-0x30]
+L454:     // 0x9bf158: r0 = ttsService()
+L455:     //     0x9bf158: bl              #0x9c01d8  ; [package:avaz_audio/src/provider/text_to_speech/avaz_tts.dart] AvazTTS::ttsService
+L456:     // 0x9bf15c: ldur            x1, [fp, #-0x20]
+L457:     // 0x9bf160: ldur            x2, [fp, #-0x30]
+L458:     // 0x9bf164: mov             x3, x0
+L459:     // 0x9bf168: ldur            x5, [fp, #-0x10]
+L460:     // 0x9bf16c: r0 = preProcessText()
+L461:     //     0x9bf16c: bl              #0x9bf754  ; [package:avaz_audio/src/data/pronounciation_overrides.dart] PronunciationOverrides::preProcessText
+L462:     // 0x9bf170: mov             x2, x0
+L463:     // 0x9bf174: ldur            x0, [fp, #-0x18]
+L464:     // 0x9bf178: r1 = Instance_AudioProviderStates
+L465:     //     0x9bf178: add             x1, PP, #0x17, lsl #12  ; [pp+0x17f68] Obj!AudioProviderStates@fb9811
+L466:     //     0x9bf17c: ldr             x1, [x1, #0xf68]
+L467:     // 0x9bf180: StoreField: r0->field_f = r1
+L468:     //     0x9bf180: stur            w1, [x0, #0xf]
+L469:     // 0x9bf184: LoadField: r1 = r0->field_33
+L470:     //     0x9bf184: ldur            w1, [x0, #0x33]
+L471:     // 0x9bf188: DecompressPointer r1
+L472:     //     0x9bf188: add             x1, x1, HEAP, lsl #32
+L473:     // 0x9bf18c: str             x1, [SP]
+L474:     // 0x9bf190: ldur            x1, [fp, #-0x28]
+L475:     // 0x9bf194: r4 = const [0, 0x3, 0x1, 0x2, useOfflineTTS, 0x2, null]
+L476:     //     0x9bf194: add             x4, PP, #0x17, lsl #12  ; [pp+0x17f70] List(7) [0, 0x3, 0x1, 0x2, "useOfflineTTS", 0x2, Null]
+L477:     //     0x9bf198: ldr             x4, [x4, #0xf70]
+L478:     // 0x9bf19c: r0 = speak()
+L479:     //     0x9bf19c: bl              #0x9bf20c  ; [package:avaz_audio/src/provider/text_to_speech/avaz_tts.dart] AvazTTS::speak
+L480:     // 0x9bf1a0: ldur            x1, [fp, #-0x18]
+L481:     // 0x9bf1a4: r2 = false
+L482:     //     0x9bf1a4: add             x2, NULL, #0x30  ; false
+L483:     // 0x9bf1a8: StoreField: r1->field_33 = r2
+L484:     //     0x9bf1a8: stur            w2, [x1, #0x33]
+L485:     // 0x9bf1ac: r0 = Null
+L486:     //     0x9bf1ac: mov             x0, NULL
+L487:     // 0x9bf1b0: r0 = ReturnAsyncNotFuture()
+L488:     //     0x9bf1b0: b               #0x6ff514  ; ReturnAsyncNotFutureStub
+L489:     // 0x9bf1b4: r0 = StackOverflowSharedWithoutFPURegs()
+L490:     //     0x9bf1b4: bl              #0x117bda8  ; StackOverflowSharedWithoutFPURegsStub
+L491:     // 0x9bf1b8: b               #0x9bee24
+L492:     // 0x9bf1bc: r0 = NullCastErrorSharedWithoutFPURegs()
+L493:     //     0x9bf1bc: bl              #0x117c438  ; NullCastErrorSharedWithoutFPURegsStub
+L494:     // 0x9bf1c0: r9 = _avazGlobalsRepository
+L495:     //     0x9bf1c0: add             x9, PP, #0x17, lsl #12  ; [pp+0x17f78] Field <AudioProvider._avazGlobalsRepository@1266015779>: late (offset: 0x24)
+L496:     //     0x9bf1c4: ldr             x9, [x9, #0xf78]
+L497:     // 0x9bf1c8: r0 = LateInitializationErrorSharedWithoutFPURegs()
+L498:     //     0x9bf1c8: bl              #0x117c6c0  ; LateInitializationErrorSharedWithoutFPURegsStub
+L499:     // 0x9bf1cc: r9 = _userSettingsData
+L500:     //     0x9bf1cc: add             x9, PP, #0x17, lsl #12  ; [pp+0x17f80] Field <AudioProvider._userSettingsData@1266015779>: late (offset: 0x38)
+L501:     //     0x9bf1d0: ldr             x9, [x9, #0xf80]
+L502:     // 0x9bf1d4: r0 = LateInitializationErrorSharedWithoutFPURegs()
+L503:     //     0x9bf1d4: bl              #0x117c6c0  ; LateInitializationErrorSharedWithoutFPURegsStub
+L504:     // 0x9bf1d8: r9 = commonSettingsData
+L505:     //     0x9bf1d8: add             x9, PP, #8, lsl #12  ; [pp+0x8630] Field <UserSettingsData.commonSettingsData>: late (offset: 0x20)
+L506:     //     0x9bf1dc: ldr             x9, [x9, #0x630]
+L507:     // 0x9bf1e0: r0 = LateInitializationErrorSharedWithoutFPURegs()
+L508:     //     0x9bf1e0: bl              #0x117c6c0  ; LateInitializationErrorSharedWithoutFPURegsStub
+L509:     // 0x9bf1e4: r9 = commonSettingsData
+L510:     //     0x9bf1e4: add             x9, PP, #8, lsl #12  ; [pp+0x8630] Field <UserSettingsData.commonSettingsData>: late (offset: 0x20)
+L511:     //     0x9bf1e8: ldr             x9, [x9, #0x630]
+L512:     // 0x9bf1ec: r0 = LateInitializationErrorSharedWithoutFPURegs()
+L513:     //     0x9bf1ec: bl              #0x117c6c0  ; LateInitializationErrorSharedWithoutFPURegsStub
+L514:     // 0x9bf1f0: r0 = NullCastErrorSharedWithoutFPURegs()
+L515:     //     0x9bf1f0: bl              #0x117c438  ; NullCastErrorSharedWithoutFPURegsStub
+L516:     // 0x9bf1f4: r0 = NullCastErrorSharedWithoutFPURegs()
+L517:     //     0x9bf1f4: bl              #0x117c438  ; NullCastErrorSharedWithoutFPURegsStub
+L518:     // 0x9bf1f8: r0 = NullCastErrorSharedWithoutFPURegs()
+L519:     //     0x9bf1f8: bl              #0x117c438  ; NullCastErrorSharedWithoutFPURegsStub
+L520:     // 0x9bf1fc: r0 = NullCastErrorSharedWithoutFPURegs()
+L521:     //     0x9bf1fc: bl              #0x117c438  ; NullCastErrorSharedWithoutFPURegsStub
+L522:     // 0x9bf200: r0 = NullCastErrorSharedWithoutFPURegs()
+L523:     //     0x9bf200: bl              #0x117c438  ; NullCastErrorSharedWithoutFPURegsStub
+L524:     // 0x9bf204: r0 = NullCastErrorSharedWithoutFPURegs()
+L525:     //     0x9bf204: bl              #0x117c438  ; NullCastErrorSharedWithoutFPURegsStub
+L526:     // 0x9bf208: r0 = NullCastErrorSharedWithoutFPURegs()
+L527:     //     0x9bf208: bl              #0x117c438  ; NullCastErrorSharedWithoutFPURegsStub
+L528:   }
+
+## Stop current speech and clear queue
+Source: asm/avaz_audio/src/provider/audio_provider.dart
+Original generated lines: 766-914
+
+L766:   _ stopSpeaking(/* No info */) async {
+L767:     // ** addr: 0x9c2a8c, size: 0x11c
+L768:     // 0x9c2a8c: EnterFrame
+L769:     //     0x9c2a8c: stp             fp, lr, [SP, #-0x10]!
+L770:     //     0x9c2a90: mov             fp, SP
+L771:     // 0x9c2a94: AllocStack(0x18)
+L772:     //     0x9c2a94: sub             SP, SP, #0x18
+L773:     // 0x9c2a98: SetupParameters(AudioProvider this /* r1 => r1, fp-0x10 */)
+L774:     //     0x9c2a98: stur            NULL, [fp, #-8]
+L775:     //     0x9c2a9c: stur            x1, [fp, #-0x10]
+L776:     // 0x9c2aa0: CheckStackOverflow
+L777:     //     0x9c2aa0: ldr             x16, [THR, #0x48]  ; THR::stack_limit
+L778:     //     0x9c2aa4: cmp             SP, x16
+L779:     //     0x9c2aa8: b.ls            #0x9c2ba0
+L780:     // 0x9c2aac: InitAsync() -> Future<void?>
+L781:     //     0x9c2aac: ldr             x0, [PP, #0x388]  ; [pp+0x388] TypeArguments: <void?>
+L782:     //     0x9c2ab0: bl              #0x6ff9e0  ; InitAsyncStub
+L783:     // 0x9c2ab4: ldur            x3, [fp, #-0x10]
+L784:     // 0x9c2ab8: r0 = false
+L785:     //     0x9c2ab8: add             x0, NULL, #0x30  ; false
+L786:     // 0x9c2abc: StoreField: r3->field_1f = r0
+L787:     //     0x9c2abc: stur            w0, [x3, #0x1f]
+L788:     // 0x9c2ac0: StoreField: r3->field_33 = r0
+L789:     //     0x9c2ac0: stur            w0, [x3, #0x33]
+L790:     // 0x9c2ac4: r1 = <DataToSpeak>
+L791:     //     0x9c2ac4: add             x1, PP, #0x18, lsl #12  ; [pp+0x18980] TypeArguments: <DataToSpeak>
+L792:     //     0x9c2ac8: ldr             x1, [x1, #0x980]
+L793:     // 0x9c2acc: r2 = 0
+L794:     //     0x9c2acc: mov             x2, #0
+L795:     // 0x9c2ad0: r0 = _GrowableList()
+L796:     //     0x9c2ad0: bl              #0x6d7320  ; [dart:core] _GrowableList::_GrowableList
+L797:     // 0x9c2ad4: ldur            x1, [fp, #-0x10]
+L798:     // 0x9c2ad8: StoreField: r1->field_b = r0
+L799:     //     0x9c2ad8: stur            w0, [x1, #0xb]
+L800:     //     0x9c2adc: ldurb           w16, [x1, #-1]
+L801:     //     0x9c2ae0: ldurb           w17, [x0, #-1]
+L802:     //     0x9c2ae4: and             x16, x17, x16, lsr #2
+L803:     //     0x9c2ae8: tst             x16, HEAP, lsr #32
+L804:     //     0x9c2aec: b.eq            #0x9c2af4
+L805:     //     0x9c2af0: bl              #0x117a308  ; WriteBarrierWrappersStub
+L806:     // 0x9c2af4: LoadField: r0 = r1->field_f
+L807:     //     0x9c2af4: ldur            w0, [x1, #0xf]
+L808:     // 0x9c2af8: DecompressPointer r0
+L809:     //     0x9c2af8: add             x0, x0, HEAP, lsl #32
+L810:     // 0x9c2afc: r16 = Instance_AudioProviderStates
+L811:     //     0x9c2afc: add             x16, PP, #0x17, lsl #12  ; [pp+0x17f68] Obj!AudioProviderStates@fb9811
+L812:     //     0x9c2b00: ldr             x16, [x16, #0xf68]
+L813:     // 0x9c2b04: cmp             w0, w16
+L814:     // 0x9c2b08: b.ne            #0x9c2b44
+L815:     // 0x9c2b0c: r0 = LoadStaticField(0xf60)
+L816:     //     0x9c2b0c: ldr             x0, [THR, #0x78]  ; THR::field_table_values
+L817:     //     0x9c2b10: ldr             x0, [x0, #0x1ec0]
+L818:     // 0x9c2b14: ldr             x16, [THR, #0x90]  ; THR::object_sentinel
+L819:     // 0x9c2b18: cmp             w0, w16
+L820:     // 0x9c2b1c: b.ne            #0x9c2b2c
+L821:     // 0x9c2b20: r2 = instance
+L822:     //     0x9c2b20: add             x2, PP, #0x17, lsl #12  ; [pp+0x17f48] Field <AvazTTS.instance>: static late final (offset: 0xf60)
+L823:     //     0x9c2b24: ldr             x2, [x2, #0xf48]
+L824:     // 0x9c2b28: r0 = InitLateFinalStaticField()
+L825:     //     0x9c2b28: bl              #0x1179d60  ; InitLateFinalStaticFieldStub
+L826:     // 0x9c2b2c: mov             x1, x0
+L827:     // 0x9c2b30: r0 = stop()
+L828:     //     0x9c2b30: bl              #0x9c2dec  ; [package:avaz_audio/src/provider/text_to_speech/avaz_tts.dart] AvazTTS::stop
+L829:     // 0x9c2b34: mov             x1, x0
+L830:     // 0x9c2b38: stur            x1, [fp, #-0x18]
+L831:     // 0x9c2b3c: r0 = Await()
+L832:     //     0x9c2b3c: bl              #0x6ff788  ; AwaitStub
+L833:     // 0x9c2b40: b               #0x9c2b88
+L834:     // 0x9c2b44: r16 = Instance_AudioProviderStates
+L835:     //     0x9c2b44: add             x16, PP, #0x17, lsl #12  ; [pp+0x17f50] Obj!AudioProviderStates@fb9831
+L836:     //     0x9c2b48: ldr             x16, [x16, #0xf50]
+L837:     // 0x9c2b4c: cmp             w0, w16
+L838:     // 0x9c2b50: b.ne            #0x9c2b88
+L839:     // 0x9c2b54: r0 = LoadStaticField(0xf50)
+L840:     //     0x9c2b54: ldr             x0, [THR, #0x78]  ; THR::field_table_values
+L841:     //     0x9c2b58: ldr             x0, [x0, #0x1ea0]
+L842:     // 0x9c2b5c: ldr             x16, [THR, #0x90]  ; THR::object_sentinel
+L843:     // 0x9c2b60: cmp             w0, w16
+L844:     // 0x9c2b64: b.ne            #0x9c2b74
+L845:     // 0x9c2b68: r2 = instance
+L846:     //     0x9c2b68: add             x2, PP, #0x17, lsl #12  ; [pp+0x17f58] Field <AvazAudioPlayer.instance>: static late final (offset: 0xf50)
+L847:     //     0x9c2b6c: ldr             x2, [x2, #0xf58]
+L848:     // 0x9c2b70: r0 = InitLateFinalStaticField()
+L849:     //     0x9c2b70: bl              #0x1179d60  ; InitLateFinalStaticFieldStub
+L850:     // 0x9c2b74: mov             x1, x0
+L851:     // 0x9c2b78: r0 = stop()
+L852:     //     0x9c2b78: bl              #0x9c2ba8  ; [package:avaz_audio/src/provider/audio_player/avaz_audio_player.dart] AvazAudioPlayer::stop
+L853:     // 0x9c2b7c: mov             x1, x0
+L854:     // 0x9c2b80: stur            x1, [fp, #-0x18]
+L855:     // 0x9c2b84: r0 = Await()
+L856:     //     0x9c2b84: bl              #0x6ff788  ; AwaitStub
+L857:     // 0x9c2b88: ldur            x1, [fp, #-0x10]
+L858:     // 0x9c2b8c: r2 = Instance_AudioProviderStates
+L859:     //     0x9c2b8c: add             x2, PP, #0x18, lsl #12  ; [pp+0x18988] Obj!AudioProviderStates@fb9851
+L860:     //     0x9c2b90: ldr             x2, [x2, #0x988]
+L861:     // 0x9c2b94: StoreField: r1->field_f = r2
+L862:     //     0x9c2b94: stur            w2, [x1, #0xf]
+L863:     // 0x9c2b98: r0 = Null
+L864:     //     0x9c2b98: mov             x0, NULL
+L865:     // 0x9c2b9c: r0 = ReturnAsyncNotFuture()
+L866:     //     0x9c2b9c: b               #0x6ff514  ; ReturnAsyncNotFutureStub
+L867:     // 0x9c2ba0: r0 = StackOverflowSharedWithoutFPURegs()
+L868:     //     0x9c2ba0: bl              #0x117bda8  ; StackOverflowSharedWithoutFPURegsStub
+L869:     // 0x9c2ba4: b               #0x9c2aac
+L870:   }
+L871:   _ canSpeak(/* No info */) {
+L872:     // ** addr: 0x9c2e90, size: 0x68
+L873:     // 0x9c2e90: EnterFrame
+L874:     //     0x9c2e90: stp             fp, lr, [SP, #-0x10]!
+L875:     //     0x9c2e94: mov             fp, SP
+L876:     // 0x9c2e98: CheckStackOverflow
+L877:     //     0x9c2e98: ldr             x16, [THR, #0x48]  ; THR::stack_limit
+L878:     //     0x9c2e9c: cmp             SP, x16
+L879:     //     0x9c2ea0: b.ls            #0x9c2ef0
+L880:     // 0x9c2ea4: LoadField: r0 = r1->field_27
+L881:     //     0x9c2ea4: ldur            w0, [x1, #0x27]
+L882:     // 0x9c2ea8: DecompressPointer r0
+L883:     //     0x9c2ea8: add             x0, x0, HEAP, lsl #32
+L884:     // 0x9c2eac: cmp             w0, NULL
+L885:     // 0x9c2eb0: b.ne            #0x9c2ec4
+L886:     // 0x9c2eb4: r0 = true
+L887:     //     0x9c2eb4: add             x0, NULL, #0x20  ; true
+L888:     // 0x9c2eb8: LeaveFrame
+L889:     //     0x9c2eb8: mov             SP, fp
+L890:     //     0x9c2ebc: ldp             fp, lr, [SP], #0x10
+L891:     // 0x9c2ec0: ret
+L892:     //     0x9c2ec0: ret             
+L893:     // 0x9c2ec4: mov             x1, x0
+L894:     // 0x9c2ec8: r0 = isSubscriptionValid()
+L895:     //     0x9c2ec8: bl              #0x95ea2c  ; [package:avaz_payments/src/model/subscription/subscription_plan.dart] SubscriptionPlan::isSubscriptionValid
+L896:     // 0x9c2ecc: tbnz            w0, #4, #0x9c2ee0
+L897:     // 0x9c2ed0: r0 = true
+L898:     //     0x9c2ed0: add             x0, NULL, #0x20  ; true
+L899:     // 0x9c2ed4: LeaveFrame
+L900:     //     0x9c2ed4: mov             SP, fp
+L901:     //     0x9c2ed8: ldp             fp, lr, [SP], #0x10
+L902:     // 0x9c2edc: ret
+L903:     //     0x9c2edc: ret             
+L904:     // 0x9c2ee0: r0 = false
+L905:     //     0x9c2ee0: add             x0, NULL, #0x30  ; false
+L906:     // 0x9c2ee4: LeaveFrame
+L907:     //     0x9c2ee4: mov             SP, fp
+L908:     //     0x9c2ee8: ldp             fp, lr, [SP], #0x10
+L909:     // 0x9c2eec: ret
+L910:     //     0x9c2eec: ret             
+L911:     // 0x9c2ef0: r0 = StackOverflowSharedWithoutFPURegs()
+L912:     //     0x9c2ef0: bl              #0x117bda8  ; StackOverflowSharedWithoutFPURegsStub
+L913:     // 0x9c2ef4: b               #0x9c2ea4
+L914:   }
+
+## Completion handler
+Source: asm/avaz_audio/src/provider/audio_provider.dart
+Original generated lines: 4458-4535
+
+L4458:   _ _speakCompletionHandler(/* No info */) {
+L4459:     // ** addr: 0xb6e788, size: 0xcc
+L4460:     // 0xb6e788: EnterFrame
+L4461:     //     0xb6e788: stp             fp, lr, [SP, #-0x10]!
+L4462:     //     0xb6e78c: mov             fp, SP
+L4463:     // 0xb6e790: AllocStack(0x10)
+L4464:     //     0xb6e790: sub             SP, SP, #0x10
+L4465:     // 0xb6e794: SetupParameters(AudioProvider this /* r1 => r1, fp-0x8 */)
+L4466:     //     0xb6e794: stur            x1, [fp, #-8]
+L4467:     // 0xb6e798: CheckStackOverflow
+L4468:     //     0xb6e798: ldr             x16, [THR, #0x48]  ; THR::stack_limit
+L4469:     //     0xb6e79c: cmp             SP, x16
+L4470:     //     0xb6e7a0: b.ls            #0xb6e84c
+L4471:     // 0xb6e7a4: LoadField: r0 = r1->field_1f
+L4472:     //     0xb6e7a4: ldur            w0, [x1, #0x1f]
+L4473:     // 0xb6e7a8: DecompressPointer r0
+L4474:     //     0xb6e7a8: add             x0, x0, HEAP, lsl #32
+L4475:     // 0xb6e7ac: tbnz            w0, #4, #0xb6e7b8
+L4476:     // 0xb6e7b0: r0 = _speakTextInQueue()
+L4477:     //     0xb6e7b0: bl              #0xb43cd0  ; [package:avaz_audio/src/provider/audio_provider.dart] AudioProvider::_speakTextInQueue
+L4478:     // 0xb6e7b4: b               #0xb6e83c
+L4479:     // 0xb6e7b8: r0 = LoadStaticField(0xf40)
+L4480:     //     0xb6e7b8: ldr             x0, [THR, #0x78]  ; THR::field_table_values
+L4481:     //     0xb6e7bc: ldr             x0, [x0, #0x1e80]
+L4482:     // 0xb6e7c0: ldr             x16, [THR, #0x90]  ; THR::object_sentinel
+L4483:     // 0xb6e7c4: cmp             w0, w16
+L4484:     // 0xb6e7c8: b.ne            #0xb6e7d8
+L4485:     // 0xb6e7cc: r2 = instance
+L4486:     //     0xb6e7cc: add             x2, PP, #0x1b, lsl #12  ; [pp+0x1baf8] Field <SpeechToTextProvider.instance>: static late final (offset: 0xf40)
+L4487:     //     0xb6e7d0: ldr             x2, [x2, #0xaf8]
+L4488:     // 0xb6e7d4: r0 = InitLateFinalStaticField()
+L4489:     //     0xb6e7d4: bl              #0x1179d60  ; InitLateFinalStaticFieldStub
+L4490:     // 0xb6e7d8: mov             x1, x0
+L4491:     // 0xb6e7dc: r0 = startListening()
+L4492:     //     0xb6e7dc: bl              #0xb6e854  ; [package:avaz_audio/src/stt/speech_to_text_provider.dart] SpeechToTextProvider::startListening
+L4493:     // 0xb6e7e0: ldur            x0, [fp, #-8]
+L4494:     // 0xb6e7e4: LoadField: r1 = r0->field_f
+L4495:     //     0xb6e7e4: ldur            w1, [x0, #0xf]
+L4496:     // 0xb6e7e8: DecompressPointer r1
+L4497:     //     0xb6e7e8: add             x1, x1, HEAP, lsl #32
+L4498:     // 0xb6e7ec: r16 = Instance_AudioProviderStates
+L4499:     //     0xb6e7ec: add             x16, PP, #0x17, lsl #12  ; [pp+0x17f50] Obj!AudioProviderStates@fb9831
+L4500:     //     0xb6e7f0: ldr             x16, [x16, #0xf50]
+L4501:     // 0xb6e7f4: cmp             w1, w16
+L4502:     // 0xb6e7f8: b.ne            #0xb6e80c
+L4503:     // 0xb6e7fc: mov             x1, x0
+L4504:     // 0xb6e800: r0 = stopSpeaking()
+L4505:     //     0xb6e800: bl              #0x9c2a8c  ; [package:avaz_audio/src/provider/audio_provider.dart] AudioProvider::stopSpeaking
+L4506:     // 0xb6e804: ldur            x0, [fp, #-8]
+L4507:     // 0xb6e808: b               #0xb6e818
+L4508:     // 0xb6e80c: r1 = Instance_AudioProviderStates
+L4509:     //     0xb6e80c: add             x1, PP, #0x18, lsl #12  ; [pp+0x18988] Obj!AudioProviderStates@fb9851
+L4510:     //     0xb6e810: ldr             x1, [x1, #0x988]
+L4511:     // 0xb6e814: StoreField: r0->field_f = r1
+L4512:     //     0xb6e814: stur            w1, [x0, #0xf]
+L4513:     // 0xb6e818: LoadField: r1 = r0->field_13
+L4514:     //     0xb6e818: ldur            w1, [x0, #0x13]
+L4515:     // 0xb6e81c: DecompressPointer r1
+L4516:     //     0xb6e81c: add             x1, x1, HEAP, lsl #32
+L4517:     // 0xb6e820: cmp             w1, NULL
+L4518:     // 0xb6e824: b.eq            #0xb6e83c
+L4519:     // 0xb6e828: str             x1, [SP]
+L4520:     // 0xb6e82c: mov             x0, x1
+L4521:     // 0xb6e830: ClosureCall
+L4522:     //     0xb6e830: ldr             x4, [PP, #0x360]  ; [pp+0x360] List(5) [0, 0x1, 0x1, 0x1, Null]
+L4523:     //     0xb6e834: ldur            x2, [x0, #0x1f]
+L4524:     //     0xb6e838: blr             x2
+L4525:     // 0xb6e83c: r0 = Null
+L4526:     //     0xb6e83c: mov             x0, NULL
+L4527:     // 0xb6e840: LeaveFrame
+L4528:     //     0xb6e840: mov             SP, fp
+L4529:     //     0xb6e844: ldp             fp, lr, [SP], #0x10
+L4530:     // 0xb6e848: ret
+L4531:     //     0xb6e848: ret             
+L4532:     // 0xb6e84c: r0 = StackOverflowSharedWithoutFPURegs()
+L4533:     //     0xb6e84c: bl              #0x117bda8  ; StackOverflowSharedWithoutFPURegsStub
+L4534:     // 0xb6e850: b               #0xb6e7a4
+L4535:   }
+
+## File playback wrapper
+Source: asm/avaz_audio/src/provider/audio_player/avaz_audio_player.dart
+Original generated lines: 13-59
+
+L13:   _ speak(/* No info */) {
+L14:     // ** addr: 0x9c04f8, size: 0x74
+L15:     // 0x9c04f8: EnterFrame
+L16:     //     0x9c04f8: stp             fp, lr, [SP, #-0x10]!
+L17:     //     0x9c04fc: mov             fp, SP
+L18:     // 0x9c0500: AllocStack(0x10)
+L19:     //     0x9c0500: sub             SP, SP, #0x10
+L20:     // 0x9c0504: SetupParameters(dynamic _ /* r2 => r2, fp-0x10 */)
+L21:     //     0x9c0504: stur            x2, [fp, #-0x10]
+L22:     // 0x9c0508: CheckStackOverflow
+L23:     //     0x9c0508: ldr             x16, [THR, #0x48]  ; THR::stack_limit
+L24:     //     0x9c050c: cmp             SP, x16
+L25:     //     0x9c0510: b.ls            #0x9c0558
+L26:     // 0x9c0514: LoadField: r0 = r1->field_7
+L27:     //     0x9c0514: ldur            w0, [x1, #7]
+L28:     // 0x9c0518: DecompressPointer r0
+L29:     //     0x9c0518: add             x0, x0, HEAP, lsl #32
+L30:     // 0x9c051c: ldr             x16, [THR, #0x90]  ; THR::object_sentinel
+L31:     // 0x9c0520: cmp             w0, w16
+L32:     // 0x9c0524: b.eq            #0x9c0560
+L33:     // 0x9c0528: stur            x0, [fp, #-8]
+L34:     // 0x9c052c: r0 = DeviceFileSource()
+L35:     //     0x9c052c: bl              #0x9c1ac8  ; AllocateDeviceFileSourceStub -> DeviceFileSource (size=0x10)
+L36:     // 0x9c0530: mov             x1, x0
+L37:     // 0x9c0534: ldur            x0, [fp, #-0x10]
+L38:     // 0x9c0538: StoreField: r1->field_7 = r0
+L39:     //     0x9c0538: stur            w0, [x1, #7]
+L40:     // 0x9c053c: mov             x2, x1
+L41:     // 0x9c0540: ldur            x1, [fp, #-8]
+L42:     // 0x9c0544: r0 = play()
+L43:     //     0x9c0544: bl              #0x9c056c  ; [package:audioplayers/src/audioplayer.dart] AudioPlayer::play
+L44:     // 0x9c0548: r0 = Null
+L45:     //     0x9c0548: mov             x0, NULL
+L46:     // 0x9c054c: LeaveFrame
+L47:     //     0x9c054c: mov             SP, fp
+L48:     //     0x9c0550: ldp             fp, lr, [SP], #0x10
+L49:     // 0x9c0554: ret
+L50:     //     0x9c0554: ret             
+L51:     // 0x9c0558: r0 = StackOverflowSharedWithoutFPURegs()
+L52:     //     0x9c0558: bl              #0x117bda8  ; StackOverflowSharedWithoutFPURegsStub
+L53:     // 0x9c055c: b               #0x9c0514
+L54:     // 0x9c0560: r9 = _soundPlayer
+L55:     //     0x9c0560: add             x9, PP, #0x18, lsl #12  ; [pp+0x18710] Field <AvazAudioPlayer._soundPlayer@1270286753>: late (offset: 0x8)
+L56:     //     0x9c0564: ldr             x9, [x9, #0x710]
+L57:     // 0x9c0568: r0 = LateInitializationErrorSharedWithoutFPURegs()
+L58:     //     0x9c0568: bl              #0x117c6c0  ; LateInitializationErrorSharedWithoutFPURegsStub
+L59:   }
+
+## User asset recognition
+Source: asm/avaz_infra/src/utils/asset/asset_path_utils.dart
+Original generated lines: 308-418
+
+L308:   static _ isUserGeneratedAsset(/* No info */) {
+L309:     // ** addr: 0x95e558, size: 0x130
+L310:     // 0x95e558: EnterFrame
+L311:     //     0x95e558: stp             fp, lr, [SP, #-0x10]!
+L312:     //     0x95e55c: mov             fp, SP
+L313:     // 0x95e560: AllocStack(0x18)
+L314:     //     0x95e560: sub             SP, SP, #0x18
+L315:     // 0x95e564: SetupParameters(dynamic _ /* r1 => r0 */, dynamic _ /* r2 => r1 */)
+L316:     //     0x95e564: mov             x0, x1
+L317:     //     0x95e568: mov             x1, x2
+L318:     // 0x95e56c: CheckStackOverflow
+L319:     //     0x95e56c: ldr             x16, [THR, #0x48]  ; THR::stack_limit
+L320:     //     0x95e570: cmp             SP, x16
+L321:     //     0x95e574: b.ls            #0x95e680
+L322:     // 0x95e578: cmp             w1, NULL
+L323:     // 0x95e57c: b.ne            #0x95e590
+L324:     // 0x95e580: r0 = false
+L325:     //     0x95e580: add             x0, NULL, #0x30  ; false
+L326:     // 0x95e584: LeaveFrame
+L327:     //     0x95e584: mov             SP, fp
+L328:     //     0x95e588: ldp             fp, lr, [SP], #0x10
+L329:     // 0x95e58c: ret
+L330:     //     0x95e58c: ret             
+L331:     // 0x95e590: r0 = trim()
+L332:     //     0x95e590: bl              #0x713d44  ; [dart:core] _StringBase::trim
+L333:     // 0x95e594: r1 = LoadClassIdInstr(r0)
+L334:     //     0x95e594: ldur            x1, [x0, #-1]
+L335:     //     0x95e598: ubfx            x1, x1, #0xc, #0x14
+L336:     // 0x95e59c: str             x0, [SP]
+L337:     // 0x95e5a0: mov             x0, x1
+L338:     // 0x95e5a4: r0 = GDT[cid_x0 + -0x1000]()
+L339:     //     0x95e5a4: sub             lr, x0, #1, lsl #12
+L340:     //     0x95e5a8: ldr             lr, [x21, lr, lsl #3]
+L341:     //     0x95e5ac: blr             lr
+L342:     // 0x95e5b0: mov             x1, x0
+L343:     // 0x95e5b4: stur            x0, [fp, #-8]
+L344:     // 0x95e5b8: r0 = isAbsolute()
+L345:     //     0x95e5b8: bl              #0x95e744  ; [package:path/path.dart] ::isAbsolute
+L346:     // 0x95e5bc: tbnz            w0, #4, #0x95e5e4
+L347:     // 0x95e5c0: ldur            x0, [fp, #-8]
+L348:     // 0x95e5c4: LoadField: r1 = r0->field_7
+L349:     //     0x95e5c4: ldur            w1, [x0, #7]
+L350:     // 0x95e5c8: r2 = LoadInt32Instr(r1)
+L351:     //     0x95e5c8: sbfx            x2, x1, #1, #0x1f
+L352:     // 0x95e5cc: cmp             x2, #1
+L353:     // 0x95e5d0: r16 = true
+L354:     //     0x95e5d0: add             x16, NULL, #0x20  ; true
+L355:     // 0x95e5d4: r17 = false
+L356:     //     0x95e5d4: add             x17, NULL, #0x30  ; false
+L357:     // 0x95e5d8: csel            x1, x16, x17, gt
+L358:     // 0x95e5dc: mov             x2, x1
+L359:     // 0x95e5e0: b               #0x95e5ec
+L360:     // 0x95e5e4: ldur            x0, [fp, #-8]
+L361:     // 0x95e5e8: r2 = false
+L362:     //     0x95e5e8: add             x2, NULL, #0x30  ; false
+L363:     // 0x95e5ec: stur            x2, [fp, #-0x10]
+L364:     // 0x95e5f0: r1 = "custom_images"
+L365:     //     0x95e5f0: add             x1, PP, #0x15, lsl #12  ; [pp+0x15b58] "custom_images"
+L366:     //     0x95e5f4: ldr             x1, [x1, #0xb58]
+L367:     // 0x95e5f8: r0 = trim()
+L368:     //     0x95e5f8: bl              #0x713d44  ; [dart:core] _StringBase::trim
+L369:     // 0x95e5fc: r1 = LoadClassIdInstr(r0)
+L370:     //     0x95e5fc: ldur            x1, [x0, #-1]
+L371:     //     0x95e600: ubfx            x1, x1, #0xc, #0x14
+L372:     // 0x95e604: str             x0, [SP]
+L373:     // 0x95e608: mov             x0, x1
+L374:     // 0x95e60c: r0 = GDT[cid_x0 + -0x1000]()
+L375:     //     0x95e60c: sub             lr, x0, #1, lsl #12
+L376:     //     0x95e610: ldr             lr, [x21, lr, lsl #3]
+L377:     //     0x95e614: blr             lr
+L378:     // 0x95e618: ldur            x1, [fp, #-8]
+L379:     // 0x95e61c: mov             x2, x0
+L380:     // 0x95e620: r4 = const [0, 0x2, 0, 0x2, null]
+L381:     //     0x95e620: ldr             x4, [PP, #0x430]  ; [pp+0x430] List(5) [0, 0x2, 0, 0x2, Null]
+L382:     // 0x95e624: r0 = startsWith()
+L383:     //     0x95e624: bl              #0x6ee590  ; [dart:core] _StringBase::startsWith
+L384:     // 0x95e628: tbz             w0, #4, #0x95e668
+L385:     // 0x95e62c: r1 = "custom_audio"
+L386:     //     0x95e62c: add             x1, PP, #0x16, lsl #12  ; [pp+0x16450] "custom_audio"
+L387:     //     0x95e630: ldr             x1, [x1, #0x450]
+L388:     // 0x95e634: r0 = trim()
+L389:     //     0x95e634: bl              #0x713d44  ; [dart:core] _StringBase::trim
+L390:     // 0x95e638: r1 = LoadClassIdInstr(r0)
+L391:     //     0x95e638: ldur            x1, [x0, #-1]
+L392:     //     0x95e63c: ubfx            x1, x1, #0xc, #0x14
+L393:     // 0x95e640: str             x0, [SP]
+L394:     // 0x95e644: mov             x0, x1
+L395:     // 0x95e648: r0 = GDT[cid_x0 + -0x1000]()
+L396:     //     0x95e648: sub             lr, x0, #1, lsl #12
+L397:     //     0x95e64c: ldr             lr, [x21, lr, lsl #3]
+L398:     //     0x95e650: blr             lr
+L399:     // 0x95e654: ldur            x1, [fp, #-8]
+L400:     // 0x95e658: mov             x2, x0
+L401:     // 0x95e65c: r4 = const [0, 0x2, 0, 0x2, null]
+L402:     //     0x95e65c: ldr             x4, [PP, #0x430]  ; [pp+0x430] List(5) [0, 0x2, 0, 0x2, Null]
+L403:     // 0x95e660: r0 = startsWith()
+L404:     //     0x95e660: bl              #0x6ee590  ; [dart:core] _StringBase::startsWith
+L405:     // 0x95e664: tbnz            w0, #4, #0x95e670
+L406:     // 0x95e668: r0 = true
+L407:     //     0x95e668: add             x0, NULL, #0x20  ; true
+L408:     // 0x95e66c: b               #0x95e674
+L409:     // 0x95e670: ldur            x0, [fp, #-0x10]
+L410:     // 0x95e674: LeaveFrame
+L411:     //     0x95e674: mov             SP, fp
+L412:     //     0x95e678: ldp             fp, lr, [SP], #0x10
+L413:     // 0x95e67c: ret
+L414:     //     0x95e67c: ret             
+L415:     // 0x95e680: r0 = StackOverflowSharedWithoutFPURegs()
+L416:     //     0x95e680: bl              #0x117bda8  ; StackOverflowSharedWithoutFPURegsStub
+L417:     // 0x95e684: b               #0x95e578
+L418:   }
+
+## File path resolution
+Source: asm/avaz_infra/src/utils/asset/asset_path_utils.dart
+Original generated lines: 745-863
+
+L745:   static _ getAudioPath(/* No info */) {
+L746:     // ** addr: 0x9c2030, size: 0x14c
+L747:     // 0x9c2030: EnterFrame
+L748:     //     0x9c2030: stp             fp, lr, [SP, #-0x10]!
+L749:     //     0x9c2034: mov             fp, SP
+L750:     // 0x9c2038: AllocStack(0x30)
+L751:     //     0x9c2038: sub             SP, SP, #0x30
+L752:     // 0x9c203c: SetupParameters(dynamic _ /* r1 => r2, fp-0x8 */, dynamic _ /* r2 => r0, fp-0x10 */)
+L753:     //     0x9c203c: mov             x0, x2
+L754:     //     0x9c2040: stur            x2, [fp, #-0x10]
+L755:     //     0x9c2044: mov             x2, x1
+L756:     //     0x9c2048: stur            x1, [fp, #-8]
+L757:     // 0x9c204c: CheckStackOverflow
+L758:     //     0x9c204c: ldr             x16, [THR, #0x48]  ; THR::stack_limit
+L759:     //     0x9c2050: cmp             SP, x16
+L760:     //     0x9c2054: b.ls            #0x9c215c
+L761:     // 0x9c2058: mov             x1, x0
+L762:     // 0x9c205c: r0 = isAbsolute()
+L763:     //     0x9c205c: bl              #0x95e744  ; [package:path/path.dart] ::isAbsolute
+L764:     // 0x9c2060: tbnz            w0, #4, #0x9c2074
+L765:     // 0x9c2064: ldur            x0, [fp, #-0x10]
+L766:     // 0x9c2068: LeaveFrame
+L767:     //     0x9c2068: mov             SP, fp
+L768:     //     0x9c206c: ldp             fp, lr, [SP], #0x10
+L769:     // 0x9c2070: ret
+L770:     //     0x9c2070: ret             
+L771:     // 0x9c2074: ldur            x1, [fp, #-8]
+L772:     // 0x9c2078: ldur            x2, [fp, #-0x10]
+L773:     // 0x9c207c: r0 = isUserGeneratedAsset()
+L774:     //     0x9c207c: bl              #0x95e558  ; [package:avaz_infra/src/utils/asset/asset_path_utils.dart] AssetPathUtils::isUserGeneratedAsset
+L775:     // 0x9c2080: tbnz            w0, #4, #0x9c20f0
+L776:     // 0x9c2084: ldur            x1, [fp, #-8]
+L777:     // 0x9c2088: r0 = LoadStaticField(0x8f4)
+L778:     //     0x9c2088: ldr             x0, [THR, #0x78]  ; THR::field_table_values
+L779:     //     0x9c208c: ldr             x0, [x0, #0x11e8]
+L780:     // 0x9c2090: ldr             x16, [THR, #0x90]  ; THR::object_sentinel
+L781:     // 0x9c2094: cmp             w0, w16
+L782:     // 0x9c2098: b.ne            #0x9c20a8
+L783:     // 0x9c209c: r2 = posix
+L784:     //     0x9c209c: add             x2, PP, #9, lsl #12  ; [pp+0x9c58] Field <::.posix>: static late final (offset: 0x8f4)
+L785:     //     0x9c20a0: ldr             x2, [x2, #0xc58]
+L786:     // 0x9c20a4: r0 = InitLateFinalStaticField()
+L787:     //     0x9c20a4: bl              #0x1179d60  ; InitLateFinalStaticFieldStub
+L788:     // 0x9c20a8: ldur            x1, [fp, #-8]
+L789:     // 0x9c20ac: stur            x0, [fp, #-0x20]
+L790:     // 0x9c20b0: LoadField: r2 = r1->field_7
+L791:     //     0x9c20b0: ldur            w2, [x1, #7]
+L792:     // 0x9c20b4: DecompressPointer r2
+L793:     //     0x9c20b4: add             x2, x2, HEAP, lsl #32
+L794:     // 0x9c20b8: ldr             x16, [THR, #0x90]  ; THR::object_sentinel
+L795:     // 0x9c20bc: cmp             w2, w16
+L796:     // 0x9c20c0: b.eq            #0x9c2164
+L797:     // 0x9c20c4: stur            x2, [fp, #-0x18]
+L798:     // 0x9c20c8: r0 = appSpecificUserDataAssetPath()
+L799:     //     0x9c20c8: bl              #0x95e4a8  ; [package:avaz_infra/src/data/avaz_globals.dart] AvazGlobals::appSpecificUserDataAssetPath
+L800:     // 0x9c20cc: ldur            x16, [fp, #-0x10]
+L801:     // 0x9c20d0: stp             x16, x0, [SP]
+L802:     // 0x9c20d4: ldur            x1, [fp, #-0x20]
+L803:     // 0x9c20d8: ldur            x2, [fp, #-0x18]
+L804:     // 0x9c20dc: r4 = const [0, 0x4, 0x2, 0x4, null]
+L805:     //     0x9c20dc: ldr             x4, [PP, #0x7940]  ; [pp+0x7940] List(5) [0, 0x4, 0x2, 0x4, Null]
+L806:     // 0x9c20e0: r0 = join()
+L807:     //     0x9c20e0: bl              #0x7a8648  ; [package:path/src/context.dart] Context::join
+L808:     // 0x9c20e4: LeaveFrame
+L809:     //     0x9c20e4: mov             SP, fp
+L810:     //     0x9c20e8: ldp             fp, lr, [SP], #0x10
+L811:     // 0x9c20ec: ret
+L812:     //     0x9c20ec: ret             
+L813:     // 0x9c20f0: ldur            x1, [fp, #-8]
+L814:     // 0x9c20f4: r0 = LoadStaticField(0x8f4)
+L815:     //     0x9c20f4: ldr             x0, [THR, #0x78]  ; THR::field_table_values
+L816:     //     0x9c20f8: ldr             x0, [x0, #0x11e8]
+L817:     // 0x9c20fc: ldr             x16, [THR, #0x90]  ; THR::object_sentinel
+L818:     // 0x9c2100: cmp             w0, w16
+L819:     // 0x9c2104: b.ne            #0x9c2114
+L820:     // 0x9c2108: r2 = posix
+L821:     //     0x9c2108: add             x2, PP, #9, lsl #12  ; [pp+0x9c58] Field <::.posix>: static late final (offset: 0x8f4)
+L822:     //     0x9c210c: ldr             x2, [x2, #0xc58]
+L823:     // 0x9c2110: r0 = InitLateFinalStaticField()
+L824:     //     0x9c2110: bl              #0x1179d60  ; InitLateFinalStaticFieldStub
+L825:     // 0x9c2114: ldur            x1, [fp, #-8]
+L826:     // 0x9c2118: stur            x0, [fp, #-0x20]
+L827:     // 0x9c211c: LoadField: r2 = r1->field_7
+L828:     //     0x9c211c: ldur            w2, [x1, #7]
+L829:     // 0x9c2120: DecompressPointer r2
+L830:     //     0x9c2120: add             x2, x2, HEAP, lsl #32
+L831:     // 0x9c2124: ldr             x16, [THR, #0x90]  ; THR::object_sentinel
+L832:     // 0x9c2128: cmp             w2, w16
+L833:     // 0x9c212c: b.eq            #0x9c2170
+L834:     // 0x9c2130: stur            x2, [fp, #-0x18]
+L835:     // 0x9c2134: r0 = avazAudioAssetPath()
+L836:     //     0x9c2134: bl              #0x9c217c  ; [package:avaz_infra/src/data/avaz_globals.dart] AvazGlobals::avazAudioAssetPath
+L837:     // 0x9c2138: ldur            x16, [fp, #-0x10]
+L838:     // 0x9c213c: stp             x16, x0, [SP]
+L839:     // 0x9c2140: ldur            x1, [fp, #-0x20]
+L840:     // 0x9c2144: ldur            x2, [fp, #-0x18]
+L841:     // 0x9c2148: r4 = const [0, 0x4, 0x2, 0x4, null]
+L842:     //     0x9c2148: ldr             x4, [PP, #0x7940]  ; [pp+0x7940] List(5) [0, 0x4, 0x2, 0x4, Null]
+L843:     // 0x9c214c: r0 = join()
+L844:     //     0x9c214c: bl              #0x7a8648  ; [package:path/src/context.dart] Context::join
+L845:     // 0x9c2150: LeaveFrame
+L846:     //     0x9c2150: mov             SP, fp
+L847:     //     0x9c2154: ldp             fp, lr, [SP], #0x10
+L848:     // 0x9c2158: ret
+L849:     //     0x9c2158: ret             
+L850:     // 0x9c215c: r0 = StackOverflowSharedWithoutFPURegs()
+L851:     //     0x9c215c: bl              #0x117bda8  ; StackOverflowSharedWithoutFPURegsStub
+L852:     // 0x9c2160: b               #0x9c2058
+L853:     // 0x9c2164: r9 = documentsDirPath
+L854:     //     0x9c2164: add             x9, PP, #9, lsl #12  ; [pp+0x9c80] Field <AvazGlobals.documentsDirPath>: late (offset: 0x8)
+L855:     //     0x9c2168: ldr             x9, [x9, #0xc80]
+L856:     // 0x9c216c: r0 = LateInitializationErrorSharedWithoutFPURegs()
+L857:     //     0x9c216c: bl              #0x117c6c0  ; LateInitializationErrorSharedWithoutFPURegsStub
+L858:     // 0x9c2170: r9 = documentsDirPath
+L859:     //     0x9c2170: add             x9, PP, #9, lsl #12  ; [pp+0x9c80] Field <AvazGlobals.documentsDirPath>: late (offset: 0x8)
+L860:     //     0x9c2174: ldr             x9, [x9, #0xc80]
+L861:     // 0x9c2178: r0 = LateInitializationErrorSharedWithoutFPURegs()
+L862:     //     0x9c2178: bl              #0x117c6c0  ; LateInitializationErrorSharedWithoutFPURegsStub
+L863:   }
+
+## Audio classification
+Source: asm/avaz_infra/src/utils/asset/asset_path_utils.dart
+Original generated lines: 864-1087
+
+L864:   static _ isAudioData(/* No info */) {
+L865:     // ** addr: 0x9c21f4, size: 0x178
+L866:     // 0x9c21f4: EnterFrame
+L867:     //     0x9c21f4: stp             fp, lr, [SP, #-0x10]!
+L868:     //     0x9c21f8: mov             fp, SP
+L869:     // 0x9c21fc: AllocStack(0x10)
+L870:     //     0x9c21fc: sub             SP, SP, #0x10
+L871:     // 0x9c2200: SetupParameters(dynamic _ /* r1 => r3, fp-0x8 */, dynamic _ /* r2 => r0, fp-0x10 */)
+L872:     //     0x9c2200: mov             x3, x1
+L873:     //     0x9c2204: mov             x0, x2
+L874:     //     0x9c2208: stur            x1, [fp, #-8]
+L875:     //     0x9c220c: stur            x2, [fp, #-0x10]
+L876:     // 0x9c2210: CheckStackOverflow
+L877:     //     0x9c2210: ldr             x16, [THR, #0x48]  ; THR::stack_limit
+L878:     //     0x9c2214: cmp             SP, x16
+L879:     //     0x9c2218: b.ls            #0x9c234c
+L880:     // 0x9c221c: cmp             w3, NULL
+L881:     // 0x9c2220: b.ne            #0x9c2234
+L882:     // 0x9c2224: r0 = false
+L883:     //     0x9c2224: add             x0, NULL, #0x30  ; false
+L884:     // 0x9c2228: LeaveFrame
+L885:     //     0x9c2228: mov             SP, fp
+L886:     //     0x9c222c: ldp             fp, lr, [SP], #0x10
+L887:     // 0x9c2230: ret
+L888:     //     0x9c2230: ret             
+L889:     // 0x9c2234: mov             x1, x0
+L890:     // 0x9c2238: mov             x2, x3
+L891:     // 0x9c223c: r0 = _isValidAudioPath()
+L892:     //     0x9c223c: bl              #0x9c236c  ; [package:avaz_infra/src/utils/asset/asset_path_utils.dart] AssetPathUtils::_isValidAudioPath
+L893:     // 0x9c2240: tbz             w0, #4, #0x9c2314
+L894:     // 0x9c2244: ldur            x4, [fp, #-8]
+L895:     // 0x9c2248: ldur            x3, [fp, #-0x10]
+L896:     // 0x9c224c: LoadField: r2 = r3->field_b
+L897:     //     0x9c224c: ldur            w2, [x3, #0xb]
+L898:     // 0x9c2250: DecompressPointer r2
+L899:     //     0x9c2250: add             x2, x2, HEAP, lsl #32
+L900:     // 0x9c2254: ldr             x16, [THR, #0x90]  ; THR::object_sentinel
+L901:     // 0x9c2258: cmp             w2, w16
+L902:     // 0x9c225c: b.eq            #0x9c2354
+L903:     // 0x9c2260: r0 = LoadClassIdInstr(r4)
+L904:     //     0x9c2260: ldur            x0, [x4, #-1]
+L905:     //     0x9c2264: ubfx            x0, x0, #0xc, #0x14
+L906:     // 0x9c2268: mov             x1, x4
+L907:     // 0x9c226c: r4 = const [0, 0x2, 0, 0x2, null]
+L908:     //     0x9c226c: ldr             x4, [PP, #0x430]  ; [pp+0x430] List(5) [0, 0x2, 0, 0x2, Null]
+L909:     // 0x9c2270: r0 = GDT[cid_x0 + -0xffc]()
+L910:     //     0x9c2270: sub             lr, x0, #0xffc
+L911:     //     0x9c2274: ldr             lr, [x21, lr, lsl #3]
+L912:     //     0x9c2278: blr             lr
+L913:     // 0x9c227c: tbz             w0, #4, #0x9c2314
+L914:     // 0x9c2280: ldur            x3, [fp, #-8]
+L915:     // 0x9c2284: ldur            x0, [fp, #-0x10]
+L916:     // 0x9c2288: LoadField: r2 = r0->field_7
+L917:     //     0x9c2288: ldur            w2, [x0, #7]
+L918:     // 0x9c228c: DecompressPointer r2
+L919:     //     0x9c228c: add             x2, x2, HEAP, lsl #32
+L920:     // 0x9c2290: ldr             x16, [THR, #0x90]  ; THR::object_sentinel
+L921:     // 0x9c2294: cmp             w2, w16
+L922:     // 0x9c2298: b.eq            #0x9c2360
+L923:     // 0x9c229c: r0 = LoadClassIdInstr(r3)
+L924:     //     0x9c229c: ldur            x0, [x3, #-1]
+L925:     //     0x9c22a0: ubfx            x0, x0, #0xc, #0x14
+L926:     // 0x9c22a4: mov             x1, x3
+L927:     // 0x9c22a8: r4 = const [0, 0x2, 0, 0x2, null]
+L928:     //     0x9c22a8: ldr             x4, [PP, #0x430]  ; [pp+0x430] List(5) [0, 0x2, 0, 0x2, Null]
+L929:     // 0x9c22ac: r0 = GDT[cid_x0 + -0xffc]()
+L930:     //     0x9c22ac: sub             lr, x0, #0xffc
+L931:     //     0x9c22b0: ldr             lr, [x21, lr, lsl #3]
+L932:     //     0x9c22b4: blr             lr
+L933:     // 0x9c22b8: tbz             w0, #4, #0x9c2314
+L934:     // 0x9c22bc: ldur            x3, [fp, #-8]
+L935:     // 0x9c22c0: r0 = LoadClassIdInstr(r3)
+L936:     //     0x9c22c0: ldur            x0, [x3, #-1]
+L937:     //     0x9c22c4: ubfx            x0, x0, #0xc, #0x14
+L938:     // 0x9c22c8: mov             x1, x3
+L939:     // 0x9c22cc: r2 = ".mp3"
+L940:     //     0x9c22cc: add             x2, PP, #0x18, lsl #12  ; [pp+0x18930] ".mp3"
+L941:     //     0x9c22d0: ldr             x2, [x2, #0x930]
+L942:     // 0x9c22d4: r4 = const [0, 0x2, 0, 0x2, null]
+L943:     //     0x9c22d4: ldr             x4, [PP, #0x430]  ; [pp+0x430] List(5) [0, 0x2, 0, 0x2, Null]
+L944:     // 0x9c22d8: r0 = GDT[cid_x0 + -0xffc]()
+L945:     //     0x9c22d8: sub             lr, x0, #0xffc
+L946:     //     0x9c22dc: ldr             lr, [x21, lr, lsl #3]
+L947:     //     0x9c22e0: blr             lr
+L948:     // 0x9c22e4: tbz             w0, #4, #0x9c2314
+L949:     // 0x9c22e8: ldur            x3, [fp, #-8]
+L950:     // 0x9c22ec: r0 = LoadClassIdInstr(r3)
+L951:     //     0x9c22ec: ldur            x0, [x3, #-1]
+L952:     //     0x9c22f0: ubfx            x0, x0, #0xc, #0x14
+L953:     // 0x9c22f4: mov             x1, x3
+L954:     // 0x9c22f8: r2 = ".wav"
+L955:     //     0x9c22f8: add             x2, PP, #0x18, lsl #12  ; [pp+0x18938] ".wav"
+L956:     //     0x9c22fc: ldr             x2, [x2, #0x938]
+L957:     // 0x9c2300: r4 = const [0, 0x2, 0, 0x2, null]
+L958:     //     0x9c2300: ldr             x4, [PP, #0x430]  ; [pp+0x430] List(5) [0, 0x2, 0, 0x2, Null]
+L959:     // 0x9c2304: r0 = GDT[cid_x0 + -0xffc]()
+L960:     //     0x9c2304: sub             lr, x0, #0xffc
+L961:     //     0x9c2308: ldr             lr, [x21, lr, lsl #3]
+L962:     //     0x9c230c: blr             lr
+L963:     // 0x9c2310: tbnz            w0, #4, #0x9c231c
+L964:     // 0x9c2314: r0 = true
+L965:     //     0x9c2314: add             x0, NULL, #0x20  ; true
+L966:     // 0x9c2318: b               #0x9c2340
+L967:     // 0x9c231c: ldur            x1, [fp, #-8]
+L968:     // 0x9c2320: r0 = LoadClassIdInstr(r1)
+L969:     //     0x9c2320: ldur            x0, [x1, #-1]
+L970:     //     0x9c2324: ubfx            x0, x0, #0xc, #0x14
+L971:     // 0x9c2328: r2 = ".m4a"
+L972:     //     0x9c2328: add             x2, PP, #0x18, lsl #12  ; [pp+0x18940] ".m4a"
+L973:     //     0x9c232c: ldr             x2, [x2, #0x940]
+L974:     // 0x9c2330: r4 = const [0, 0x2, 0, 0x2, null]
+L975:     //     0x9c2330: ldr             x4, [PP, #0x430]  ; [pp+0x430] List(5) [0, 0x2, 0, 0x2, Null]
+L976:     // 0x9c2334: r0 = GDT[cid_x0 + -0xffc]()
+L977:     //     0x9c2334: sub             lr, x0, #0xffc
+L978:     //     0x9c2338: ldr             lr, [x21, lr, lsl #3]
+L979:     //     0x9c233c: blr             lr
+L980:     // 0x9c2340: LeaveFrame
+L981:     //     0x9c2340: mov             SP, fp
+L982:     //     0x9c2344: ldp             fp, lr, [SP], #0x10
+L983:     // 0x9c2348: ret
+L984:     //     0x9c2348: ret             
+L985:     // 0x9c234c: r0 = StackOverflowSharedWithoutFPURegs()
+L986:     //     0x9c234c: bl              #0x117bda8  ; StackOverflowSharedWithoutFPURegsStub
+L987:     // 0x9c2350: b               #0x9c221c
+L988:     // 0x9c2354: r9 = temporaryDirPath
+L989:     //     0x9c2354: add             x9, PP, #0x16, lsl #12  ; [pp+0x163b0] Field <AvazGlobals.temporaryDirPath>: late (offset: 0xc)
+L990:     //     0x9c2358: ldr             x9, [x9, #0x3b0]
+L991:     // 0x9c235c: r0 = LateInitializationErrorSharedWithoutFPURegs()
+L992:     //     0x9c235c: bl              #0x117c6c0  ; LateInitializationErrorSharedWithoutFPURegsStub
+L993:     // 0x9c2360: r9 = documentsDirPath
+L994:     //     0x9c2360: add             x9, PP, #9, lsl #12  ; [pp+0x9c80] Field <AvazGlobals.documentsDirPath>: late (offset: 0x8)
+L995:     //     0x9c2364: ldr             x9, [x9, #0xc80]
+L996:     // 0x9c2368: r0 = LateInitializationErrorSharedWithoutFPURegs()
+L997:     //     0x9c2368: bl              #0x117c6c0  ; LateInitializationErrorSharedWithoutFPURegsStub
+L998:   }
+L999:   static _ _isValidAudioPath(/* No info */) {
+L1000:     // ** addr: 0x9c236c, size: 0xf0
+L1001:     // 0x9c236c: EnterFrame
+L1002:     //     0x9c236c: stp             fp, lr, [SP, #-0x10]!
+L1003:     //     0x9c2370: mov             fp, SP
+L1004:     // 0x9c2374: AllocStack(0x18)
+L1005:     //     0x9c2374: sub             SP, SP, #0x18
+L1006:     // 0x9c2378: SetupParameters(dynamic _ /* r1 => r3, fp-0x8 */, dynamic _ /* r2 => r0, fp-0x10 */)
+L1007:     //     0x9c2378: mov             x3, x1
+L1008:     //     0x9c237c: mov             x0, x2
+L1009:     //     0x9c2380: stur            x1, [fp, #-8]
+L1010:     //     0x9c2384: stur            x2, [fp, #-0x10]
+L1011:     // 0x9c2388: CheckStackOverflow
+L1012:     //     0x9c2388: ldr             x16, [THR, #0x48]  ; THR::stack_limit
+L1013:     //     0x9c238c: cmp             SP, x16
+L1014:     //     0x9c2390: b.ls            #0x9c2454
+L1015:     // 0x9c2394: LoadField: r1 = r0->field_7
+L1016:     //     0x9c2394: ldur            w1, [x0, #7]
+L1017:     // 0x9c2398: cbnz            w1, #0x9c23ac
+L1018:     // 0x9c239c: r0 = false
+L1019:     //     0x9c239c: add             x0, NULL, #0x30  ; false
+L1020:     // 0x9c23a0: LeaveFrame
+L1021:     //     0x9c23a0: mov             SP, fp
+L1022:     //     0x9c23a4: ldp             fp, lr, [SP], #0x10
+L1023:     // 0x9c23a8: ret
+L1024:     //     0x9c23a8: ret             
+L1025:     // 0x9c23ac: mov             x1, x3
+L1026:     // 0x9c23b0: mov             x2, x0
+L1027:     // 0x9c23b4: r0 = isUserGeneratedAsset()
+L1028:     //     0x9c23b4: bl              #0x95e558  ; [package:avaz_infra/src/utils/asset/asset_path_utils.dart] AssetPathUtils::isUserGeneratedAsset
+L1029:     // 0x9c23b8: tbz             w0, #4, #0x9c2434
+L1030:     // 0x9c23bc: ldur            x1, [fp, #-0x10]
+L1031:     // 0x9c23c0: r0 = LoadStaticField(0x8f4)
+L1032:     //     0x9c23c0: ldr             x0, [THR, #0x78]  ; THR::field_table_values
+L1033:     //     0x9c23c4: ldr             x0, [x0, #0x11e8]
+L1034:     // 0x9c23c8: ldr             x16, [THR, #0x90]  ; THR::object_sentinel
+L1035:     // 0x9c23cc: cmp             w0, w16
+L1036:     // 0x9c23d0: b.ne            #0x9c23e0
+L1037:     // 0x9c23d4: r2 = posix
+L1038:     //     0x9c23d4: add             x2, PP, #9, lsl #12  ; [pp+0x9c58] Field <::.posix>: static late final (offset: 0x8f4)
+L1039:     //     0x9c23d8: ldr             x2, [x2, #0xc58]
+L1040:     // 0x9c23dc: r0 = InitLateFinalStaticField()
+L1041:     //     0x9c23dc: bl              #0x1179d60  ; InitLateFinalStaticFieldStub
+L1042:     // 0x9c23e0: ldur            x1, [fp, #-8]
+L1043:     // 0x9c23e4: stur            x0, [fp, #-8]
+L1044:     // 0x9c23e8: r0 = appSpecificVocabularyAssetPath()
+L1045:     //     0x9c23e8: bl              #0x95e394  ; [package:avaz_infra/src/data/avaz_globals.dart] AvazGlobals::appSpecificVocabularyAssetPath
+L1046:     // 0x9c23ec: r16 = "audio"
+L1047:     //     0x9c23ec: add             x16, PP, #0x16, lsl #12  ; [pp+0x164f0] "audio"
+L1048:     //     0x9c23f0: ldr             x16, [x16, #0x4f0]
+L1049:     // 0x9c23f4: str             x16, [SP]
+L1050:     // 0x9c23f8: ldur            x1, [fp, #-8]
+L1051:     // 0x9c23fc: mov             x2, x0
+L1052:     // 0x9c2400: r4 = const [0, 0x3, 0x1, 0x3, null]
+L1053:     //     0x9c2400: ldr             x4, [PP, #0xb48]  ; [pp+0xb48] List(5) [0, 0x3, 0x1, 0x3, Null]
+L1054:     // 0x9c2404: r0 = join()
+L1055:     //     0x9c2404: bl              #0x7a8648  ; [package:path/src/context.dart] Context::join
+L1056:     // 0x9c2408: ldur            x1, [fp, #-0x10]
+L1057:     // 0x9c240c: r2 = LoadClassIdInstr(r1)
+L1058:     //     0x9c240c: ldur            x2, [x1, #-1]
+L1059:     //     0x9c2410: ubfx            x2, x2, #0xc, #0x14
+L1060:     // 0x9c2414: mov             x16, x0
+L1061:     // 0x9c2418: mov             x0, x2
+L1062:     // 0x9c241c: mov             x2, x16
+L1063:     // 0x9c2420: r4 = const [0, 0x2, 0, 0x2, null]
+L1064:     //     0x9c2420: ldr             x4, [PP, #0x430]  ; [pp+0x430] List(5) [0, 0x2, 0, 0x2, Null]
+L1065:     // 0x9c2424: r0 = GDT[cid_x0 + -0xffc]()
+L1066:     //     0x9c2424: sub             lr, x0, #0xffc
+L1067:     //     0x9c2428: ldr             lr, [x21, lr, lsl #3]
+L1068:     //     0x9c242c: blr             lr
+L1069:     // 0x9c2430: tbnz            w0, #4, #0x9c2444
+L1070:     // 0x9c2434: r0 = true
+L1071:     //     0x9c2434: add             x0, NULL, #0x20  ; true
+L1072:     // 0x9c2438: LeaveFrame
+L1073:     //     0x9c2438: mov             SP, fp
+L1074:     //     0x9c243c: ldp             fp, lr, [SP], #0x10
+L1075:     // 0x9c2440: ret
+L1076:     //     0x9c2440: ret             
+L1077:     // 0x9c2444: r0 = false
+L1078:     //     0x9c2444: add             x0, NULL, #0x30  ; false
+L1079:     // 0x9c2448: LeaveFrame
+L1080:     //     0x9c2448: mov             SP, fp
+L1081:     //     0x9c244c: ldp             fp, lr, [SP], #0x10
+L1082:     // 0x9c2450: ret
+L1083:     //     0x9c2450: ret             
+L1084:     // 0x9c2454: r0 = StackOverflowSharedWithoutFPURegs()
+L1085:     //     0x9c2454: bl              #0x117bda8  ; StackOverflowSharedWithoutFPURegsStub
+L1086:     // 0x9c2458: b               #0x9c2394
+L1087:   }
+

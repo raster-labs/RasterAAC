@@ -1,0 +1,4 @@
+interface:
+  display_name: "Avaz Milestone Delivery"
+  short_description: "Execute scoped React reconstruction milestones"
+  default_prompt: "Use $avaz-milestone-delivery for the authorized Avaz React task in this workspace."

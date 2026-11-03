@@ -1,0 +1,1027 @@
+{
+  "name": "hi_in",
+  "vowels": "",
+  "conjuncts": "",
+  "consonants": "",
+  "word_separators": [",", " "],
+  "sentence_separators": [".","?","!"],
+  "default_prediction": "मैं,हां,यह,क्या,कैसे,कृपया,होने देना",
+  "supports_bold_font": false,
+  "rows": [
+    {
+      "row_height_weight": 1.0,
+      "row_index": 1,
+      "keys": [
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "ौ",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "औ",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "number",
+                "value": "१",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "number",
+                "value": "1",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "ै",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "ऎ",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "number",
+                "value": "२",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "number",
+                "value": "2",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "vowel",
+                "value": "ा",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "vowel",
+                "value": "आ",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "number",
+                "value": "३",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "number",
+                "value": "3",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "ी",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "ई",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "number",
+                "value": "४",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "number",
+                "value": "4",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "ू",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "ऊ",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "number",
+                "value": "५",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "number",
+                "value": "5",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "ब",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "भ",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "number",
+                "value": "६",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "number",
+                "value": "6",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "vowel",
+                "value": "ह",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "vowel",
+                "value": "ऋ",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "number",
+                "value": "७",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "number",
+                "value": "7",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "vowel",
+                "value": "ग",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "vowel",
+                "value": "घ",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "number",
+                "value": "८",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "number",
+                "value": "8",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "vowel",
+                "value": "द",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "vowel",
+                "value": "ध",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "number",
+                "value": "९",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "number",
+                "value": "9",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "ज",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "झ",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "number",
+                "value": "०",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "number",
+                "value": "0",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "ड",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "ढ",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "number",
+                "value": "^",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "delete",
+                "value": "",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        }
+      ]
+    },
+    {
+      "row_height_weight": 1.0,
+      "row_index": 2,
+      "keys": [
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "vowel",
+                "value": "ो",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "vowel",
+                "value": "ओ",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "special_character",
+                "value": "@",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "े",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "ऐ",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "special_character",
+                "value": "#",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "्",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "अ",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "special_character",
+                "value": "$",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "ि",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "इ",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "special_character",
+                "value": "&",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "ु",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "उ",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "special_character",
+                "value": "*",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "प",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "फ",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "special_character",
+                "value": "(",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "र",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "ृ",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "special_character",
+                "value": ")",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "क",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "ख",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "special_character",
+                "value": "'",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "त",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "थ",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "special_character",
+                "value": "\"",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "च",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "छ",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "special_character",
+                "value": "৳",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "ट",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "ठ",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "special_character",
+                "value": "₹",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "enter",
+                "value": "",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        }
+      ]
+    },
+    {
+      "row_height_weight": 1.0,
+      "row_index": 3,
+      "keys": [
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "shift",
+                "value": "",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "ं",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "ँ",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "special_character",
+                "value": "%",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "ॉ",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "ॲ",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "special_character",
+                "value": "-",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "म",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "ञ",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "special_character",
+                "value": "+",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "न",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "ण",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "special_character",
+                "value": "=",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "व",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "ङ",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "special_character",
+                "value": "/",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "ल",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "़",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "special_character",
+                "value": ";",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "स",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "श",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "special_character",
+                "value": ":",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "य",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "ष",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "special_character",
+                "value": "_",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "special_character",
+                "value": ",",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "special_character",
+                "value": "!",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "special_character",
+                "value": ".",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "special_character",
+                "value": "?",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "undo",
+                "value": "",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        }
+      ]
+    },
+    {
+      "row_height_weight": 1.0,
+      "row_index": 4,
+      "keys": [
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "load",
+                "value": "Favourites",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.85
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "save",
+                "value": "Save",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.26
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "space",
+                "value": "",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 6.16
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "switch_mode",
+                "value": ".?123",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "switch_mode",
+                "value": "ABC",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.26
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "alert",
+                "value": "",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.26
+        }
+      ]
+    }
+  ]
+}

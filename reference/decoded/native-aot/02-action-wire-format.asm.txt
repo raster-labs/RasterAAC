@@ -1,0 +1,944 @@
+# Sanitized annotated ARM64 AOT excerpts (not original Dart source)
+# Original generated lines are prefixed L<number>; AOT virtual addresses are retained.
+# Known embedded backup key is redacted. Only allowlisted model/activation/audio/archive snippets included.
+
+## JumpToPage serialization
+Source: asm/avaz_vocabulary/src/model/vocabulary/action_data_jumptopage.dart
+Original generated lines: 10-265
+
+L10:   [closure] String? <anonymous closure>(dynamic) {
+L11:     // ** addr: 0x71d900, size: 0x20
+L12:     // 0x71d900: ldr             x1, [SP]
+L13:     // 0x71d904: ArrayLoad: r2 = r1[0]  ; List_4
+L14:     //     0x71d904: ldur            w2, [x1, #0x17]
+L15:     // 0x71d908: DecompressPointer r2
+L16:     //     0x71d908: add             x2, x2, HEAP, lsl #32
+L17:     // 0x71d90c: LoadField: r1 = r2->field_f
+L18:     //     0x71d90c: ldur            w1, [x2, #0xf]
+L19:     // 0x71d910: DecompressPointer r1
+L20:     //     0x71d910: add             x1, x1, HEAP, lsl #32
+L21:     // 0x71d914: LoadField: r0 = r1->field_f
+L22:     //     0x71d914: ldur            w0, [x1, #0xf]
+L23:     // 0x71d918: DecompressPointer r0
+L24:     //     0x71d918: add             x0, x0, HEAP, lsl #32
+L25:     // 0x71d91c: ret
+L26:     //     0x71d91c: ret             
+L27:   }
+L28:   _ toJsonMap(/* No info */) {
+L29:     // ** addr: 0x71d920, size: 0x150
+L30:     // 0x71d920: EnterFrame
+L31:     //     0x71d920: stp             fp, lr, [SP, #-0x10]!
+L32:     //     0x71d924: mov             fp, SP
+L33:     // 0x71d928: AllocStack(0x28)
+L34:     //     0x71d928: sub             SP, SP, #0x28
+L35:     // 0x71d92c: SetupParameters(ActionDataJumptoPage this /* r1 => r1, fp-0x8 */)
+L36:     //     0x71d92c: stur            x1, [fp, #-8]
+L37:     // 0x71d930: CheckStackOverflow
+L38:     //     0x71d930: ldr             x16, [THR, #0x48]  ; THR::stack_limit
+L39:     //     0x71d934: cmp             SP, x16
+L40:     //     0x71d938: b.ls            #0x71da68
+L41:     // 0x71d93c: r1 = 1
+L42:     //     0x71d93c: mov             x1, #1
+L43:     // 0x71d940: r0 = AllocateContext()
+L44:     //     0x71d940: bl              #0x117abac  ; AllocateContextStub
+L45:     // 0x71d944: mov             x1, x0
+L46:     // 0x71d948: ldur            x0, [fp, #-8]
+L47:     // 0x71d94c: stur            x1, [fp, #-0x10]
+L48:     // 0x71d950: StoreField: r1->field_f = r0
+L49:     //     0x71d950: stur            w0, [x1, #0xf]
+L50:     // 0x71d954: r16 = <String, dynamic>
+L51:     //     0x71d954: ldr             x16, [PP, #0x2e48]  ; [pp+0x2e48] TypeArguments: <String, dynamic>
+L52:     // 0x71d958: ldr             lr, [THR, #0xa8]  ; THR::empty_array
+L53:     // 0x71d95c: stp             lr, x16, [SP]
+L54:     // 0x71d960: r0 = Map._fromLiteral()
+L55:     //     0x71d960: bl              #0x6df014  ; [dart:core] Map::Map._fromLiteral
+L56:     // 0x71d964: mov             x3, x0
+L57:     // 0x71d968: ldur            x0, [fp, #-8]
+L58:     // 0x71d96c: stur            x3, [fp, #-0x18]
+L59:     // 0x71d970: LoadField: r1 = r0->field_7
+L60:     //     0x71d970: ldur            w1, [x0, #7]
+L61:     // 0x71d974: DecompressPointer r1
+L62:     //     0x71d974: add             x1, x1, HEAP, lsl #32
+L63:     // 0x71d978: cmp             w1, NULL
+L64:     // 0x71d97c: b.eq            #0x71da14
+L65:     // 0x71d980: ldur            x2, [fp, #-0x10]
+L66:     // 0x71d984: r1 = Function '<anonymous closure>':.
+L67:     //     0x71d984: add             x1, PP, #0x16, lsl #12  ; [pp+0x16598] AnonymousClosure: (0x71da9c), in [package:avaz_vocabulary/src/model/vocabulary/action_data_jumptopage.dart] ActionDataJumptoPage::toJsonMap (0x71d920)
+L68:     //     0x71d988: ldr             x1, [x1, #0x598]
+L69:     // 0x71d98c: r0 = AllocateClosure()
+L70:     //     0x71d98c: bl              #0x117af80  ; AllocateClosureStub
+L71:     // 0x71d990: ldur            x1, [fp, #-0x18]
+L72:     // 0x71d994: mov             x3, x0
+L73:     // 0x71d998: r2 = "identifier"
+L74:     //     0x71d998: add             x2, PP, #0x15, lsl #12  ; [pp+0x15f28] "identifier"
+L75:     //     0x71d99c: ldr             x2, [x2, #0xf28]
+L76:     // 0x71d9a0: r0 = putIfAbsent()
+L77:     //     0x71d9a0: bl              #0x814a6c  ; [dart:_compact_hash] __Map&_HashVMBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin::putIfAbsent
+L78:     // 0x71d9a4: ldur            x0, [fp, #-8]
+L79:     // 0x71d9a8: LoadField: r1 = r0->field_f
+L80:     //     0x71d9a8: ldur            w1, [x0, #0xf]
+L81:     // 0x71d9ac: DecompressPointer r1
+L82:     //     0x71d9ac: add             x1, x1, HEAP, lsl #32
+L83:     // 0x71d9b0: cmp             w1, NULL
+L84:     // 0x71d9b4: b.eq            #0x71d9dc
+L85:     // 0x71d9b8: ldur            x2, [fp, #-0x10]
+L86:     // 0x71d9bc: r1 = Function '<anonymous closure>':.
+L87:     //     0x71d9bc: add             x1, PP, #0x16, lsl #12  ; [pp+0x165a0] AnonymousClosure: (0x71d900), in [package:avaz_vocabulary/src/model/vocabulary/action_data_jumptopage.dart] ActionDataJumptoPage::toJsonMap (0x71d920)
+L88:     //     0x71d9c0: ldr             x1, [x1, #0x5a0]
+L89:     // 0x71d9c4: r0 = AllocateClosure()
+L90:     //     0x71d9c4: bl              #0x117af80  ; AllocateClosureStub
+L91:     // 0x71d9c8: ldur            x1, [fp, #-0x18]
+L92:     // 0x71d9cc: mov             x3, x0
+L93:     // 0x71d9d0: r2 = "tagName"
+L94:     //     0x71d9d0: add             x2, PP, #0x15, lsl #12  ; [pp+0x15f40] "tagName"
+L95:     //     0x71d9d4: ldr             x2, [x2, #0xf40]
+L96:     // 0x71d9d8: r0 = putIfAbsent()
+L97:     //     0x71d9d8: bl              #0x814a6c  ; [dart:_compact_hash] __Map&_HashVMBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin::putIfAbsent
+L98:     // 0x71d9dc: ldur            x0, [fp, #-8]
+L99:     // 0x71d9e0: LoadField: r1 = r0->field_b
+L100:     //     0x71d9e0: ldur            w1, [x0, #0xb]
+L101:     // 0x71d9e4: DecompressPointer r1
+L102:     //     0x71d9e4: add             x1, x1, HEAP, lsl #32
+L103:     // 0x71d9e8: cmp             w1, NULL
+L104:     // 0x71d9ec: b.eq            #0x71da14
+L105:     // 0x71d9f0: ldur            x2, [fp, #-0x10]
+L106:     // 0x71d9f4: r1 = Function '<anonymous closure>':.
+L107:     //     0x71d9f4: add             x1, PP, #0x16, lsl #12  ; [pp+0x165a8] AnonymousClosure: (0x71da7c), in [package:avaz_vocabulary/src/model/vocabulary/action_data_jumptopage.dart] ActionDataJumptoPage::toJsonMap (0x71d920)
+L108:     //     0x71d9f8: ldr             x1, [x1, #0x5a8]
+L109:     // 0x71d9fc: r0 = AllocateClosure()
+L110:     //     0x71d9fc: bl              #0x117af80  ; AllocateClosureStub
+L111:     // 0x71da00: ldur            x1, [fp, #-0x18]
+L112:     // 0x71da04: mov             x3, x0
+L113:     // 0x71da08: r2 = "linkedPagesetId"
+L114:     //     0x71da08: add             x2, PP, #0x15, lsl #12  ; [pp+0x15910] "linkedPagesetId"
+L115:     //     0x71da0c: ldr             x2, [x2, #0x910]
+L116:     // 0x71da10: r0 = putIfAbsent()
+L117:     //     0x71da10: bl              #0x814a6c  ; [dart:_compact_hash] __Map&_HashVMBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin::putIfAbsent
+L118:     // 0x71da14: ldur            x0, [fp, #-0x18]
+L119:     // 0x71da18: LoadField: r1 = r0->field_13
+L120:     //     0x71da18: ldur            w1, [x0, #0x13]
+L121:     // 0x71da1c: r2 = LoadInt32Instr(r1)
+L122:     //     0x71da1c: sbfx            x2, x1, #1, #0x1f
+L123:     // 0x71da20: asr             x1, x2, #1
+L124:     // 0x71da24: ArrayLoad: r2 = r0[0]  ; List_4
+L125:     //     0x71da24: ldur            w2, [x0, #0x17]
+L126:     // 0x71da28: r3 = LoadInt32Instr(r2)
+L127:     //     0x71da28: sbfx            x3, x2, #1, #0x1f
+L128:     // 0x71da2c: sub             x2, x1, x3
+L129:     // 0x71da30: cbz             x2, #0x71da58
+L130:     // 0x71da34: r1 = Function '<anonymous closure>':.
+L131:     //     0x71da34: add             x1, PP, #0x16, lsl #12  ; [pp+0x165b0] AnonymousClosure: (0x71da70), in [package:avaz_vocabulary/src/model/vocabulary/action_data_jumptopage.dart] ActionDataJumptoPage::toJsonMap (0x71d920)
+L132:     //     0x71da38: ldr             x1, [x1, #0x5b0]
+L133:     // 0x71da3c: r2 = Null
+L134:     //     0x71da3c: mov             x2, NULL
+L135:     // 0x71da40: r0 = AllocateClosure()
+L136:     //     0x71da40: bl              #0x117af80  ; AllocateClosureStub
+L137:     // 0x71da44: ldur            x1, [fp, #-0x18]
+L138:     // 0x71da48: mov             x3, x0
+L139:     // 0x71da4c: r2 = "actionType"
+L140:     //     0x71da4c: add             x2, PP, #0x15, lsl #12  ; [pp+0x15680] "actionType"
+L141:     //     0x71da50: ldr             x2, [x2, #0x680]
+L142:     // 0x71da54: r0 = putIfAbsent()
+L143:     //     0x71da54: bl              #0x814a6c  ; [dart:_compact_hash] __Map&_HashVMBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin::putIfAbsent
+L144:     // 0x71da58: ldur            x0, [fp, #-0x18]
+L145:     // 0x71da5c: LeaveFrame
+L146:     //     0x71da5c: mov             SP, fp
+L147:     //     0x71da60: ldp             fp, lr, [SP], #0x10
+L148:     // 0x71da64: ret
+L149:     //     0x71da64: ret             
+L150:     // 0x71da68: r0 = StackOverflowSharedWithoutFPURegs()
+L151:     //     0x71da68: bl              #0x117bda8  ; StackOverflowSharedWithoutFPURegsStub
+L152:     // 0x71da6c: b               #0x71d93c
+L153:   }
+L154:   [closure] String <anonymous closure>(dynamic) {
+L155:     // ** addr: 0x71da70, size: 0xc
+L156:     // 0x71da70: r0 = "jumptopage"
+L157:     //     0x71da70: add             x0, PP, #0x16, lsl #12  ; [pp+0x165b8] "jumptopage"
+L158:     //     0x71da74: ldr             x0, [x0, #0x5b8]
+L159:     // 0x71da78: ret
+L160:     //     0x71da78: ret             
+L161:   }
+L162:   [closure] int? <anonymous closure>(dynamic) {
+L163:     // ** addr: 0x71da7c, size: 0x20
+L164:     // 0x71da7c: ldr             x1, [SP]
+L165:     // 0x71da80: ArrayLoad: r2 = r1[0]  ; List_4
+L166:     //     0x71da80: ldur            w2, [x1, #0x17]
+L167:     // 0x71da84: DecompressPointer r2
+L168:     //     0x71da84: add             x2, x2, HEAP, lsl #32
+L169:     // 0x71da88: LoadField: r1 = r2->field_f
+L170:     //     0x71da88: ldur            w1, [x2, #0xf]
+L171:     // 0x71da8c: DecompressPointer r1
+L172:     //     0x71da8c: add             x1, x1, HEAP, lsl #32
+L173:     // 0x71da90: LoadField: r0 = r1->field_b
+L174:     //     0x71da90: ldur            w0, [x1, #0xb]
+L175:     // 0x71da94: DecompressPointer r0
+L176:     //     0x71da94: add             x0, x0, HEAP, lsl #32
+L177:     // 0x71da98: ret
+L178:     //     0x71da98: ret             
+L179:   }
+L180:   [closure] int? <anonymous closure>(dynamic) {
+L181:     // ** addr: 0x71da9c, size: 0x20
+L182:     // 0x71da9c: ldr             x1, [SP]
+L183:     // 0x71daa0: ArrayLoad: r2 = r1[0]  ; List_4
+L184:     //     0x71daa0: ldur            w2, [x1, #0x17]
+L185:     // 0x71daa4: DecompressPointer r2
+L186:     //     0x71daa4: add             x2, x2, HEAP, lsl #32
+L187:     // 0x71daa8: LoadField: r1 = r2->field_f
+L188:     //     0x71daa8: ldur            w1, [x2, #0xf]
+L189:     // 0x71daac: DecompressPointer r1
+L190:     //     0x71daac: add             x1, x1, HEAP, lsl #32
+L191:     // 0x71dab0: LoadField: r0 = r1->field_7
+L192:     //     0x71dab0: ldur            w0, [x1, #7]
+L193:     // 0x71dab4: DecompressPointer r0
+L194:     //     0x71dab4: add             x0, x0, HEAP, lsl #32
+L195:     // 0x71dab8: ret
+L196:     //     0x71dab8: ret             
+L197:   }
+L198:   _ toTextData(/* No info */) {
+L199:     // ** addr: 0xaa0f78, size: 0x9c
+L200:     // 0xaa0f78: EnterFrame
+L201:     //     0xaa0f78: stp             fp, lr, [SP, #-0x10]!
+L202:     //     0xaa0f7c: mov             fp, SP
+L203:     // 0xaa0f80: AllocStack(0x10)
+L204:     //     0xaa0f80: sub             SP, SP, #0x10
+L205:     // 0xaa0f84: CheckStackOverflow
+L206:     //     0xaa0f84: ldr             x16, [THR, #0x48]  ; THR::stack_limit
+L207:     //     0xaa0f88: cmp             SP, x16
+L208:     //     0xaa0f8c: b.ls            #0xaa100c
+L209:     // 0xaa0f90: r0 = toJsonMap()
+L210:     //     0xaa0f90: bl              #0x71d920  ; [package:avaz_vocabulary/src/model/vocabulary/action_data_jumptopage.dart] ActionDataJumptoPage::toJsonMap
+L211:     // 0xaa0f94: LoadField: r1 = r0->field_13
+L212:     //     0xaa0f94: ldur            w1, [x0, #0x13]
+L213:     // 0xaa0f98: r2 = LoadInt32Instr(r1)
+L214:     //     0xaa0f98: sbfx            x2, x1, #1, #0x1f
+L215:     // 0xaa0f9c: asr             x1, x2, #1
+L216:     // 0xaa0fa0: ArrayLoad: r2 = r0[0]  ; List_4
+L217:     //     0xaa0fa0: ldur            w2, [x0, #0x17]
+L218:     // 0xaa0fa4: r3 = LoadInt32Instr(r2)
+L219:     //     0xaa0fa4: sbfx            x3, x2, #1, #0x1f
+L220:     // 0xaa0fa8: sub             x2, x1, x3
+L221:     // 0xaa0fac: cbnz            x2, #0xaa0fc0
+L222:     // 0xaa0fb0: r0 = ""
+L223:     //     0xaa0fb0: ldr             x0, [PP, #0x150]  ; [pp+0x150] ""
+L224:     // 0xaa0fb4: LeaveFrame
+L225:     //     0xaa0fb4: mov             SP, fp
+L226:     //     0xaa0fb8: ldp             fp, lr, [SP], #0x10
+L227:     // 0xaa0fbc: ret
+L228:     //     0xaa0fbc: ret             
+L229:     // 0xaa0fc0: mov             x2, x0
+L230:     // 0xaa0fc4: r1 = Instance_JsonCodec
+L231:     //     0xaa0fc4: ldr             x1, [PP, #0x7610]  ; [pp+0x7610] Obj!JsonCodec@fac131
+L232:     // 0xaa0fc8: r4 = const [0, 0x2, 0, 0x2, null]
+L233:     //     0xaa0fc8: ldr             x4, [PP, #0x430]  ; [pp+0x430] List(5) [0, 0x2, 0, 0x2, Null]
+L234:     // 0xaa0fcc: r0 = encode()
+L235:     //     0xaa0fcc: bl              #0xf0605c  ; [dart:convert] JsonCodec::encode
+L236:     // 0xaa0fd0: r1 = Null
+L237:     //     0xaa0fd0: mov             x1, NULL
+L238:     // 0xaa0fd4: r2 = 6
+L239:     //     0xaa0fd4: mov             x2, #6
+L240:     // 0xaa0fd8: stur            x0, [fp, #-8]
+L241:     // 0xaa0fdc: r0 = AllocateArray()
+L242:     //     0xaa0fdc: bl              #0x117bc9c  ; AllocateArrayStub
+L243:     // 0xaa0fe0: r16 = "["
+L244:     //     0xaa0fe0: ldr             x16, [PP, #0x1170]  ; [pp+0x1170] "["
+L245:     // 0xaa0fe4: StoreField: r0->field_f = r16
+L246:     //     0xaa0fe4: stur            w16, [x0, #0xf]
+L247:     // 0xaa0fe8: ldur            x1, [fp, #-8]
+L248:     // 0xaa0fec: StoreField: r0->field_13 = r1
+L249:     //     0xaa0fec: stur            w1, [x0, #0x13]
+L250:     // 0xaa0ff0: r16 = "]"
+L251:     //     0xaa0ff0: ldr             x16, [PP, #0x1178]  ; [pp+0x1178] "]"
+L252:     // 0xaa0ff4: ArrayStore: r0[0] = r16  ; List_4
+L253:     //     0xaa0ff4: stur            w16, [x0, #0x17]
+L254:     // 0xaa0ff8: str             x0, [SP]
+L255:     // 0xaa0ffc: r0 = _interpolate()
+L256:     //     0xaa0ffc: bl              #0x6ddfcc  ; [dart:core] _StringBase::_interpolate
+L257:     // 0xaa1000: LeaveFrame
+L258:     //     0xaa1000: mov             SP, fp
+L259:     //     0xaa1004: ldp             fp, lr, [SP], #0x10
+L260:     // 0xaa1008: ret
+L261:     //     0xaa1008: ret             
+L262:     // 0xaa100c: r0 = StackOverflowSharedWithoutFPURegs()
+L263:     //     0xaa100c: bl              #0x117bda8  ; StackOverflowSharedWithoutFPURegsStub
+L264:     // 0xaa1010: b               #0xaa0f90
+L265:   }
+
+## JumpToPage parser
+Source: asm/avaz_vocabulary/src/model/vocabulary/action_data_jumptopage.dart
+Original generated lines: 266-486
+
+L266:   factory _ ActionDataJumptoPage.fromJson(/* No info */) {
+L267:     // ** addr: 0xaa10c8, size: 0x254
+L268:     // 0xaa10c8: EnterFrame
+L269:     //     0xaa10c8: stp             fp, lr, [SP, #-0x10]!
+L270:     //     0xaa10cc: mov             fp, SP
+L271:     // 0xaa10d0: AllocStack(0x78)
+L272:     //     0xaa10d0: sub             SP, SP, #0x78
+L273:     // 0xaa10d4: SetupParameters(dynamic _ /* r2 => r0, fp-0x60 */)
+L274:     //     0xaa10d4: mov             x0, x2
+L275:     //     0xaa10d8: stur            x2, [fp, #-0x60]
+L276:     // 0xaa10dc: CheckStackOverflow
+L277:     //     0xaa10dc: ldr             x16, [THR, #0x48]  ; THR::stack_limit
+L278:     //     0xaa10e0: cmp             SP, x16
+L279:     //     0xaa10e4: b.ls            #0xaa1314
+L280:     // 0xaa10e8: cmp             w0, NULL
+L281:     // 0xaa10ec: b.eq            #0xaa10f8
+L282:     // 0xaa10f0: LoadField: r1 = r0->field_7
+L283:     //     0xaa10f0: ldur            w1, [x0, #7]
+L284:     // 0xaa10f4: cbnz            w1, #0xaa1108
+L285:     // 0xaa10f8: r0 = ActionDataJumptoPage()
+L286:     //     0xaa10f8: bl              #0xaa1014  ; AllocateActionDataJumptoPageStub -> ActionDataJumptoPage (size=0x14)
+L287:     // 0xaa10fc: LeaveFrame
+L288:     //     0xaa10fc: mov             SP, fp
+L289:     //     0xaa1100: ldp             fp, lr, [SP], #0x10
+L290:     // 0xaa1104: ret
+L291:     //     0xaa1104: ret             
+L292:     // 0xaa1108: mov             x1, x0
+L293:     // 0xaa110c: r0 = _getJson()
+L294:     //     0xaa110c: bl              #0xaa131c  ; [package:avaz_vocabulary/src/model/vocabulary/action_data_jumptopage.dart] ActionDataJumptoPage::_getJson
+L295:     // 0xaa1110: mov             x1, x0
+L296:     // 0xaa1114: r2 = "identifier"
+L297:     //     0xaa1114: add             x2, PP, #0x15, lsl #12  ; [pp+0x15f28] "identifier"
+L298:     //     0xaa1118: ldr             x2, [x2, #0xf28]
+L299:     // 0xaa111c: stur            x0, [fp, #-0x68]
+L300:     // 0xaa1120: r0 = containsKey()
+L301:     //     0xaa1120: bl              #0xf7d0e8  ; [dart:_compact_hash] __Map&_HashVMBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin::containsKey
+L302:     // 0xaa1124: tbnz            w0, #4, #0xaa119c
+L303:     // 0xaa1128: ldur            x0, [fp, #-0x68]
+L304:     // 0xaa112c: mov             x1, x0
+L305:     // 0xaa1130: r2 = "identifier"
+L306:     //     0xaa1130: add             x2, PP, #0x15, lsl #12  ; [pp+0x15f28] "identifier"
+L307:     //     0xaa1134: ldr             x2, [x2, #0xf28]
+L308:     // 0xaa1138: r0 = _getValueOrData()
+L309:     //     0xaa1138: bl              #0x10a5504  ; [dart:_compact_hash] __Map&_HashVMBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin::_getValueOrData
+L310:     // 0xaa113c: ldur            x3, [fp, #-0x68]
+L311:     // 0xaa1140: LoadField: r1 = r3->field_f
+L312:     //     0xaa1140: ldur            w1, [x3, #0xf]
+L313:     // 0xaa1144: DecompressPointer r1
+L314:     //     0xaa1144: add             x1, x1, HEAP, lsl #32
+L315:     // 0xaa1148: cmp             w1, w0
+L316:     // 0xaa114c: b.ne            #0xaa1158
+L317:     // 0xaa1150: r4 = Null
+L318:     //     0xaa1150: mov             x4, NULL
+L319:     // 0xaa1154: b               #0xaa115c
+L320:     // 0xaa1158: mov             x4, x0
+L321:     // 0xaa115c: mov             x0, x4
+L322:     // 0xaa1160: stur            x4, [fp, #-0x60]
+L323:     // 0xaa1164: r2 = Null
+L324:     //     0xaa1164: mov             x2, NULL
+L325:     // 0xaa1168: r1 = Null
+L326:     //     0xaa1168: mov             x1, NULL
+L327:     // 0xaa116c: branchIfSmi(r0, 0xaa1194)
+L328:     //     0xaa116c: tbz             w0, #0, #0xaa1194
+L329:     // 0xaa1170: r4 = LoadClassIdInstr(r0)
+L330:     //     0xaa1170: ldur            x4, [x0, #-1]
+L331:     //     0xaa1174: ubfx            x4, x4, #0xc, #0x14
+L332:     // 0xaa1178: sub             x4, x4, #0x3c
+L333:     // 0xaa117c: cmp             x4, #1
+L334:     // 0xaa1180: b.ls            #0xaa1194
+L335:     // 0xaa1184: r8 = int?
+L336:     //     0xaa1184: ldr             x8, [PP, #0x16d0]  ; [pp+0x16d0] Type: int?
+L337:     // 0xaa1188: r3 = Null
+L338:     //     0xaa1188: add             x3, PP, #0x16, lsl #12  ; [pp+0x16610] Null
+L339:     //     0xaa118c: ldr             x3, [x3, #0x610]
+L340:     // 0xaa1190: r0 = int?()
+L341:     //     0xaa1190: bl              #0x118e880  ; IsType_int?_Stub
+L342:     // 0xaa1194: ldur            x0, [fp, #-0x60]
+L343:     // 0xaa1198: b               #0xaa11a0
+L344:     // 0xaa119c: r0 = Null
+L345:     //     0xaa119c: mov             x0, NULL
+L346:     // 0xaa11a0: ldur            x1, [fp, #-0x68]
+L347:     // 0xaa11a4: stur            x0, [fp, #-0x60]
+L348:     // 0xaa11a8: r2 = "tagName"
+L349:     //     0xaa11a8: add             x2, PP, #0x15, lsl #12  ; [pp+0x15f40] "tagName"
+L350:     //     0xaa11ac: ldr             x2, [x2, #0xf40]
+L351:     // 0xaa11b0: r0 = containsKey()
+L352:     //     0xaa11b0: bl              #0xf7d0e8  ; [dart:_compact_hash] __Map&_HashVMBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin::containsKey
+L353:     // 0xaa11b4: tbnz            w0, #4, #0xaa1230
+L354:     // 0xaa11b8: ldur            x0, [fp, #-0x68]
+L355:     // 0xaa11bc: mov             x1, x0
+L356:     // 0xaa11c0: r2 = "tagName"
+L357:     //     0xaa11c0: add             x2, PP, #0x15, lsl #12  ; [pp+0x15f40] "tagName"
+L358:     //     0xaa11c4: ldr             x2, [x2, #0xf40]
+L359:     // 0xaa11c8: r0 = _getValueOrData()
+L360:     //     0xaa11c8: bl              #0x10a5504  ; [dart:_compact_hash] __Map&_HashVMBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin::_getValueOrData
+L361:     // 0xaa11cc: ldur            x3, [fp, #-0x68]
+L362:     // 0xaa11d0: LoadField: r1 = r3->field_f
+L363:     //     0xaa11d0: ldur            w1, [x3, #0xf]
+L364:     // 0xaa11d4: DecompressPointer r1
+L365:     //     0xaa11d4: add             x1, x1, HEAP, lsl #32
+L366:     // 0xaa11d8: cmp             w1, w0
+L367:     // 0xaa11dc: b.ne            #0xaa11e8
+L368:     // 0xaa11e0: r4 = Null
+L369:     //     0xaa11e0: mov             x4, NULL
+L370:     // 0xaa11e4: b               #0xaa11ec
+L371:     // 0xaa11e8: mov             x4, x0
+L372:     // 0xaa11ec: mov             x0, x4
+L373:     // 0xaa11f0: stur            x4, [fp, #-0x70]
+L374:     // 0xaa11f4: r2 = Null
+L375:     //     0xaa11f4: mov             x2, NULL
+L376:     // 0xaa11f8: r1 = Null
+L377:     //     0xaa11f8: mov             x1, NULL
+L378:     // 0xaa11fc: r4 = 60
+L379:     //     0xaa11fc: mov             x4, #0x3c
+L380:     // 0xaa1200: branchIfSmi(r0, 0xaa120c)
+L381:     //     0xaa1200: tbz             w0, #0, #0xaa120c
+L382:     // 0xaa1204: r4 = LoadClassIdInstr(r0)
+L383:     //     0xaa1204: ldur            x4, [x0, #-1]
+L384:     //     0xaa1208: ubfx            x4, x4, #0xc, #0x14
+L385:     // 0xaa120c: sub             x4, x4, #0x5e
+L386:     // 0xaa1210: cmp             x4, #1
+L387:     // 0xaa1214: b.ls            #0xaa1228
+L388:     // 0xaa1218: r8 = String?
+L389:     //     0xaa1218: ldr             x8, [PP, #0x15a0]  ; [pp+0x15a0] Type: String?
+L390:     // 0xaa121c: r3 = Null
+L391:     //     0xaa121c: add             x3, PP, #0x16, lsl #12  ; [pp+0x16620] Null
+L392:     //     0xaa1220: ldr             x3, [x3, #0x620]
+L393:     // 0xaa1224: r0 = String?()
+L394:     //     0xaa1224: bl              #0x6d91fc  ; IsType_String?_Stub
+L395:     // 0xaa1228: ldur            x0, [fp, #-0x70]
+L396:     // 0xaa122c: b               #0xaa1234
+L397:     // 0xaa1230: r0 = Null
+L398:     //     0xaa1230: mov             x0, NULL
+L399:     // 0xaa1234: ldur            x1, [fp, #-0x68]
+L400:     // 0xaa1238: stur            x0, [fp, #-0x70]
+L401:     // 0xaa123c: r2 = "linkedPagesetId"
+L402:     //     0xaa123c: add             x2, PP, #0x15, lsl #12  ; [pp+0x15910] "linkedPagesetId"
+L403:     //     0xaa1240: ldr             x2, [x2, #0x910]
+L404:     // 0xaa1244: r0 = containsKey()
+L405:     //     0xaa1244: bl              #0xf7d0e8  ; [dart:_compact_hash] __Map&_HashVMBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin::containsKey
+L406:     // 0xaa1248: tbnz            w0, #4, #0xaa12c0
+L407:     // 0xaa124c: ldur            x0, [fp, #-0x68]
+L408:     // 0xaa1250: mov             x1, x0
+L409:     // 0xaa1254: r2 = "linkedPagesetId"
+L410:     //     0xaa1254: add             x2, PP, #0x15, lsl #12  ; [pp+0x15910] "linkedPagesetId"
+L411:     //     0xaa1258: ldr             x2, [x2, #0x910]
+L412:     // 0xaa125c: r0 = _getValueOrData()
+L413:     //     0xaa125c: bl              #0x10a5504  ; [dart:_compact_hash] __Map&_HashVMBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin::_getValueOrData
+L414:     // 0xaa1260: ldur            x3, [fp, #-0x68]
+L415:     // 0xaa1264: LoadField: r1 = r3->field_f
+L416:     //     0xaa1264: ldur            w1, [x3, #0xf]
+L417:     // 0xaa1268: DecompressPointer r1
+L418:     //     0xaa1268: add             x1, x1, HEAP, lsl #32
+L419:     // 0xaa126c: cmp             w1, w0
+L420:     // 0xaa1270: b.ne            #0xaa127c
+L421:     // 0xaa1274: r4 = Null
+L422:     //     0xaa1274: mov             x4, NULL
+L423:     // 0xaa1278: b               #0xaa1280
+L424:     // 0xaa127c: mov             x4, x0
+L425:     // 0xaa1280: mov             x0, x4
+L426:     // 0xaa1284: stur            x4, [fp, #-0x78]
+L427:     // 0xaa1288: r2 = Null
+L428:     //     0xaa1288: mov             x2, NULL
+L429:     // 0xaa128c: r1 = Null
+L430:     //     0xaa128c: mov             x1, NULL
+L431:     // 0xaa1290: branchIfSmi(r0, 0xaa12b8)
+L432:     //     0xaa1290: tbz             w0, #0, #0xaa12b8
+L433:     // 0xaa1294: r4 = LoadClassIdInstr(r0)
+L434:     //     0xaa1294: ldur            x4, [x0, #-1]
+L435:     //     0xaa1298: ubfx            x4, x4, #0xc, #0x14
+L436:     // 0xaa129c: sub             x4, x4, #0x3c
+L437:     // 0xaa12a0: cmp             x4, #1
+L438:     // 0xaa12a4: b.ls            #0xaa12b8
+L439:     // 0xaa12a8: r8 = int?
+L440:     //     0xaa12a8: ldr             x8, [PP, #0x16d0]  ; [pp+0x16d0] Type: int?
+L441:     // 0xaa12ac: r3 = Null
+L442:     //     0xaa12ac: add             x3, PP, #0x16, lsl #12  ; [pp+0x16630] Null
+L443:     //     0xaa12b0: ldr             x3, [x3, #0x630]
+L444:     // 0xaa12b4: r0 = int?()
+L445:     //     0xaa12b4: bl              #0x118e880  ; IsType_int?_Stub
+L446:     // 0xaa12b8: ldur            x2, [fp, #-0x78]
+L447:     // 0xaa12bc: b               #0xaa12c4
+L448:     // 0xaa12c0: r2 = Null
+L449:     //     0xaa12c0: mov             x2, NULL
+L450:     // 0xaa12c4: ldur            x1, [fp, #-0x60]
+L451:     // 0xaa12c8: ldur            x0, [fp, #-0x70]
+L452:     // 0xaa12cc: stur            x2, [fp, #-0x68]
+L453:     // 0xaa12d0: r0 = ActionDataJumptoPage()
+L454:     //     0xaa12d0: bl              #0xaa1014  ; AllocateActionDataJumptoPageStub -> ActionDataJumptoPage (size=0x14)
+L455:     // 0xaa12d4: mov             x1, x0
+L456:     // 0xaa12d8: ldur            x0, [fp, #-0x60]
+L457:     // 0xaa12dc: StoreField: r1->field_7 = r0
+L458:     //     0xaa12dc: stur            w0, [x1, #7]
+L459:     // 0xaa12e0: ldur            x0, [fp, #-0x68]
+L460:     // 0xaa12e4: StoreField: r1->field_b = r0
+L461:     //     0xaa12e4: stur            w0, [x1, #0xb]
+L462:     // 0xaa12e8: ldur            x0, [fp, #-0x70]
+L463:     // 0xaa12ec: StoreField: r1->field_f = r0
+L464:     //     0xaa12ec: stur            w0, [x1, #0xf]
+L465:     // 0xaa12f0: mov             x0, x1
+L466:     // 0xaa12f4: LeaveFrame
+L467:     //     0xaa12f4: mov             SP, fp
+L468:     //     0xaa12f8: ldp             fp, lr, [SP], #0x10
+L469:     // 0xaa12fc: ret
+L470:     //     0xaa12fc: ret             
+L471:     // 0xaa1300: sub             SP, fp, #0x78
+L472:     // 0xaa1304: r0 = ActionDataJumptoPage()
+L473:     //     0xaa1304: bl              #0xaa1014  ; AllocateActionDataJumptoPageStub -> ActionDataJumptoPage (size=0x14)
+L474:     // 0xaa1308: LeaveFrame
+L475:     //     0xaa1308: mov             SP, fp
+L476:     //     0xaa130c: ldp             fp, lr, [SP], #0x10
+L477:     // 0xaa1310: ret
+L478:     //     0xaa1310: ret             
+L479:     // 0xaa1314: r0 = StackOverflowSharedWithoutFPURegs()
+L480:     //     0xaa1314: bl              #0x117bda8  ; StackOverflowSharedWithoutFPURegsStub
+L481:     // 0xaa1318: b               #0xaa10e8
+L482:   }
+L483:   static _ _getJson(/* No info */) {
+L484:     // ** addr: 0xaa131c, size: 0x2ec
+L485:     // 0xaa131c: EnterFrame
+L486:     //     0xaa131c: stp             fp, lr, [SP, #-0x10]!
+
+## YouTube serialization
+Source: asm/avaz_vocabulary/src/model/vocabulary/action_data_youtube.dart
+Original generated lines: 527-974
+
+L527:   _ toTextData(/* No info */) {
+L528:     // ** addr: 0xc56d20, size: 0x9c
+L529:     // 0xc56d20: EnterFrame
+L530:     //     0xc56d20: stp             fp, lr, [SP, #-0x10]!
+L531:     //     0xc56d24: mov             fp, SP
+L532:     // 0xc56d28: AllocStack(0x10)
+L533:     //     0xc56d28: sub             SP, SP, #0x10
+L534:     // 0xc56d2c: CheckStackOverflow
+L535:     //     0xc56d2c: ldr             x16, [THR, #0x48]  ; THR::stack_limit
+L536:     //     0xc56d30: cmp             SP, x16
+L537:     //     0xc56d34: b.ls            #0xc56db4
+L538:     // 0xc56d38: r0 = toJsonMap()
+L539:     //     0xc56d38: bl              #0xc56dbc  ; [package:avaz_vocabulary/src/model/vocabulary/action_data_youtube.dart] ActionDataYoutube::toJsonMap
+L540:     // 0xc56d3c: LoadField: r1 = r0->field_13
+L541:     //     0xc56d3c: ldur            w1, [x0, #0x13]
+L542:     // 0xc56d40: r2 = LoadInt32Instr(r1)
+L543:     //     0xc56d40: sbfx            x2, x1, #1, #0x1f
+L544:     // 0xc56d44: asr             x1, x2, #1
+L545:     // 0xc56d48: ArrayLoad: r2 = r0[0]  ; List_4
+L546:     //     0xc56d48: ldur            w2, [x0, #0x17]
+L547:     // 0xc56d4c: r3 = LoadInt32Instr(r2)
+L548:     //     0xc56d4c: sbfx            x3, x2, #1, #0x1f
+L549:     // 0xc56d50: sub             x2, x1, x3
+L550:     // 0xc56d54: cbnz            x2, #0xc56d68
+L551:     // 0xc56d58: r0 = ""
+L552:     //     0xc56d58: ldr             x0, [PP, #0x150]  ; [pp+0x150] ""
+L553:     // 0xc56d5c: LeaveFrame
+L554:     //     0xc56d5c: mov             SP, fp
+L555:     //     0xc56d60: ldp             fp, lr, [SP], #0x10
+L556:     // 0xc56d64: ret
+L557:     //     0xc56d64: ret             
+L558:     // 0xc56d68: mov             x2, x0
+L559:     // 0xc56d6c: r1 = Instance_JsonCodec
+L560:     //     0xc56d6c: ldr             x1, [PP, #0x7610]  ; [pp+0x7610] Obj!JsonCodec@fac131
+L561:     // 0xc56d70: r4 = const [0, 0x2, 0, 0x2, null]
+L562:     //     0xc56d70: ldr             x4, [PP, #0x430]  ; [pp+0x430] List(5) [0, 0x2, 0, 0x2, Null]
+L563:     // 0xc56d74: r0 = encode()
+L564:     //     0xc56d74: bl              #0xf0605c  ; [dart:convert] JsonCodec::encode
+L565:     // 0xc56d78: r1 = Null
+L566:     //     0xc56d78: mov             x1, NULL
+L567:     // 0xc56d7c: r2 = 6
+L568:     //     0xc56d7c: mov             x2, #6
+L569:     // 0xc56d80: stur            x0, [fp, #-8]
+L570:     // 0xc56d84: r0 = AllocateArray()
+L571:     //     0xc56d84: bl              #0x117bc9c  ; AllocateArrayStub
+L572:     // 0xc56d88: r16 = "["
+L573:     //     0xc56d88: ldr             x16, [PP, #0x1170]  ; [pp+0x1170] "["
+L574:     // 0xc56d8c: StoreField: r0->field_f = r16
+L575:     //     0xc56d8c: stur            w16, [x0, #0xf]
+L576:     // 0xc56d90: ldur            x1, [fp, #-8]
+L577:     // 0xc56d94: StoreField: r0->field_13 = r1
+L578:     //     0xc56d94: stur            w1, [x0, #0x13]
+L579:     // 0xc56d98: r16 = "]"
+L580:     //     0xc56d98: ldr             x16, [PP, #0x1178]  ; [pp+0x1178] "]"
+L581:     // 0xc56d9c: ArrayStore: r0[0] = r16  ; List_4
+L582:     //     0xc56d9c: stur            w16, [x0, #0x17]
+L583:     // 0xc56da0: str             x0, [SP]
+L584:     // 0xc56da4: r0 = _interpolate()
+L585:     //     0xc56da4: bl              #0x6ddfcc  ; [dart:core] _StringBase::_interpolate
+L586:     // 0xc56da8: LeaveFrame
+L587:     //     0xc56da8: mov             SP, fp
+L588:     //     0xc56dac: ldp             fp, lr, [SP], #0x10
+L589:     // 0xc56db0: ret
+L590:     //     0xc56db0: ret             
+L591:     // 0xc56db4: r0 = StackOverflowSharedWithoutFPURegs()
+L592:     //     0xc56db4: bl              #0x117bda8  ; StackOverflowSharedWithoutFPURegsStub
+L593:     // 0xc56db8: b               #0xc56d38
+L594:   }
+L595:   _ toJsonMap(/* No info */) {
+L596:     // ** addr: 0xc56dbc, size: 0x188
+L597:     // 0xc56dbc: EnterFrame
+L598:     //     0xc56dbc: stp             fp, lr, [SP, #-0x10]!
+L599:     //     0xc56dc0: mov             fp, SP
+L600:     // 0xc56dc4: AllocStack(0x28)
+L601:     //     0xc56dc4: sub             SP, SP, #0x28
+L602:     // 0xc56dc8: SetupParameters(ActionDataYoutube this /* r1 => r1, fp-0x8 */)
+L603:     //     0xc56dc8: stur            x1, [fp, #-8]
+L604:     // 0xc56dcc: CheckStackOverflow
+L605:     //     0xc56dcc: ldr             x16, [THR, #0x48]  ; THR::stack_limit
+L606:     //     0xc56dd0: cmp             SP, x16
+L607:     //     0xc56dd4: b.ls            #0xc56f3c
+L608:     // 0xc56dd8: r1 = 1
+L609:     //     0xc56dd8: mov             x1, #1
+L610:     // 0xc56ddc: r0 = AllocateContext()
+L611:     //     0xc56ddc: bl              #0x117abac  ; AllocateContextStub
+L612:     // 0xc56de0: mov             x1, x0
+L613:     // 0xc56de4: ldur            x0, [fp, #-8]
+L614:     // 0xc56de8: stur            x1, [fp, #-0x10]
+L615:     // 0xc56dec: StoreField: r1->field_f = r0
+L616:     //     0xc56dec: stur            w0, [x1, #0xf]
+L617:     // 0xc56df0: r16 = <String, dynamic>
+L618:     //     0xc56df0: ldr             x16, [PP, #0x2e48]  ; [pp+0x2e48] TypeArguments: <String, dynamic>
+L619:     // 0xc56df4: ldr             lr, [THR, #0xa8]  ; THR::empty_array
+L620:     // 0xc56df8: stp             lr, x16, [SP]
+L621:     // 0xc56dfc: r0 = Map._fromLiteral()
+L622:     //     0xc56dfc: bl              #0x6df014  ; [dart:core] Map::Map._fromLiteral
+L623:     // 0xc56e00: mov             x3, x0
+L624:     // 0xc56e04: ldur            x0, [fp, #-8]
+L625:     // 0xc56e08: stur            x3, [fp, #-0x18]
+L626:     // 0xc56e0c: LoadField: r1 = r0->field_7
+L627:     //     0xc56e0c: ldur            w1, [x0, #7]
+L628:     // 0xc56e10: DecompressPointer r1
+L629:     //     0xc56e10: add             x1, x1, HEAP, lsl #32
+L630:     // 0xc56e14: cmp             w1, NULL
+L631:     // 0xc56e18: b.eq            #0xc56e40
+L632:     // 0xc56e1c: ldur            x2, [fp, #-0x10]
+L633:     // 0xc56e20: r1 = Function '<anonymous closure>':.
+L634:     //     0xc56e20: add             x1, PP, #0x28, lsl #12  ; [pp+0x28a20] AnonymousClosure: (0x71da9c), in [package:avaz_vocabulary/src/model/vocabulary/action_data_jumptopage.dart] ActionDataJumptoPage::toJsonMap (0x71d920)
+L635:     //     0xc56e24: ldr             x1, [x1, #0xa20]
+L636:     // 0xc56e28: r0 = AllocateClosure()
+L637:     //     0xc56e28: bl              #0x117af80  ; AllocateClosureStub
+L638:     // 0xc56e2c: ldur            x1, [fp, #-0x18]
+L639:     // 0xc56e30: mov             x3, x0
+L640:     // 0xc56e34: r2 = "videoId"
+L641:     //     0xc56e34: add             x2, PP, #0x28, lsl #12  ; [pp+0x28a28] "videoId"
+L642:     //     0xc56e38: ldr             x2, [x2, #0xa28]
+L643:     // 0xc56e3c: r0 = putIfAbsent()
+L644:     //     0xc56e3c: bl              #0x814a6c  ; [dart:_compact_hash] __Map&_HashVMBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin::putIfAbsent
+L645:     // 0xc56e40: ldur            x0, [fp, #-8]
+L646:     // 0xc56e44: LoadField: r1 = r0->field_b
+L647:     //     0xc56e44: ldur            w1, [x0, #0xb]
+L648:     // 0xc56e48: DecompressPointer r1
+L649:     //     0xc56e48: add             x1, x1, HEAP, lsl #32
+L650:     // 0xc56e4c: cmp             w1, NULL
+L651:     // 0xc56e50: b.eq            #0xc56e78
+L652:     // 0xc56e54: ldur            x2, [fp, #-0x10]
+L653:     // 0xc56e58: r1 = Function '<anonymous closure>':.
+L654:     //     0xc56e58: add             x1, PP, #0x28, lsl #12  ; [pp+0x28a30] AnonymousClosure: (0xc57140), in [package:avaz_vocabulary/src/model/vocabulary/action_data_youtube.dart] ActionDataYoutube::toJsonMap (0xc56dbc)
+L655:     //     0xc56e5c: ldr             x1, [x1, #0xa30]
+L656:     // 0xc56e60: r0 = AllocateClosure()
+L657:     //     0xc56e60: bl              #0x117af80  ; AllocateClosureStub
+L658:     // 0xc56e64: ldur            x1, [fp, #-0x18]
+L659:     // 0xc56e68: mov             x3, x0
+L660:     // 0xc56e6c: r2 = "startTime"
+L661:     //     0xc56e6c: add             x2, PP, #0x28, lsl #12  ; [pp+0x28720] "startTime"
+L662:     //     0xc56e70: ldr             x2, [x2, #0x720]
+L663:     // 0xc56e74: r0 = putIfAbsent()
+L664:     //     0xc56e74: bl              #0x814a6c  ; [dart:_compact_hash] __Map&_HashVMBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin::putIfAbsent
+L665:     // 0xc56e78: ldur            x0, [fp, #-8]
+L666:     // 0xc56e7c: LoadField: r1 = r0->field_f
+L667:     //     0xc56e7c: ldur            w1, [x0, #0xf]
+L668:     // 0xc56e80: DecompressPointer r1
+L669:     //     0xc56e80: add             x1, x1, HEAP, lsl #32
+L670:     // 0xc56e84: cmp             w1, NULL
+L671:     // 0xc56e88: b.eq            #0xc56eb0
+L672:     // 0xc56e8c: ldur            x2, [fp, #-0x10]
+L673:     // 0xc56e90: r1 = Function '<anonymous closure>':.
+L674:     //     0xc56e90: add             x1, PP, #0x28, lsl #12  ; [pp+0x28a38] AnonymousClosure: (0xc570ec), in [package:avaz_vocabulary/src/model/vocabulary/action_data_youtube.dart] ActionDataYoutube::toJsonMap (0xc56dbc)
+L675:     //     0xc56e94: ldr             x1, [x1, #0xa38]
+L676:     // 0xc56e98: r0 = AllocateClosure()
+L677:     //     0xc56e98: bl              #0x117af80  ; AllocateClosureStub
+L678:     // 0xc56e9c: ldur            x1, [fp, #-0x18]
+L679:     // 0xc56ea0: mov             x3, x0
+L680:     // 0xc56ea4: r2 = "endTime"
+L681:     //     0xc56ea4: add             x2, PP, #0x28, lsl #12  ; [pp+0x28710] "endTime"
+L682:     //     0xc56ea8: ldr             x2, [x2, #0x710]
+L683:     // 0xc56eac: r0 = putIfAbsent()
+L684:     //     0xc56eac: bl              #0x814a6c  ; [dart:_compact_hash] __Map&_HashVMBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin::putIfAbsent
+L685:     // 0xc56eb0: ldur            x0, [fp, #-8]
+L686:     // 0xc56eb4: LoadField: r1 = r0->field_13
+L687:     //     0xc56eb4: ldur            w1, [x0, #0x13]
+L688:     // 0xc56eb8: DecompressPointer r1
+L689:     //     0xc56eb8: add             x1, x1, HEAP, lsl #32
+L690:     // 0xc56ebc: cmp             w1, NULL
+L691:     // 0xc56ec0: b.eq            #0xc56ee8
+L692:     // 0xc56ec4: ldur            x2, [fp, #-0x10]
+L693:     // 0xc56ec8: r1 = Function '<anonymous closure>':.
+L694:     //     0xc56ec8: add             x1, PP, #0x28, lsl #12  ; [pp+0x28a40] AnonymousClosure: (0xc56f50), in [package:avaz_vocabulary/src/model/vocabulary/action_data_youtube.dart] ActionDataYoutube::toJsonMap (0xc56dbc)
+L695:     //     0xc56ecc: ldr             x1, [x1, #0xa40]
+L696:     // 0xc56ed0: r0 = AllocateClosure()
+L697:     //     0xc56ed0: bl              #0x117af80  ; AllocateClosureStub
+L698:     // 0xc56ed4: ldur            x1, [fp, #-0x18]
+L699:     // 0xc56ed8: mov             x3, x0
+L700:     // 0xc56edc: r2 = "maxTime"
+L701:     //     0xc56edc: add             x2, PP, #0x28, lsl #12  ; [pp+0x28718] "maxTime"
+L702:     //     0xc56ee0: ldr             x2, [x2, #0x718]
+L703:     // 0xc56ee4: r0 = putIfAbsent()
+L704:     //     0xc56ee4: bl              #0x814a6c  ; [dart:_compact_hash] __Map&_HashVMBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin::putIfAbsent
+L705:     // 0xc56ee8: ldur            x0, [fp, #-0x18]
+L706:     // 0xc56eec: LoadField: r1 = r0->field_13
+L707:     //     0xc56eec: ldur            w1, [x0, #0x13]
+L708:     // 0xc56ef0: r2 = LoadInt32Instr(r1)
+L709:     //     0xc56ef0: sbfx            x2, x1, #1, #0x1f
+L710:     // 0xc56ef4: asr             x1, x2, #1
+L711:     // 0xc56ef8: ArrayLoad: r2 = r0[0]  ; List_4
+L712:     //     0xc56ef8: ldur            w2, [x0, #0x17]
+L713:     // 0xc56efc: r3 = LoadInt32Instr(r2)
+L714:     //     0xc56efc: sbfx            x3, x2, #1, #0x1f
+L715:     // 0xc56f00: sub             x2, x1, x3
+L716:     // 0xc56f04: cbz             x2, #0xc56f2c
+L717:     // 0xc56f08: r1 = Function '<anonymous closure>':.
+L718:     //     0xc56f08: add             x1, PP, #0x28, lsl #12  ; [pp+0x28a48] AnonymousClosure: (0xc56f44), in [package:avaz_vocabulary/src/model/vocabulary/action_data_youtube.dart] ActionDataYoutube::toJsonMap (0xc56dbc)
+L719:     //     0xc56f0c: ldr             x1, [x1, #0xa48]
+L720:     // 0xc56f10: r2 = Null
+L721:     //     0xc56f10: mov             x2, NULL
+L722:     // 0xc56f14: r0 = AllocateClosure()
+L723:     //     0xc56f14: bl              #0x117af80  ; AllocateClosureStub
+L724:     // 0xc56f18: ldur            x1, [fp, #-0x18]
+L725:     // 0xc56f1c: mov             x3, x0
+L726:     // 0xc56f20: r2 = "actionType"
+L727:     //     0xc56f20: add             x2, PP, #0x15, lsl #12  ; [pp+0x15680] "actionType"
+L728:     //     0xc56f24: ldr             x2, [x2, #0x680]
+L729:     // 0xc56f28: r0 = putIfAbsent()
+L730:     //     0xc56f28: bl              #0x814a6c  ; [dart:_compact_hash] __Map&_HashVMBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin::putIfAbsent
+L731:     // 0xc56f2c: ldur            x0, [fp, #-0x18]
+L732:     // 0xc56f30: LeaveFrame
+L733:     //     0xc56f30: mov             SP, fp
+L734:     //     0xc56f34: ldp             fp, lr, [SP], #0x10
+L735:     // 0xc56f38: ret
+L736:     //     0xc56f38: ret             
+L737:     // 0xc56f3c: r0 = StackOverflowSharedWithoutFPURegs()
+L738:     //     0xc56f3c: bl              #0x117bda8  ; StackOverflowSharedWithoutFPURegsStub
+L739:     // 0xc56f40: b               #0xc56dd8
+L740:   }
+L741:   [closure] String <anonymous closure>(dynamic) {
+L742:     // ** addr: 0xc56f44, size: 0xc
+L743:     // 0xc56f44: r0 = "youtubeVideo"
+L744:     //     0xc56f44: add             x0, PP, #0x28, lsl #12  ; [pp+0x28a50] "youtubeVideo"
+L745:     //     0xc56f48: ldr             x0, [x0, #0xa50]
+L746:     // 0xc56f4c: ret
+L747:     //     0xc56f4c: ret             
+L748:   }
+L749:   [closure] String <anonymous closure>(dynamic) {
+L750:     // ** addr: 0xc56f50, size: 0x54
+L751:     // 0xc56f50: EnterFrame
+L752:     //     0xc56f50: stp             fp, lr, [SP, #-0x10]!
+L753:     //     0xc56f54: mov             fp, SP
+L754:     // 0xc56f58: ldr             x0, [fp, #0x10]
+L755:     // 0xc56f5c: ArrayLoad: r1 = r0[0]  ; List_4
+L756:     //     0xc56f5c: ldur            w1, [x0, #0x17]
+L757:     // 0xc56f60: DecompressPointer r1
+L758:     //     0xc56f60: add             x1, x1, HEAP, lsl #32
+L759:     // 0xc56f64: CheckStackOverflow
+L760:     //     0xc56f64: ldr             x16, [THR, #0x48]  ; THR::stack_limit
+L761:     //     0xc56f68: cmp             SP, x16
+L762:     //     0xc56f6c: b.ls            #0xc56f98
+L763:     // 0xc56f70: LoadField: r0 = r1->field_f
+L764:     //     0xc56f70: ldur            w0, [x1, #0xf]
+L765:     // 0xc56f74: DecompressPointer r0
+L766:     //     0xc56f74: add             x0, x0, HEAP, lsl #32
+L767:     // 0xc56f78: LoadField: r1 = r0->field_13
+L768:     //     0xc56f78: ldur            w1, [x0, #0x13]
+L769:     // 0xc56f7c: DecompressPointer r1
+L770:     //     0xc56f7c: add             x1, x1, HEAP, lsl #32
+L771:     // 0xc56f80: cmp             w1, NULL
+L772:     // 0xc56f84: b.eq            #0xc56fa0
+L773:     // 0xc56f88: r0 = durationString()
+L774:     //     0xc56f88: bl              #0xc56fa4  ; [package:avaz_vocabulary/src/model/vocabulary/action_data_youtube.dart] ActionDataYoutube::durationString
+L775:     // 0xc56f8c: LeaveFrame
+L776:     //     0xc56f8c: mov             SP, fp
+L777:     //     0xc56f90: ldp             fp, lr, [SP], #0x10
+L778:     // 0xc56f94: ret
+L779:     //     0xc56f94: ret             
+L780:     // 0xc56f98: r0 = StackOverflowSharedWithoutFPURegs()
+L781:     //     0xc56f98: bl              #0x117bda8  ; StackOverflowSharedWithoutFPURegsStub
+L782:     // 0xc56f9c: b               #0xc56f70
+L783:     // 0xc56fa0: r0 = NullCastErrorSharedWithoutFPURegs()
+L784:     //     0xc56fa0: bl              #0x117c438  ; NullCastErrorSharedWithoutFPURegsStub
+L785:   }
+L786:   static _ durationString(/* No info */) {
+L787:     // ** addr: 0xc56fa4, size: 0x148
+L788:     // 0xc56fa4: EnterFrame
+L789:     //     0xc56fa4: stp             fp, lr, [SP, #-0x10]!
+L790:     //     0xc56fa8: mov             fp, SP
+L791:     // 0xc56fac: AllocStack(0x18)
+L792:     //     0xc56fac: sub             SP, SP, #0x18
+L793:     // 0xc56fb0: r0 = 3600000000
+L794:     //     0xc56fb0: mov             x0, #0xa400
+L795:     //     0xc56fb4: movk            x0, #0xd693, lsl #16
+L796:     // 0xc56fb8: r3 = 60
+L797:     //     0xc56fb8: mov             x3, #0x3c
+L798:     // 0xc56fbc: CheckStackOverflow
+L799:     //     0xc56fbc: ldr             x16, [THR, #0x48]  ; THR::stack_limit
+L800:     //     0xc56fc0: cmp             SP, x16
+L801:     //     0xc56fc4: b.ls            #0xc570e4
+L802:     // 0xc56fc8: LoadField: r4 = r1->field_7
+L803:     //     0xc56fc8: ldur            x4, [x1, #7]
+L804:     // 0xc56fcc: stur            x4, [fp, #-0x10]
+L805:     // 0xc56fd0: sdiv            x1, x4, x0
+L806:     // 0xc56fd4: sdiv            x0, x1, x3
+L807:     // 0xc56fd8: r16 = 60
+L808:     //     0xc56fd8: mov             x16, #0x3c
+L809:     // 0xc56fdc: mul             x2, x0, x16
+L810:     // 0xc56fe0: sub             x0, x1, x2
+L811:     // 0xc56fe4: tbz             x0, #0x3f, #0xc56ff4
+L812:     // 0xc56fe8: neg             x1, x0
+L813:     // 0xc56fec: mov             x2, x1
+L814:     // 0xc56ff0: b               #0xc56ff8
+L815:     // 0xc56ff4: mov             x2, x0
+L816:     // 0xc56ff8: r0 = BoxInt64Instr(r2)
+L817:     //     0xc56ff8: sbfiz           x0, x2, #1, #0x1f
+L818:     //     0xc56ffc: cmp             x2, x0, asr #1
+L819:     //     0xc57000: b.eq            #0xc5700c
+L820:     //     0xc57004: bl              #0x117bf28  ; AllocateMintSharedWithoutFPURegsStub
+L821:     //     0xc57008: stur            x2, [x0, #7]
+L822:     // 0xc5700c: r1 = Null
+L823:     //     0xc5700c: mov             x1, NULL
+L824:     // 0xc57010: r2 = 10
+L825:     //     0xc57010: mov             x2, #0xa
+L826:     // 0xc57014: stur            x0, [fp, #-8]
+L827:     // 0xc57018: r0 = AllocateArray()
+L828:     //     0xc57018: bl              #0x117bc9c  ; AllocateArrayStub
+L829:     // 0xc5701c: mov             x2, x0
+L830:     // 0xc57020: ldur            x0, [fp, #-8]
+L831:     // 0xc57024: StoreField: r2->field_f = r0
+L832:     //     0xc57024: stur            w0, [x2, #0xf]
+L833:     // 0xc57028: r16 = ":"
+L834:     //     0xc57028: ldr             x16, [PP, #0xc70]  ; [pp+0xc70] ":"
+L835:     // 0xc5702c: StoreField: r2->field_13 = r16
+L836:     //     0xc5702c: stur            w16, [x2, #0x13]
+L837:     // 0xc57030: ldur            x3, [fp, #-0x10]
+L838:     // 0xc57034: r0 = 60000000
+L839:     //     0xc57034: mov             x0, #0x8700
+L840:     //     0xc57038: movk            x0, #0x393, lsl #16
+L841:     // 0xc5703c: sdiv            x1, x3, x0
+L842:     // 0xc57040: r4 = 60
+L843:     //     0xc57040: mov             x4, #0x3c
+L844:     // 0xc57044: sdiv            x0, x1, x4
+L845:     // 0xc57048: r16 = 60
+L846:     //     0xc57048: mov             x16, #0x3c
+L847:     // 0xc5704c: mul             x5, x0, x16
+L848:     // 0xc57050: sub             x0, x1, x5
+L849:     // 0xc57054: tbz             x0, #0x3f, #0xc57064
+L850:     // 0xc57058: neg             x1, x0
+L851:     // 0xc5705c: mov             x6, x1
+L852:     // 0xc57060: b               #0xc57068
+L853:     // 0xc57064: mov             x6, x0
+L854:     // 0xc57068: r5 = 1000000
+L855:     //     0xc57068: mov             x5, #0x4240
+L856:     //     0xc5706c: movk            x5, #0xf, lsl #16
+L857:     // 0xc57070: r0 = BoxInt64Instr(r6)
+L858:     //     0xc57070: sbfiz           x0, x6, #1, #0x1f
+L859:     //     0xc57074: cmp             x6, x0, asr #1
+L860:     //     0xc57078: b.eq            #0xc57084
+L861:     //     0xc5707c: bl              #0x117bf28  ; AllocateMintSharedWithoutFPURegsStub
+L862:     //     0xc57080: stur            x6, [x0, #7]
+L863:     // 0xc57084: ArrayStore: r2[0] = r0  ; List_4
+L864:     //     0xc57084: stur            w0, [x2, #0x17]
+L865:     // 0xc57088: r16 = ":"
+L866:     //     0xc57088: ldr             x16, [PP, #0xc70]  ; [pp+0xc70] ":"
+L867:     // 0xc5708c: StoreField: r2->field_1b = r16
+L868:     //     0xc5708c: stur            w16, [x2, #0x1b]
+L869:     // 0xc57090: sdiv            x0, x3, x5
+L870:     // 0xc57094: sdiv            x1, x0, x4
+L871:     // 0xc57098: r16 = 60
+L872:     //     0xc57098: mov             x16, #0x3c
+L873:     // 0xc5709c: mul             x3, x1, x16
+L874:     // 0xc570a0: sub             x1, x0, x3
+L875:     // 0xc570a4: tbz             x1, #0x3f, #0xc570b4
+L876:     // 0xc570a8: neg             x0, x1
+L877:     // 0xc570ac: mov             x3, x0
+L878:     // 0xc570b0: b               #0xc570b8
+L879:     // 0xc570b4: mov             x3, x1
+L880:     // 0xc570b8: r0 = BoxInt64Instr(r3)
+L881:     //     0xc570b8: sbfiz           x0, x3, #1, #0x1f
+L882:     //     0xc570bc: cmp             x3, x0, asr #1
+L883:     //     0xc570c0: b.eq            #0xc570cc
+L884:     //     0xc570c4: bl              #0x117bf28  ; AllocateMintSharedWithoutFPURegsStub
+L885:     //     0xc570c8: stur            x3, [x0, #7]
+L886:     // 0xc570cc: StoreField: r2->field_1f = r0
+L887:     //     0xc570cc: stur            w0, [x2, #0x1f]
+L888:     // 0xc570d0: str             x2, [SP]
+L889:     // 0xc570d4: r0 = _interpolate()
+L890:     //     0xc570d4: bl              #0x6ddfcc  ; [dart:core] _StringBase::_interpolate
+L891:     // 0xc570d8: LeaveFrame
+L892:     //     0xc570d8: mov             SP, fp
+L893:     //     0xc570dc: ldp             fp, lr, [SP], #0x10
+L894:     // 0xc570e0: ret
+L895:     //     0xc570e0: ret             
+L896:     // 0xc570e4: r0 = StackOverflowSharedWithoutFPURegs()
+L897:     //     0xc570e4: bl              #0x117bda8  ; StackOverflowSharedWithoutFPURegsStub
+L898:     // 0xc570e8: b               #0xc56fc8
+L899:   }
+L900:   [closure] String <anonymous closure>(dynamic) {
+L901:     // ** addr: 0xc570ec, size: 0x54
+L902:     // 0xc570ec: EnterFrame
+L903:     //     0xc570ec: stp             fp, lr, [SP, #-0x10]!
+L904:     //     0xc570f0: mov             fp, SP
+L905:     // 0xc570f4: ldr             x0, [fp, #0x10]
+L906:     // 0xc570f8: ArrayLoad: r1 = r0[0]  ; List_4
+L907:     //     0xc570f8: ldur            w1, [x0, #0x17]
+L908:     // 0xc570fc: DecompressPointer r1
+L909:     //     0xc570fc: add             x1, x1, HEAP, lsl #32
+L910:     // 0xc57100: CheckStackOverflow
+L911:     //     0xc57100: ldr             x16, [THR, #0x48]  ; THR::stack_limit
+L912:     //     0xc57104: cmp             SP, x16
+L913:     //     0xc57108: b.ls            #0xc57134
+L914:     // 0xc5710c: LoadField: r0 = r1->field_f
+L915:     //     0xc5710c: ldur            w0, [x1, #0xf]
+L916:     // 0xc57110: DecompressPointer r0
+L917:     //     0xc57110: add             x0, x0, HEAP, lsl #32
+L918:     // 0xc57114: LoadField: r1 = r0->field_f
+L919:     //     0xc57114: ldur            w1, [x0, #0xf]
+L920:     // 0xc57118: DecompressPointer r1
+L921:     //     0xc57118: add             x1, x1, HEAP, lsl #32
+L922:     // 0xc5711c: cmp             w1, NULL
+L923:     // 0xc57120: b.eq            #0xc5713c
+L924:     // 0xc57124: r0 = durationString()
+L925:     //     0xc57124: bl              #0xc56fa4  ; [package:avaz_vocabulary/src/model/vocabulary/action_data_youtube.dart] ActionDataYoutube::durationString
+L926:     // 0xc57128: LeaveFrame
+L927:     //     0xc57128: mov             SP, fp
+L928:     //     0xc5712c: ldp             fp, lr, [SP], #0x10
+L929:     // 0xc57130: ret
+L930:     //     0xc57130: ret             
+L931:     // 0xc57134: r0 = StackOverflowSharedWithoutFPURegs()
+L932:     //     0xc57134: bl              #0x117bda8  ; StackOverflowSharedWithoutFPURegsStub
+L933:     // 0xc57138: b               #0xc5710c
+L934:     // 0xc5713c: r0 = NullCastErrorSharedWithoutFPURegs()
+L935:     //     0xc5713c: bl              #0x117c438  ; NullCastErrorSharedWithoutFPURegsStub
+L936:   }
+L937:   [closure] String <anonymous closure>(dynamic) {
+L938:     // ** addr: 0xc57140, size: 0x54
+L939:     // 0xc57140: EnterFrame
+L940:     //     0xc57140: stp             fp, lr, [SP, #-0x10]!
+L941:     //     0xc57144: mov             fp, SP
+L942:     // 0xc57148: ldr             x0, [fp, #0x10]
+L943:     // 0xc5714c: ArrayLoad: r1 = r0[0]  ; List_4
+L944:     //     0xc5714c: ldur            w1, [x0, #0x17]
+L945:     // 0xc57150: DecompressPointer r1
+L946:     //     0xc57150: add             x1, x1, HEAP, lsl #32
+L947:     // 0xc57154: CheckStackOverflow
+L948:     //     0xc57154: ldr             x16, [THR, #0x48]  ; THR::stack_limit
+L949:     //     0xc57158: cmp             SP, x16
+L950:     //     0xc5715c: b.ls            #0xc57188
+L951:     // 0xc57160: LoadField: r0 = r1->field_f
+L952:     //     0xc57160: ldur            w0, [x1, #0xf]
+L953:     // 0xc57164: DecompressPointer r0
+L954:     //     0xc57164: add             x0, x0, HEAP, lsl #32
+L955:     // 0xc57168: LoadField: r1 = r0->field_b
+L956:     //     0xc57168: ldur            w1, [x0, #0xb]
+L957:     // 0xc5716c: DecompressPointer r1
+L958:     //     0xc5716c: add             x1, x1, HEAP, lsl #32
+L959:     // 0xc57170: cmp             w1, NULL
+L960:     // 0xc57174: b.eq            #0xc57190
+L961:     // 0xc57178: r0 = durationString()
+L962:     //     0xc57178: bl              #0xc56fa4  ; [package:avaz_vocabulary/src/model/vocabulary/action_data_youtube.dart] ActionDataYoutube::durationString
+L963:     // 0xc5717c: LeaveFrame
+L964:     //     0xc5717c: mov             SP, fp
+L965:     //     0xc57180: ldp             fp, lr, [SP], #0x10
+L966:     // 0xc57184: ret
+L967:     //     0xc57184: ret             
+L968:     // 0xc57188: r0 = StackOverflowSharedWithoutFPURegs()
+L969:     //     0xc57188: bl              #0x117bda8  ; StackOverflowSharedWithoutFPURegsStub
+L970:     // 0xc5718c: b               #0xc57160
+L971:     // 0xc57190: r0 = NullCastErrorSharedWithoutFPURegs()
+L972:     //     0xc57190: bl              #0x117c438  ; NullCastErrorSharedWithoutFPURegsStub
+L973:   }
+L974:   factory _ ActionDataYoutube.fromJson(/* No info */) {
+

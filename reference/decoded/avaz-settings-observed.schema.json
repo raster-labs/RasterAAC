@@ -1,0 +1,312 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Avaz exported settings: observed snapshot schema",
+  "description": "Sample-backed shape for41keys. No factory defaults asserted. No required list inferred. Additional keys preserved. Null-only observed field types describe this sample, not all future backups.",
+  "type": "object",
+  "properties": {
+    "vocab_type": {
+      "type": "string",
+      "description": "Value normal observed; complete vocabulary type enumeration unresolved.",
+      "x-proposed-react-path": "vocabulary.kind",
+      "x-default-status": "unknown"
+    },
+    "navbar_on": {
+      "type": "boolean",
+      "description": "Sidebar visible in01/30.",
+      "x-proposed-react-path": "navigation.sidebar.enabled",
+      "x-default-status": "unknown"
+    },
+    "core_words_on": {
+      "type": "boolean",
+      "description": "Core words button visible.",
+      "x-proposed-react-path": "navigation.sidebar.buttons.coreWords",
+      "x-default-status": "unknown"
+    },
+    "prediction_delay_on": {
+      "type": "integer",
+      "description": "Integer0, not JSON boolean; units/enum and relationship to legacy delay switch/seconds unresolved.",
+      "x-proposed-react-path": "prediction.delaySettingRaw",
+      "x-default-status": "unknown"
+    },
+    "is_auto_clear_message_box_on": {
+      "type": "boolean",
+      "description": "OFF in07; trigger timing remains untested.",
+      "x-proposed-react-path": "composition.autoClearEnabled",
+      "x-default-status": "unknown"
+    },
+    "navbar_position": {
+      "type": "integer",
+      "description": "Value2 corresponds to right sidebar in this snapshot; other codes unresolved.",
+      "x-proposed-react-path": "navigation.sidebar.position",
+      "x-default-status": "unknown",
+      "x-confirmed-storage-codes": {
+        "1": "left",
+        "2": "right"
+      }
+    },
+    "go_back_on": {
+      "type": "boolean",
+      "description": "Go back button visible.",
+      "x-proposed-react-path": "navigation.sidebar.buttons.back",
+      "x-default-status": "unknown"
+    },
+    "search_on": {
+      "type": "boolean",
+      "description": "Search button visible.",
+      "x-proposed-react-path": "navigation.sidebar.buttons.search",
+      "x-default-status": "unknown"
+    },
+    "zoom_speed": {
+      "type": "integer",
+      "description": "Value2; word magnification observed33; no duration mapping measured.",
+      "x-proposed-react-path": "layout.wordZoomSettingRaw",
+      "x-default-status": "unknown",
+      "x-confirmed-storage-codes": {
+        "0": "none",
+        "1": "slow",
+        "2": "medium",
+        "3": "fast"
+      }
+    },
+    "spell_check_on": {
+      "type": "boolean",
+      "description": "Name suggests spelling support; no runtime spell-check test.",
+      "x-proposed-react-path": "keyboard.spellCheckEnabled",
+      "x-default-status": "unknown"
+    },
+    "caption_position": {
+      "type": "integer",
+      "description": "Value1 matches Below selected09 and card captions below images; other values unresolved.",
+      "x-proposed-react-path": "layout.captionPosition",
+      "x-default-status": "unknown",
+      "x-confirmed-storage-codes": {
+        "0": "above",
+        "1": "below"
+      }
+    },
+    "mistake_on": {
+      "type": "boolean",
+      "description": "False; no mistake button visible on sidebar.",
+      "x-proposed-react-path": "navigation.sidebar.buttons.mistake",
+      "x-default-status": "unknown"
+    },
+    "previous_page_on": {
+      "type": "boolean",
+      "description": "True shows Up button, but page availability disables it.",
+      "x-proposed-react-path": "navigation.sidebar.buttons.previousPage",
+      "x-default-status": "unknown"
+    },
+    "picture_per_screen": {
+      "type": "integer",
+      "description": "40selected10; twelve supported presets observed10/11. Global choice can be overridden per folder.",
+      "x-proposed-react-path": "layout.defaultPicturesPerScreen",
+      "x-default-status": "unknown"
+    },
+    "share_messages_on": {
+      "type": "boolean",
+      "description": "Share appears with nonempty composition33/38.",
+      "x-proposed-react-path": "composition.shareEnabled",
+      "x-default-status": "unknown"
+    },
+    "root_identifier": {
+      "type": "integer",
+      "description": "46500 resolves ZPAGESET.ZID with grid40,typeD,parent10008; not ZROOTPAGE.ZPAGESET_ID. Configured home differs from structural root.",
+      "x-proposed-react-path": "navigation.homeFolderId",
+      "x-default-status": "unknown"
+    },
+    "keyboard_zoom_speed": {
+      "type": "integer",
+      "description": "Value0; no key magnification selection/timing tested.",
+      "x-proposed-react-path": "keyboard.keyZoomSettingRaw",
+      "x-default-status": "unknown",
+      "x-confirmed-storage-codes": {
+        "0": "none",
+        "1": "slow",
+        "2": "medium",
+        "3": "fast"
+      }
+    },
+    "message_box_on": {
+      "type": "boolean",
+      "description": "ON in07.",
+      "x-proposed-react-path": "composition.visible",
+      "x-default-status": "unknown"
+    },
+    "favourites_folder_data": {
+      "type": "string",
+      "description": "Must parse JSON inside string. folderId48827 resolves folder at grid40,parent46500; linkedPagesetId is null in sample. Label omitted from public mapping.",
+      "x-proposed-react-path": "navigation.favouriteTarget",
+      "x-default-status": "unknown",
+      "contentMediaType": "application/json",
+      "contentSchema": {
+        "type": "object",
+        "properties": {
+          "folderId": {
+            "type": "integer"
+          },
+          "linkedPagesetId": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Only null observed; integer alternative inferred from ID role."
+          },
+          "tagName": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "mistake_button_audio_type": {
+      "type": "string",
+      "description": "Value original observed; full enum unresolved.",
+      "x-proposed-react-path": "navigation.mistakeButton.audioTypeRaw",
+      "x-default-status": "unknown"
+    },
+    "next_page_on": {
+      "type": "boolean",
+      "description": "True shows Down button, but page availability disables it.",
+      "x-proposed-react-path": "navigation.sidebar.buttons.nextPage",
+      "x-default-status": "unknown"
+    },
+    "is_grammar_on": {
+      "type": "boolean",
+      "description": "True and morphology row appears34; do not equate directly to legacy mask bit without consumer evidence.",
+      "x-proposed-react-path": "language.grammarEnabled",
+      "x-default-status": "unknown"
+    },
+    "prediction_on": {
+      "type": "boolean",
+      "description": "ON in16.",
+      "x-proposed-react-path": "prediction.enabled",
+      "x-default-status": "unknown"
+    },
+    "keyboard_layout": {
+      "type": "string",
+      "description": "en_qwe matches QWERTY31/35 and bundled en_qwe.json.",
+      "x-proposed-react-path": "keyboard.layoutId",
+      "x-default-status": "unknown"
+    },
+    "favourites_on": {
+      "type": "boolean",
+      "description": "Favourite button visible.",
+      "x-proposed-react-path": "navigation.sidebar.buttons.favourite",
+      "x-default-status": "unknown"
+    },
+    "page_swipe_on": {
+      "type": "boolean",
+      "description": "ON in13.",
+      "x-proposed-react-path": "navigation.swipeEnabled",
+      "x-default-status": "unknown"
+    },
+    "mistake_button_audio_data": {
+      "type": "null",
+      "description": "Null in sample; non-null serialization cannot be inferred.",
+      "x-proposed-react-path": "navigation.mistakeButton.audioDataRaw",
+      "x-default-status": "unknown"
+    },
+    "auto_home_on": {
+      "type": "boolean",
+      "description": "OFF in13.",
+      "x-proposed-react-path": "navigation.autoHomeEnabled",
+      "x-default-status": "unknown"
+    },
+    "tts_speak_action_keys": {
+      "type": "boolean",
+      "description": "ON in19.",
+      "x-proposed-react-path": "speech.speakActionKeys",
+      "x-default-status": "unknown"
+    },
+    "home_on": {
+      "type": "boolean",
+      "description": "Home button visible.",
+      "x-proposed-react-path": "navigation.sidebar.buttons.home",
+      "x-default-status": "unknown"
+    },
+    "phonetic_prediction_on": {
+      "type": "boolean",
+      "description": "ON in16; algorithm not recovered.",
+      "x-proposed-react-path": "prediction.phoneticEnabled",
+      "x-default-status": "unknown"
+    },
+    "alert_on": {
+      "type": "boolean",
+      "description": "False and no sidebar alert button; keyboard alert remains visible31/35, so do not globally disable keyboard alert.",
+      "x-proposed-react-path": "navigation.sidebar.buttons.alert",
+      "x-default-status": "unknown"
+    },
+    "current_word_prediction_on": {
+      "type": "boolean",
+      "description": "ON in16.",
+      "x-proposed-react-path": "prediction.currentWordEnabled",
+      "x-default-status": "unknown"
+    },
+    "next_word_prediction_on": {
+      "type": "boolean",
+      "description": "ON in16.",
+      "x-proposed-react-path": "prediction.nextWordEnabled",
+      "x-default-status": "unknown"
+    },
+    "app_language": {
+      "type": "string",
+      "description": "en_in source locale; web BCP47 representation may be en-IN while retaining raw key for assets/import.",
+      "x-proposed-react-path": "vocabulary.sourceLocale",
+      "x-default-status": "unknown"
+    },
+    "tts_what_to_speak": {
+      "type": "integer",
+      "description": "Value1 corresponds Speak Everything selected20. Legacy converter se->1,sw->2,other->0 supports but does not prove remaining modern enum codes.",
+      "x-proposed-react-path": "speech.selectionPolicy",
+      "x-default-status": "unknown",
+      "x-confirmed-storage-codes": {
+        "0": "message-box-only",
+        "1": "everything",
+        "2": "words-only"
+      }
+    },
+    "pics_in_message_box_on": {
+      "type": "boolean",
+      "description": "ON in07; pictorial token preserved in keyboard35.",
+      "x-proposed-react-path": "composition.showPictures",
+      "x-default-status": "unknown"
+    },
+    "is_advanced_grammar_on": {
+      "type": "boolean",
+      "description": "False while basic morphology row exists34; meaning of advanced not identified.",
+      "x-proposed-react-path": "language.advancedGrammarEnabled",
+      "x-default-status": "unknown"
+    },
+    "caption_size": {
+      "type": "integer",
+      "description": "Value2; no sampled font-size choice; do not equate to CSS pixels or old enum labels.",
+      "x-proposed-react-path": "layout.captionSizeSettingRaw",
+      "x-default-status": "unknown",
+      "x-confirmed-storage-codes": {
+        "0": "none",
+        "1": "small",
+        "2": "medium",
+        "3": "large",
+        "4": "caption-only"
+      }
+    },
+    "color_coding": {
+      "type": "integer",
+      "description": "Value1 matches solid colored card backgrounds; legacy converter solid->1 corroborates. Other modern codes unresolved.",
+      "x-proposed-react-path": "layout.colourCoding",
+      "x-default-status": "unknown",
+      "x-confirmed-storage-codes": {
+        "0": "none",
+        "1": "solid",
+        "2": "stripe"
+      }
+    },
+    "picture_prediction_on": {
+      "type": "boolean",
+      "description": "ON in16 and illustrated suggestions35.",
+      "x-proposed-react-path": "prediction.showPictures",
+      "x-default-status": "unknown"
+    }
+  },
+  "additionalProperties": true
+}

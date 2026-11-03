@@ -1,0 +1,499 @@
+# Sanitized annotated ARM64 AOT excerpts (not original Dart source)
+# Original generated lines are prefixed L<number>; AOT virtual addresses are retained.
+# Known embedded backup key is redacted. Only allowlisted model/activation/audio/archive snippets included.
+
+## Item type
+Source: asm/avaz_vocabulary/src/model/vocabulary/vocabulary_item.dart
+Original generated lines: 342-452
+
+L342:   get _ itemType(/* No info */) {
+L343:     // ** addr: 0x718780, size: 0x124
+L344:     // 0x718780: EnterFrame
+L345:     //     0x718780: stp             fp, lr, [SP, #-0x10]!
+L346:     //     0x718784: mov             fp, SP
+L347:     // 0x718788: AllocStack(0x18)
+L348:     //     0x718788: sub             SP, SP, #0x18
+L349:     // 0x71878c: CheckStackOverflow
+L350:     //     0x71878c: ldr             x16, [THR, #0x48]  ; THR::stack_limit
+L351:     //     0x718790: cmp             SP, x16
+L352:     //     0x718794: b.ls            #0x71889c
+L353:     // 0x718798: LoadField: r0 = r1->field_7
+L354:     //     0x718798: ldur            w0, [x1, #7]
+L355:     // 0x71879c: DecompressPointer r0
+L356:     //     0x71879c: add             x0, x0, HEAP, lsl #32
+L357:     // 0x7187a0: cmp             w0, NULL
+L358:     // 0x7187a4: b.ne            #0x7187b0
+L359:     // 0x7187a8: r0 = Null
+L360:     //     0x7187a8: mov             x0, NULL
+L361:     // 0x7187ac: b               #0x7187bc
+L362:     // 0x7187b0: LoadField: r1 = r0->field_33
+L363:     //     0x7187b0: ldur            w1, [x0, #0x33]
+L364:     // 0x7187b4: DecompressPointer r1
+L365:     //     0x7187b4: add             x1, x1, HEAP, lsl #32
+L366:     // 0x7187b8: mov             x0, x1
+L367:     // 0x7187bc: cmp             w0, NULL
+L368:     // 0x7187c0: b.ne            #0x7187cc
+L369:     // 0x7187c4: r1 = ""
+L370:     //     0x7187c4: ldr             x1, [PP, #0x150]  ; [pp+0x150] ""
+L371:     // 0x7187c8: b               #0x7187d0
+L372:     // 0x7187cc: mov             x1, x0
+L373:     // 0x7187d0: stur            x1, [fp, #-8]
+L374:     // 0x7187d4: r0 = LoadClassIdInstr(r1)
+L375:     //     0x7187d4: ldur            x0, [x1, #-1]
+L376:     //     0x7187d8: ubfx            x0, x0, #0xc, #0x14
+L377:     // 0x7187dc: r16 = "D"
+L378:     //     0x7187dc: add             x16, PP, #0x10, lsl #12  ; [pp+0x10130] "D"
+L379:     //     0x7187e0: ldr             x16, [x16, #0x130]
+L380:     // 0x7187e4: stp             x16, x1, [SP]
+L381:     // 0x7187e8: mov             lr, x0
+L382:     // 0x7187ec: ldr             lr, [x21, lr, lsl #3]
+L383:     // 0x7187f0: blr             lr
+L384:     // 0x7187f4: tbnz            w0, #4, #0x71880c
+L385:     // 0x7187f8: r0 = Instance_VocabularyItemType
+L386:     //     0x7187f8: add             x0, PP, #0x17, lsl #12  ; [pp+0x17cc8] Obj!VocabularyItemType@fb5251
+L387:     //     0x7187fc: ldr             x0, [x0, #0xcc8]
+L388:     // 0x718800: LeaveFrame
+L389:     //     0x718800: mov             SP, fp
+L390:     //     0x718804: ldp             fp, lr, [SP], #0x10
+L391:     // 0x718808: ret
+L392:     //     0x718808: ret             
+L393:     // 0x71880c: ldur            x1, [fp, #-8]
+L394:     // 0x718810: r0 = LoadClassIdInstr(r1)
+L395:     //     0x718810: ldur            x0, [x1, #-1]
+L396:     //     0x718814: ubfx            x0, x0, #0xc, #0x14
+L397:     // 0x718818: r16 = "ROOT"
+L398:     //     0x718818: add             x16, PP, #0x16, lsl #12  ; [pp+0x16268] "ROOT"
+L399:     //     0x71881c: ldr             x16, [x16, #0x268]
+L400:     // 0x718820: stp             x16, x1, [SP]
+L401:     // 0x718824: mov             lr, x0
+L402:     // 0x718828: ldr             lr, [x21, lr, lsl #3]
+L403:     // 0x71882c: blr             lr
+L404:     // 0x718830: tbnz            w0, #4, #0x718848
+L405:     // 0x718834: r0 = Instance_VocabularyItemType
+L406:     //     0x718834: add             x0, PP, #0x17, lsl #12  ; [pp+0x17cc0] Obj!VocabularyItemType@fb5231
+L407:     //     0x718838: ldr             x0, [x0, #0xcc0]
+L408:     // 0x71883c: LeaveFrame
+L409:     //     0x71883c: mov             SP, fp
+L410:     //     0x718840: ldp             fp, lr, [SP], #0x10
+L411:     // 0x718844: ret
+L412:     //     0x718844: ret             
+L413:     // 0x718848: ldur            x0, [fp, #-8]
+L414:     // 0x71884c: r1 = LoadClassIdInstr(r0)
+L415:     //     0x71884c: ldur            x1, [x0, #-1]
+L416:     //     0x718850: ubfx            x1, x1, #0xc, #0x14
+L417:     // 0x718854: r16 = "MORPH"
+L418:     //     0x718854: add             x16, PP, #0x16, lsl #12  ; [pp+0x16270] "MORPH"
+L419:     //     0x718858: ldr             x16, [x16, #0x270]
+L420:     // 0x71885c: stp             x16, x0, [SP]
+L421:     // 0x718860: mov             x0, x1
+L422:     // 0x718864: mov             lr, x0
+L423:     // 0x718868: ldr             lr, [x21, lr, lsl #3]
+L424:     // 0x71886c: blr             lr
+L425:     // 0x718870: tbnz            w0, #4, #0x718888
+L426:     // 0x718874: r0 = Instance_VocabularyItemType
+L427:     //     0x718874: add             x0, PP, #0x17, lsl #12  ; [pp+0x17cd0] Obj!VocabularyItemType@fb5211
+L428:     //     0x718878: ldr             x0, [x0, #0xcd0]
+L429:     // 0x71887c: LeaveFrame
+L430:     //     0x71887c: mov             SP, fp
+L431:     //     0x718880: ldp             fp, lr, [SP], #0x10
+L432:     // 0x718884: ret
+L433:     //     0x718884: ret             
+L434:     // 0x718888: r0 = Instance_VocabularyItemType
+L435:     //     0x718888: add             x0, PP, #0x17, lsl #12  ; [pp+0x17cd8] Obj!VocabularyItemType@fb51f1
+L436:     //     0x71888c: ldr             x0, [x0, #0xcd8]
+L437:     // 0x718890: LeaveFrame
+L438:     //     0x718890: mov             SP, fp
+L439:     //     0x718894: ldp             fp, lr, [SP], #0x10
+L440:     // 0x718898: ret
+L441:     //     0x718898: ret             
+L442:     // 0x71889c: r0 = StackOverflowSharedWithoutFPURegs()
+L443:     //     0x71889c: bl              #0x117bda8  ; StackOverflowSharedWithoutFPURegsStub
+L444:     // 0x7188a0: b               #0x718798
+L445:   }
+L446:   int parentId(VocabularyItem) {
+L447:     // ** addr: 0x727088, size: 0x64
+L448:     // 0x727088: LoadField: r2 = r1->field_7
+L449:     //     0x727088: ldur            w2, [x1, #7]
+L450:     // 0x72708c: DecompressPointer r2
+L451:     //     0x72708c: add             x2, x2, HEAP, lsl #32
+L452:     // 0x727090: cmp             w2, NULL
+
+## Audio presence and value
+Source: asm/avaz_vocabulary/src/model/vocabulary/vocabulary_item.dart
+Original generated lines: 748-833
+
+L748:     // ** addr: 0x9b6124, size: 0x78
+L749:     // 0x9b6124: EnterFrame
+L750:     //     0x9b6124: stp             fp, lr, [SP, #-0x10]!
+L751:     //     0x9b6128: mov             fp, SP
+L752:     // 0x9b612c: AllocStack(0x8)
+L753:     //     0x9b612c: sub             SP, SP, #8
+L754:     // 0x9b6130: SetupParameters(VocabularyItem this /* r1 => r0, fp-0x8 */)
+L755:     //     0x9b6130: mov             x0, x1
+L756:     //     0x9b6134: stur            x1, [fp, #-8]
+L757:     // 0x9b6138: CheckStackOverflow
+L758:     //     0x9b6138: ldr             x16, [THR, #0x48]  ; THR::stack_limit
+L759:     //     0x9b613c: cmp             SP, x16
+L760:     //     0x9b6140: b.ls            #0x9b6190
+L761:     // 0x9b6144: mov             x1, x0
+L762:     // 0x9b6148: r0 = audioData()
+L763:     //     0x9b6148: bl              #0x9b619c  ; [package:avaz_vocabulary/src/model/vocabulary/vocabulary_item.dart] VocabularyItem::audioData
+L764:     // 0x9b614c: cmp             w0, NULL
+L765:     // 0x9b6150: b.eq            #0x9b6180
+L766:     // 0x9b6154: ldur            x1, [fp, #-8]
+L767:     // 0x9b6158: r0 = audioData()
+L768:     //     0x9b6158: bl              #0x9b619c  ; [package:avaz_vocabulary/src/model/vocabulary/vocabulary_item.dart] VocabularyItem::audioData
+L769:     // 0x9b615c: cmp             w0, NULL
+L770:     // 0x9b6160: b.eq            #0x9b6198
+L771:     // 0x9b6164: LoadField: r1 = r0->field_7
+L772:     //     0x9b6164: ldur            w1, [x0, #7]
+L773:     // 0x9b6168: cbnz            w1, #0x9b6174
+L774:     // 0x9b616c: r2 = false
+L775:     //     0x9b616c: add             x2, NULL, #0x30  ; false
+L776:     // 0x9b6170: b               #0x9b6178
+L777:     // 0x9b6174: r2 = true
+L778:     //     0x9b6174: add             x2, NULL, #0x20  ; true
+L779:     // 0x9b6178: mov             x0, x2
+L780:     // 0x9b617c: b               #0x9b6184
+L781:     // 0x9b6180: r0 = false
+L782:     //     0x9b6180: add             x0, NULL, #0x30  ; false
+L783:     // 0x9b6184: LeaveFrame
+L784:     //     0x9b6184: mov             SP, fp
+L785:     //     0x9b6188: ldp             fp, lr, [SP], #0x10
+L786:     // 0x9b618c: ret
+L787:     //     0x9b618c: ret             
+L788:     // 0x9b6190: r0 = StackOverflowSharedWithoutFPURegs()
+L789:     //     0x9b6190: bl              #0x117bda8  ; StackOverflowSharedWithoutFPURegsStub
+L790:     // 0x9b6194: b               #0x9b6144
+L791:     // 0x9b6198: r0 = NullCastErrorSharedWithoutFPURegs()
+L792:     //     0x9b6198: bl              #0x117c438  ; NullCastErrorSharedWithoutFPURegsStub
+L793:   }
+L794:   get _ audioData(/* No info */) {
+L795:     // ** addr: 0x9b619c, size: 0x64
+L796:     // 0x9b619c: LoadField: r2 = r1->field_7
+L797:     //     0x9b619c: ldur            w2, [x1, #7]
+L798:     // 0x9b61a0: DecompressPointer r2
+L799:     //     0x9b61a0: add             x2, x2, HEAP, lsl #32
+L800:     // 0x9b61a4: cmp             w2, NULL
+L801:     // 0x9b61a8: b.ne            #0x9b61b4
+L802:     // 0x9b61ac: r0 = Null
+L803:     //     0x9b61ac: mov             x0, NULL
+L804:     // 0x9b61b0: b               #0x9b61e8
+L805:     // 0x9b61b4: LoadField: r1 = r2->field_6f
+L806:     //     0x9b61b4: ldur            w1, [x2, #0x6f]
+L807:     // 0x9b61b8: DecompressPointer r1
+L808:     //     0x9b61b8: add             x1, x1, HEAP, lsl #32
+L809:     // 0x9b61bc: ldr             x16, [THR, #0x90]  ; THR::object_sentinel
+L810:     // 0x9b61c0: cmp             w1, w16
+L811:     // 0x9b61c4: b.eq            #0x9b61ec
+L812:     // 0x9b61c8: cmp             w1, NULL
+L813:     // 0x9b61cc: b.ne            #0x9b61d8
+L814:     // 0x9b61d0: r1 = Null
+L815:     //     0x9b61d0: mov             x1, NULL
+L816:     // 0x9b61d4: b               #0x9b61e4
+L817:     // 0x9b61d8: LoadField: r2 = r1->field_1b
+L818:     //     0x9b61d8: ldur            w2, [x1, #0x1b]
+L819:     // 0x9b61dc: DecompressPointer r2
+L820:     //     0x9b61dc: add             x2, x2, HEAP, lsl #32
+L821:     // 0x9b61e0: mov             x1, x2
+L822:     // 0x9b61e4: mov             x0, x1
+L823:     // 0x9b61e8: ret
+L824:     //     0x9b61e8: ret             
+L825:     // 0x9b61ec: EnterFrame
+L826:     //     0x9b61ec: stp             fp, lr, [SP, #-0x10]!
+L827:     //     0x9b61f0: mov             fp, SP
+L828:     // 0x9b61f4: r9 = extraPropsObjs
+L829:     //     0x9b61f4: add             x9, PP, #0x16, lsl #12  ; [pp+0x161a0] Field <PagesetItem.extraPropsObjs>: late final (offset: 0x70)
+L830:     //     0x9b61f8: ldr             x9, [x9, #0x1a0]
+L831:     // 0x9b61fc: r0 = LateInitializationErrorSharedWithoutFPURegs()
+L832:     //     0x9b61fc: bl              #0x117c6c0  ; LateInitializationErrorSharedWithoutFPURegsStub
+L833:   }
+
+## Action type
+Source: asm/avaz_vocabulary/src/model/vocabulary/vocabulary_item.dart
+Original generated lines: 888-969
+
+L888:   get _ actionType(/* No info */) {
+L889:     // ** addr: 0x9ba134, size: 0xa0
+L890:     // 0x9ba134: EnterFrame
+L891:     //     0x9ba134: stp             fp, lr, [SP, #-0x10]!
+L892:     //     0x9ba138: mov             fp, SP
+L893:     // 0x9ba13c: AllocStack(0x18)
+L894:     //     0x9ba13c: sub             SP, SP, #0x18
+L895:     // 0x9ba140: CheckStackOverflow
+L896:     //     0x9ba140: ldr             x16, [THR, #0x48]  ; THR::stack_limit
+L897:     //     0x9ba144: cmp             SP, x16
+L898:     //     0x9ba148: b.ls            #0x9ba1cc
+L899:     // 0x9ba14c: LoadField: r0 = r1->field_7
+L900:     //     0x9ba14c: ldur            w0, [x1, #7]
+L901:     // 0x9ba150: DecompressPointer r0
+L902:     //     0x9ba150: add             x0, x0, HEAP, lsl #32
+L903:     // 0x9ba154: cmp             w0, NULL
+L904:     // 0x9ba158: b.ne            #0x9ba164
+L905:     // 0x9ba15c: r0 = Null
+L906:     //     0x9ba15c: mov             x0, NULL
+L907:     // 0x9ba160: b               #0x9ba170
+L908:     // 0x9ba164: LoadField: r1 = r0->field_2f
+L909:     //     0x9ba164: ldur            w1, [x0, #0x2f]
+L910:     // 0x9ba168: DecompressPointer r1
+L911:     //     0x9ba168: add             x1, x1, HEAP, lsl #32
+L912:     // 0x9ba16c: mov             x0, x1
+L913:     // 0x9ba170: stur            x0, [fp, #-8]
+L914:     // 0x9ba174: r16 = "jumptopage"
+L915:     //     0x9ba174: add             x16, PP, #0x16, lsl #12  ; [pp+0x165b8] "jumptopage"
+L916:     //     0x9ba178: ldr             x16, [x16, #0x5b8]
+L917:     // 0x9ba17c: stp             x0, x16, [SP]
+L918:     // 0x9ba180: r0 = ==()
+L919:     //     0x9ba180: bl              #0xf8c6f0  ; [dart:core] _OneByteString::==
+L920:     // 0x9ba184: tbnz            w0, #4, #0x9ba194
+L921:     // 0x9ba188: r0 = Instance_VocabularyActionType
+L922:     //     0x9ba188: add             x0, PP, #0x16, lsl #12  ; [pp+0x16590] Obj!VocabularyActionType@fb52d1
+L923:     //     0x9ba18c: ldr             x0, [x0, #0x590]
+L924:     // 0x9ba190: b               #0x9ba1c0
+L925:     // 0x9ba194: r16 = "youtube"
+L926:     //     0x9ba194: add             x16, PP, #0x16, lsl #12  ; [pp+0x166a8] "youtube"
+L927:     //     0x9ba198: ldr             x16, [x16, #0x6a8]
+L928:     // 0x9ba19c: ldur            lr, [fp, #-8]
+L929:     // 0x9ba1a0: stp             lr, x16, [SP]
+L930:     // 0x9ba1a4: r0 = ==()
+L931:     //     0x9ba1a4: bl              #0xf8c6f0  ; [dart:core] _OneByteString::==
+L932:     // 0x9ba1a8: tbnz            w0, #4, #0x9ba1b8
+L933:     // 0x9ba1ac: r0 = Instance_VocabularyActionType
+L934:     //     0x9ba1ac: add             x0, PP, #0x16, lsl #12  ; [pp+0x166b0] Obj!VocabularyActionType@fb52f1
+L935:     //     0x9ba1b0: ldr             x0, [x0, #0x6b0]
+L936:     // 0x9ba1b4: b               #0x9ba1c0
+L937:     // 0x9ba1b8: r0 = Instance_VocabularyActionType
+L938:     //     0x9ba1b8: add             x0, PP, #0x16, lsl #12  ; [pp+0x166b8] Obj!VocabularyActionType@fb52b1
+L939:     //     0x9ba1bc: ldr             x0, [x0, #0x6b8]
+L940:     // 0x9ba1c0: LeaveFrame
+L941:     //     0x9ba1c0: mov             SP, fp
+L942:     //     0x9ba1c4: ldp             fp, lr, [SP], #0x10
+L943:     // 0x9ba1c8: ret
+L944:     //     0x9ba1c8: ret             
+L945:     // 0x9ba1cc: r0 = StackOverflowSharedWithoutFPURegs()
+L946:     //     0x9ba1cc: bl              #0x117bda8  ; StackOverflowSharedWithoutFPURegsStub
+L947:     // 0x9ba1d0: b               #0x9ba14c
+L948:   }
+L949:   get _ isYoutube(/* No info */) {
+L950:     // ** addr: 0x9bb1f4, size: 0x48
+L951:     // 0x9bb1f4: EnterFrame
+L952:     //     0x9bb1f4: stp             fp, lr, [SP, #-0x10]!
+L953:     //     0x9bb1f8: mov             fp, SP
+L954:     // 0x9bb1fc: CheckStackOverflow
+L955:     //     0x9bb1fc: ldr             x16, [THR, #0x48]  ; THR::stack_limit
+L956:     //     0x9bb200: cmp             SP, x16
+L957:     //     0x9bb204: b.ls            #0x9bb234
+L958:     // 0x9bb208: r0 = actionType()
+L959:     //     0x9bb208: bl              #0x9ba134  ; [package:avaz_vocabulary/src/model/vocabulary/vocabulary_item.dart] VocabularyItem::actionType
+L960:     // 0x9bb20c: r16 = Instance_VocabularyActionType
+L961:     //     0x9bb20c: add             x16, PP, #0x16, lsl #12  ; [pp+0x166b0] Obj!VocabularyActionType@fb52f1
+L962:     //     0x9bb210: ldr             x16, [x16, #0x6b0]
+L963:     // 0x9bb214: cmp             w0, w16
+L964:     // 0x9bb218: r16 = true
+L965:     //     0x9bb218: add             x16, NULL, #0x20  ; true
+L966:     // 0x9bb21c: r17 = false
+L967:     //     0x9bb21c: add             x17, NULL, #0x30  ; false
+L968:     // 0x9bb220: csel            x1, x16, x17, eq
+L969:     // 0x9bb224: mov             x0, x1
+
+## Audio type
+Source: asm/avaz_vocabulary/src/model/vocabulary/vocabulary_item.dart
+Original generated lines: 1689-1730
+
+L1689:   _ getAudioType(/* No info */) {
+L1690:     // ** addr: 0xc5a8e4, size: 0x58
+L1691:     // 0xc5a8e4: EnterFrame
+L1692:     //     0xc5a8e4: stp             fp, lr, [SP, #-0x10]!
+L1693:     //     0xc5a8e8: mov             fp, SP
+L1694:     // 0xc5a8ec: AllocStack(0x8)
+L1695:     //     0xc5a8ec: sub             SP, SP, #8
+L1696:     // 0xc5a8f0: SetupParameters(dynamic _ /* r2 => r2, fp-0x8 */)
+L1697:     //     0xc5a8f0: stur            x2, [fp, #-8]
+L1698:     // 0xc5a8f4: CheckStackOverflow
+L1699:     //     0xc5a8f4: ldr             x16, [THR, #0x48]  ; THR::stack_limit
+L1700:     //     0xc5a8f8: cmp             SP, x16
+L1701:     //     0xc5a8fc: b.ls            #0xc5a934
+L1702:     // 0xc5a900: r0 = audioData()
+L1703:     //     0xc5a900: bl              #0x9b619c  ; [package:avaz_vocabulary/src/model/vocabulary/vocabulary_item.dart] VocabularyItem::audioData
+L1704:     // 0xc5a904: mov             x1, x0
+L1705:     // 0xc5a908: ldur            x2, [fp, #-8]
+L1706:     // 0xc5a90c: r0 = isAudioData()
+L1707:     //     0xc5a90c: bl              #0x9c21f4  ; [package:avaz_infra/src/utils/asset/asset_path_utils.dart] AssetPathUtils::isAudioData
+L1708:     // 0xc5a910: tbnz            w0, #4, #0xc5a920
+L1709:     // 0xc5a914: r0 = Instance_VocabularyAudioType
+L1710:     //     0xc5a914: add             x0, PP, #0x19, lsl #12  ; [pp+0x195e0] Obj!VocabularyAudioType@fb5291
+L1711:     //     0xc5a918: ldr             x0, [x0, #0x5e0]
+L1712:     // 0xc5a91c: b               #0xc5a928
+L1713:     // 0xc5a920: r0 = Instance_VocabularyAudioType
+L1714:     //     0xc5a920: add             x0, PP, #0x19, lsl #12  ; [pp+0x195e8] Obj!VocabularyAudioType@fb5271
+L1715:     //     0xc5a924: ldr             x0, [x0, #0x5e8]
+L1716:     // 0xc5a928: LeaveFrame
+L1717:     //     0xc5a928: mov             SP, fp
+L1718:     //     0xc5a92c: ldp             fp, lr, [SP], #0x10
+L1719:     // 0xc5a930: ret
+L1720:     //     0xc5a930: ret             
+L1721:     // 0xc5a934: r0 = StackOverflowSharedWithoutFPURegs()
+L1722:     //     0xc5a934: bl              #0x117bda8  ; StackOverflowSharedWithoutFPURegsStub
+L1723:     // 0xc5a938: b               #0xc5a900
+L1724:   }
+L1725:   _ calculateSerialNum(/* No info */) {
+L1726:     // ** addr: 0xcadff0, size: 0xec
+L1727:     // 0xcadff0: LoadField: r3 = r1->field_f
+L1728:     //     0xcadff0: ldur            w3, [x1, #0xf]
+L1729:     // 0xcadff4: DecompressPointer r3
+L1730:     //     0xcadff4: add             x3, x3, HEAP, lsl #32
+
+## Action enum pool
+Source: pp.txt
+Original generated lines: 17688-17740
+
+L17688: [pp+0x16588] UnlinkedCall: Obj!VocabularyActionType@fb52d1 : {
+L17689:   Super!_Enum : {
+L17690:     off_8: int(0x1),
+L17691:     off_10: "JUMPTO_PAGE"
+L17692:   }
+L17693: }
+L17694: [pp+0x16598] AnonymousClosure: (0x71da9c), in [package:avaz_vocabulary/src/model/vocabulary/action_data_jumptopage.dart] ActionDataJumptoPage::toJsonMap (0x71d920)
+L17695: [pp+0x165a0] AnonymousClosure: (0x71d900), in [package:avaz_vocabulary/src/model/vocabulary/action_data_jumptopage.dart] ActionDataJumptoPage::toJsonMap (0x71d920)
+L17696: [pp+0x165a8] AnonymousClosure: (0x71da7c), in [package:avaz_vocabulary/src/model/vocabulary/action_data_jumptopage.dart] ActionDataJumptoPage::toJsonMap (0x71d920)
+L17697: [pp+0x165b0] AnonymousClosure: (0x71da70), in [package:avaz_vocabulary/src/model/vocabulary/action_data_jumptopage.dart] ActionDataJumptoPage::toJsonMap (0x71d920)
+L17698: [pp+0x165b8] String: "jumptopage"
+L17699: [pp+0x165c0] Field <VocabularyWordType.genderEnabledWordTypes>: static late (offset: 0x101c)
+L17700: [pp+0x165c8] String: "male"
+L17701: [pp+0x165d0] String: "female"
+L17702: [pp+0x165d8] String: "neutral"
+L17703: [pp+0x165e0] String: "adjective"
+L17704: [pp+0x165e8] String: "adjective1"
+L17705: [pp+0x165f0] String: "adjective2"
+L17706: [pp+0x165f8] String: "phrases"
+L17707: [pp+0x16600] String: "phrases1"
+L17708: [pp+0x16608] String: "phrases2"
+L17709: [pp+0x16610] Null
+L17710: [pp+0x16618] String: ""
+L17711: [pp+0x16620] Null
+L17712: [pp+0x16628] String: ""
+L17713: [pp+0x16630] Null
+L17714: [pp+0x16638] String: ""
+L17715: [pp+0x16640] AnonymousClosure: static (0xaa1608), in [package:avaz_vocabulary/src/model/vocabulary/action_data_jumptopage.dart] ActionDataJumptoPage::_getJson (0xaa131c)
+L17716: [pp+0x16648] IMM: 0x106907ba4
+L17717: [pp+0x16650] UnlinkedCall: 0x6d3ba4 - SwitchableCallMissStub
+L17718: [pp+0x16660] UnlinkedCall: Null
+L17719: [pp+0x16670] String: " in type cast"
+L17720: [pp+0x16678] Null
+L17721: [pp+0x16680] String: ""
+L17722: [pp+0x16688] Null
+L17723: [pp+0x16690] String: ""
+L17724: [pp+0x16698] Null
+L17725: [pp+0x166a0] String: " in type cast"
+L17726: [pp+0x166a8] String: "youtube"
+L17727: [pp+0x166b0] Obj!VocabularyActionType@fb52f1 : {
+L17728:   Super!_Enum : {
+L17729:     off_8: int(0x2),
+L17730:     off_10: "YOUTUBE"
+L17731:   }
+L17732: }
+L17733: [pp+0x166b8] Obj!VocabularyActionType@fb52b1 : {
+L17734:   Super!_Enum : {
+L17735:     off_8: int(0x0),
+L17736:     off_10: "NONE"
+L17737:   }
+L17738: }
+L17739: [pp+0x166c0] TypeArguments: <int, List<Tuple2<int, int>>>
+L17740: [pp+0x166c8] Null
+
+## Item enum pool
+Source: pp.txt
+Original generated lines: 18562-18586
+
+L18562: [pp+0x17cc0] Obj!VocabularyItemType@fb5231 : {
+L18563:   Super!_Enum : {
+L18564:     off_8: int(0x2),
+L18565:     off_10: "ROOT_MORPH"
+L18566:   }
+L18567: }
+L18568: [pp+0x17cc8] Obj!VocabularyItemType@fb5251 : {
+L18569:   Super!_Enum : {
+L18570:     off_8: int(0x0),
+L18571:     off_10: "CATEGORY"
+L18572:   }
+L18573: }
+L18574: [pp+0x17cd0] Obj!VocabularyItemType@fb5211 : {
+L18575:   Super!_Enum : {
+L18576:     off_8: int(0x3),
+L18577:     off_10: "MORPH_FORM"
+L18578:   }
+L18579: }
+L18580: [pp+0x17cd8] Obj!VocabularyItemType@fb51f1 : {
+L18581:   Super!_Enum : {
+L18582:     off_8: int(0x1),
+L18583:     off_10: "TEMPLATE"
+L18584:   }
+L18585: }
+L18586: [pp+0x17ce0] String: "Error _mapMessageBoxUpdatedToGridState "
+
+## Audio enum pool
+Source: pp.txt
+Original generated lines: 19717-19729
+
+L19717: [pp+0x195e0] Obj!VocabularyAudioType@fb5291 : {
+L19718:   Super!_Enum : {
+L19719:     off_8: int(0x1),
+L19720:     off_10: "AUDIO_FILE"
+L19721:   }
+L19722: }
+L19723: [pp+0x195e8] Obj!VocabularyAudioType@fb5271 : {
+L19724:   Super!_Enum : {
+L19725:     off_8: int(0x0),
+L19726:     off_10: "TTS"
+L19727:   }
+L19728: }
+L19729: [pp+0x195f0] Obj!DeleteEventType@fb9031 : {
+
+## EDIT mode pool
+Source: pp.txt
+Original generated lines: 19452-19458
+
+L19452: [pp+0x19220] Obj!HomeScreenModes@fb8f91 : {
+L19453:   Super!_Enum : {
+L19454:     off_8: int(0x2),
+L19455:     off_10: "EDIT"
+L19456:   }
+L19457: }
+L19458: [pp+0x19228] String: "Join In"
+
+## Message-box-only speech enum
+Source: pp.txt
+Original generated lines: 19996-20002
+
+L19996: [pp+0x19bc8] Obj!SpeakBehaviour@fb6b11 : {
+L19997:   Super!_Enum : {
+L19998:     off_8: int(0x2),
+L19999:     off_10: "SPEAK_ONLY_MESSAGE_BOX"
+L20000:   }
+L20001: }
+L20002: [pp+0x19bd0] String: "Tapped Shift"
+
+## Words-only speech enum
+Source: pp.txt
+Original generated lines: 20036-20042
+
+L20036: [pp+0x19c18] Obj!SpeakBehaviour@fb6b31 : {
+L20037:   Super!_Enum : {
+L20038:     off_8: int(0x1),
+L20039:     off_10: "SPEAK_ONLY_WORDS"
+L20040:   }
+L20041: }
+L20042: [pp+0x19c20] Obj!KeyType@fb7df1 : {
+
+## Everything speech enum
+Source: pp.txt
+Original generated lines: 21869-21875
+
+L21869: [pp+0x1add0] Obj!SpeakBehaviour@fb6b51 : {
+L21870:   Super!_Enum : {
+L21871:     off_8: int(0x0),
+L21872:     off_10: "SPEAK_EVERYTHING"
+L21873:   }
+L21874: }
+L21875: [pp+0x1add8] List(7) [0, 0x3, 0x1, 0x2, "messageBoxItems", 0x2, Null]
+

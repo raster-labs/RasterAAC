@@ -1,0 +1,672 @@
+# Sanitized annotated ARM64 AOT excerpts (not original Dart source)
+# Original generated lines are prefixed L<number>; AOT virtual addresses are retained.
+# Known embedded backup key is redacted. Only allowlisted model/activation/audio/archive snippets included.
+
+## Word prediction prefix query
+Source: asm/avaz_vocabulary/src/data/prediction/word_prediction_data.dart
+Original generated lines: 1006-1202
+
+L1006:   _ getCurrentWordPrediction(/* No info */) async {
+L1007:     // ** addr: 0xbedafc, size: 0x1fc
+L1008:     // 0xbedafc: EnterFrame
+L1009:     //     0xbedafc: stp             fp, lr, [SP, #-0x10]!
+L1010:     //     0xbedb00: mov             fp, SP
+L1011:     // 0xbedb04: AllocStack(0x88)
+L1012:     //     0xbedb04: sub             SP, SP, #0x88
+L1013:     // 0xbedb08: SetupParameters(WordPredictionData this /* r1 => r2, fp-0x60 */, dynamic _ /* r2 => r1, fp-0x68 */)
+L1014:     //     0xbedb08: stur            NULL, [fp, #-8]
+L1015:     //     0xbedb0c: stur            x1, [fp, #-0x60]
+L1016:     //     0xbedb10: mov             x16, x2
+L1017:     //     0xbedb14: mov             x2, x1
+L1018:     //     0xbedb18: mov             x1, x16
+L1019:     //     0xbedb1c: stur            x1, [fp, #-0x68]
+L1020:     // 0xbedb20: CheckStackOverflow
+L1021:     //     0xbedb20: ldr             x16, [THR, #0x48]  ; THR::stack_limit
+L1022:     //     0xbedb24: cmp             SP, x16
+L1023:     //     0xbedb28: b.ls            #0xbedcf0
+L1024:     // 0xbedb2c: InitAsync() -> Future<List<PredictionModel>>
+L1025:     //     0xbedb2c: add             x0, PP, #0x35, lsl #12  ; [pp+0x35210] TypeArguments: <List<PredictionModel>>
+L1026:     //     0xbedb30: ldr             x0, [x0, #0x210]
+L1027:     //     0xbedb34: bl              #0x6ff9e0  ; InitAsyncStub
+L1028:     // 0xbedb38: ldur            x0, [fp, #-0x68]
+L1029:     // 0xbedb3c: LoadField: r1 = r0->field_7
+L1030:     //     0xbedb3c: ldur            w1, [x0, #7]
+L1031:     // 0xbedb40: cbz             w1, #0xbedcc4
+L1032:     // 0xbedb44: ldur            x4, [fp, #-0x60]
+L1033:     // 0xbedb48: mov             x1, x0
+L1034:     // 0xbedb4c: r2 = "\'"
+L1035:     //     0xbedb4c: ldr             x2, [PP, #0x44a8]  ; [pp+0x44a8] "\'"
+L1036:     // 0xbedb50: r3 = "\'\'"
+L1037:     //     0xbedb50: add             x3, PP, #0xb, lsl #12  ; [pp+0xb558] "\'\'"
+L1038:     //     0xbedb54: ldr             x3, [x3, #0x558]
+L1039:     // 0xbedb58: r0 = replaceAll()
+L1040:     //     0xbedb58: bl              #0x6ef6e8  ; [dart:core] _StringBase::replaceAll
+L1041:     // 0xbedb5c: mov             x3, x0
+L1042:     // 0xbedb60: ldur            x0, [fp, #-0x60]
+L1043:     // 0xbedb64: stur            x3, [fp, #-0x70]
+L1044:     // 0xbedb68: LoadField: r4 = r0->field_7
+L1045:     //     0xbedb68: ldur            w4, [x0, #7]
+L1046:     // 0xbedb6c: DecompressPointer r4
+L1047:     //     0xbedb6c: add             x4, x4, HEAP, lsl #32
+L1048:     // 0xbedb70: stur            x4, [fp, #-0x68]
+L1049:     // 0xbedb74: r1 = Null
+L1050:     //     0xbedb74: mov             x1, NULL
+L1051:     // 0xbedb78: r2 = 30
+L1052:     //     0xbedb78: mov             x2, #0x1e
+L1053:     // 0xbedb7c: r0 = AllocateArray()
+L1054:     //     0xbedb7c: bl              #0x117bc9c  ; AllocateArrayStub
+L1055:     // 0xbedb80: r16 = "SELECT "
+L1056:     //     0xbedb80: add             x16, PP, #0x15, lsl #12  ; [pp+0x15c00] "SELECT "
+L1057:     //     0xbedb84: ldr             x16, [x16, #0xc00]
+L1058:     // 0xbedb88: StoreField: r0->field_f = r16
+L1059:     //     0xbedb88: stur            w16, [x0, #0xf]
+L1060:     // 0xbedb8c: r16 = "ZPARENT"
+L1061:     //     0xbedb8c: add             x16, PP, #0x1b, lsl #12  ; [pp+0x1bca0] "ZPARENT"
+L1062:     //     0xbedb90: ldr             x16, [x16, #0xca0]
+L1063:     // 0xbedb94: StoreField: r0->field_13 = r16
+L1064:     //     0xbedb94: stur            w16, [x0, #0x13]
+L1065:     // 0xbedb98: r16 = ", "
+L1066:     //     0xbedb98: ldr             x16, [PP, #0xd28]  ; [pp+0xd28] ", "
+L1067:     // 0xbedb9c: ArrayStore: r0[0] = r16  ; List_4
+L1068:     //     0xbedb9c: stur            w16, [x0, #0x17]
+L1069:     // 0xbedba0: r16 = "ZFREQUENCY"
+L1070:     //     0xbedba0: add             x16, PP, #0x1b, lsl #12  ; [pp+0x1bcb0] "ZFREQUENCY"
+L1071:     //     0xbedba4: ldr             x16, [x16, #0xcb0]
+L1072:     // 0xbedba8: StoreField: r0->field_1b = r16
+L1073:     //     0xbedba8: stur            w16, [x0, #0x1b]
+L1074:     // 0xbedbac: r16 = ", "
+L1075:     //     0xbedbac: ldr             x16, [PP, #0xd28]  ; [pp+0xd28] ", "
+L1076:     // 0xbedbb0: StoreField: r0->field_1f = r16
+L1077:     //     0xbedbb0: stur            w16, [x0, #0x1f]
+L1078:     // 0xbedbb4: r16 = "ZWORD"
+L1079:     //     0xbedbb4: add             x16, PP, #0x19, lsl #12  ; [pp+0x19400] "ZWORD"
+L1080:     //     0xbedbb8: ldr             x16, [x16, #0x400]
+L1081:     // 0xbedbbc: StoreField: r0->field_23 = r16
+L1082:     //     0xbedbbc: stur            w16, [x0, #0x23]
+L1083:     // 0xbedbc0: r16 = " from "
+L1084:     //     0xbedbc0: add             x16, PP, #0x1b, lsl #12  ; [pp+0x1bcf0] " from "
+L1085:     //     0xbedbc4: ldr             x16, [x16, #0xcf0]
+L1086:     // 0xbedbc8: StoreField: r0->field_27 = r16
+L1087:     //     0xbedbc8: stur            w16, [x0, #0x27]
+L1088:     // 0xbedbcc: r16 = "ZWORDDATA"
+L1089:     //     0xbedbcc: add             x16, PP, #0x1b, lsl #12  ; [pp+0x1bcc0] "ZWORDDATA"
+L1090:     //     0xbedbd0: ldr             x16, [x16, #0xcc0]
+L1091:     // 0xbedbd4: StoreField: r0->field_2b = r16
+L1092:     //     0xbedbd4: stur            w16, [x0, #0x2b]
+L1093:     // 0xbedbd8: r16 = " where "
+L1094:     //     0xbedbd8: add             x16, PP, #0x1b, lsl #12  ; [pp+0x1bcf8] " where "
+L1095:     //     0xbedbdc: ldr             x16, [x16, #0xcf8]
+L1096:     // 0xbedbe0: StoreField: r0->field_2f = r16
+L1097:     //     0xbedbe0: stur            w16, [x0, #0x2f]
+L1098:     // 0xbedbe4: r16 = "ZWORD"
+L1099:     //     0xbedbe4: add             x16, PP, #0x19, lsl #12  ; [pp+0x19400] "ZWORD"
+L1100:     //     0xbedbe8: ldr             x16, [x16, #0x400]
+L1101:     // 0xbedbec: StoreField: r0->field_33 = r16
+L1102:     //     0xbedbec: stur            w16, [x0, #0x33]
+L1103:     // 0xbedbf0: r16 = " like \'"
+L1104:     //     0xbedbf0: add             x16, PP, #0x35, lsl #12  ; [pp+0x352b0] " like \'"
+L1105:     //     0xbedbf4: ldr             x16, [x16, #0x2b0]
+L1106:     // 0xbedbf8: StoreField: r0->field_37 = r16
+L1107:     //     0xbedbf8: stur            w16, [x0, #0x37]
+L1108:     // 0xbedbfc: ldur            x1, [fp, #-0x70]
+L1109:     // 0xbedc00: StoreField: r0->field_3b = r1
+L1110:     //     0xbedc00: stur            w1, [x0, #0x3b]
+L1111:     // 0xbedc04: r16 = "%\' order by "
+L1112:     //     0xbedc04: add             x16, PP, #0x35, lsl #12  ; [pp+0x352b8] "%\' order by "
+L1113:     //     0xbedc08: ldr             x16, [x16, #0x2b8]
+L1114:     // 0xbedc0c: StoreField: r0->field_3f = r16
+L1115:     //     0xbedc0c: stur            w16, [x0, #0x3f]
+L1116:     // 0xbedc10: r16 = "ZFREQUENCY"
+L1117:     //     0xbedc10: add             x16, PP, #0x1b, lsl #12  ; [pp+0x1bcb0] "ZFREQUENCY"
+L1118:     //     0xbedc14: ldr             x16, [x16, #0xcb0]
+L1119:     // 0xbedc18: StoreField: r0->field_43 = r16
+L1120:     //     0xbedc18: stur            w16, [x0, #0x43]
+L1121:     // 0xbedc1c: r16 = " desc limit 20"
+L1122:     //     0xbedc1c: add             x16, PP, #0x35, lsl #12  ; [pp+0x352c0] " desc limit 20"
+L1123:     //     0xbedc20: ldr             x16, [x16, #0x2c0]
+L1124:     // 0xbedc24: StoreField: r0->field_47 = r16
+L1125:     //     0xbedc24: stur            w16, [x0, #0x47]
+L1126:     // 0xbedc28: str             x0, [SP]
+L1127:     // 0xbedc2c: r0 = _interpolate()
+L1128:     //     0xbedc2c: bl              #0x6ddfcc  ; [dart:core] _StringBase::_interpolate
+L1129:     // 0xbedc30: str             NULL, [SP]
+L1130:     // 0xbedc34: ldur            x1, [fp, #-0x68]
+L1131:     // 0xbedc38: mov             x2, x0
+L1132:     // 0xbedc3c: r4 = const [0, 0x3, 0x1, 0x3, null]
+L1133:     //     0xbedc3c: ldr             x4, [PP, #0xb48]  ; [pp+0xb48] List(5) [0, 0x3, 0x1, 0x3, Null]
+L1134:     // 0xbedc40: r0 = rawQuery()
+L1135:     //     0xbedc40: bl              #0x71e484  ; [dart:mixin_deduplication] _MixinApplication458&Object&SqfliteDatabaseMixin&SqfliteDatabaseWithOpenHelperMixin&SqfliteDatabaseExecutorMixin::rawQuery
+L1136:     // 0xbedc44: mov             x1, x0
+L1137:     // 0xbedc48: stur            x1, [fp, #-0x68]
+L1138:     // 0xbedc4c: r0 = Await()
+L1139:     //     0xbedc4c: bl              #0x6ff788  ; AwaitStub
+L1140:     // 0xbedc50: r1 = Function '<anonymous closure>':.
+L1141:     //     0xbedc50: add             x1, PP, #0x35, lsl #12  ; [pp+0x353f8] AnonymousClosure: (0xbedcf8), in [package:avaz_vocabulary/src/data/prediction/word_prediction_data.dart] WordPredictionData::getCurrentWordPrediction (0xbedafc)
+L1142:     //     0xbedc54: ldr             x1, [x1, #0x3f8]
+L1143:     // 0xbedc58: r2 = Null
+L1144:     //     0xbedc58: mov             x2, NULL
+L1145:     // 0xbedc5c: stur            x0, [fp, #-0x68]
+L1146:     // 0xbedc60: r0 = AllocateClosure()
+L1147:     //     0xbedc60: bl              #0x117af80  ; AllocateClosureStub
+L1148:     // 0xbedc64: ldur            x1, [fp, #-0x68]
+L1149:     // 0xbedc68: r2 = LoadClassIdInstr(r1)
+L1150:     //     0xbedc68: ldur            x2, [x1, #-1]
+L1151:     //     0xbedc6c: ubfx            x2, x2, #0xc, #0x14
+L1152:     // 0xbedc70: r16 = <PredictionModel>
+L1153:     //     0xbedc70: add             x16, PP, #0x35, lsl #12  ; [pp+0x351c0] TypeArguments: <PredictionModel>
+L1154:     //     0xbedc74: ldr             x16, [x16, #0x1c0]
+L1155:     // 0xbedc78: stp             x1, x16, [SP, #8]
+L1156:     // 0xbedc7c: str             x0, [SP]
+L1157:     // 0xbedc80: mov             x0, x2
+L1158:     // 0xbedc84: r4 = const [0x1, 0x2, 0x2, 0x2, null]
+L1159:     //     0xbedc84: ldr             x4, [PP, #0x40]  ; [pp+0x40] List(5) [0x1, 0x2, 0x2, 0x2, Null]
+L1160:     // 0xbedc88: r0 = GDT[cid_x0 + 0xe59b]()
+L1161:     //     0xbedc88: mov             x17, #0xe59b
+L1162:     //     0xbedc8c: add             lr, x0, x17
+L1163:     //     0xbedc90: ldr             lr, [x21, lr, lsl #3]
+L1164:     //     0xbedc94: blr             lr
+L1165:     // 0xbedc98: r1 = LoadClassIdInstr(r0)
+L1166:     //     0xbedc98: ldur            x1, [x0, #-1]
+L1167:     //     0xbedc9c: ubfx            x1, x1, #0xc, #0x14
+L1168:     // 0xbedca0: mov             x16, x0
+L1169:     // 0xbedca4: mov             x0, x1
+L1170:     // 0xbedca8: mov             x1, x16
+L1171:     // 0xbedcac: r4 = const [0, 0x1, 0, 0x1, null]
+L1172:     //     0xbedcac: ldr             x4, [PP, #0x218]  ; [pp+0x218] List(5) [0, 0x1, 0, 0x1, Null]
+L1173:     // 0xbedcb0: r0 = GDT[cid_x0 + 0xd474]()
+L1174:     //     0xbedcb0: mov             x17, #0xd474
+L1175:     //     0xbedcb4: add             lr, x0, x17
+L1176:     //     0xbedcb8: ldr             lr, [x21, lr, lsl #3]
+L1177:     //     0xbedcbc: blr             lr
+L1178:     // 0xbedcc0: r0 = ReturnAsyncNotFuture()
+L1179:     //     0xbedcc0: b               #0x6ff514  ; ReturnAsyncNotFutureStub
+L1180:     // 0xbedcc4: r1 = <PredictionModel>
+L1181:     //     0xbedcc4: add             x1, PP, #0x35, lsl #12  ; [pp+0x351c0] TypeArguments: <PredictionModel>
+L1182:     //     0xbedcc8: ldr             x1, [x1, #0x1c0]
+L1183:     // 0xbedccc: r2 = 0
+L1184:     //     0xbedccc: mov             x2, #0
+L1185:     // 0xbedcd0: r0 = _GrowableList()
+L1186:     //     0xbedcd0: bl              #0x6d7320  ; [dart:core] _GrowableList::_GrowableList
+L1187:     // 0xbedcd4: r0 = ReturnAsyncNotFuture()
+L1188:     //     0xbedcd4: b               #0x6ff514  ; ReturnAsyncNotFutureStub
+L1189:     // 0xbedcd8: sub             SP, fp, #0x88
+L1190:     // 0xbedcdc: r1 = <PredictionModel>
+L1191:     //     0xbedcdc: add             x1, PP, #0x35, lsl #12  ; [pp+0x351c0] TypeArguments: <PredictionModel>
+L1192:     //     0xbedce0: ldr             x1, [x1, #0x1c0]
+L1193:     // 0xbedce4: r2 = 0
+L1194:     //     0xbedce4: mov             x2, #0
+L1195:     // 0xbedce8: r0 = _GrowableList()
+L1196:     //     0xbedce8: bl              #0x6d7320  ; [dart:core] _GrowableList::_GrowableList
+L1197:     // 0xbedcec: r0 = ReturnAsyncNotFuture()
+L1198:     //     0xbedcec: b               #0x6ff514  ; ReturnAsyncNotFutureStub
+L1199:     // 0xbedcf0: r0 = StackOverflowSharedWithoutFPURegs()
+L1200:     //     0xbedcf0: bl              #0x117bda8  ; StackOverflowSharedWithoutFPURegsStub
+L1201:     // 0xbedcf4: b               #0xbedb2c
+L1202:   }
+
+## Phonetic match query
+Source: asm/avaz_vocabulary/src/data/prediction/word_prediction_data.dart
+Original generated lines: 782-982
+
+L782:   _ getPhoneticMatchPrediction(/* No info */) async {
+L783:     // ** addr: 0xbec550, size: 0x208
+L784:     // 0xbec550: EnterFrame
+L785:     //     0xbec550: stp             fp, lr, [SP, #-0x10]!
+L786:     //     0xbec554: mov             fp, SP
+L787:     // 0xbec558: AllocStack(0x98)
+L788:     //     0xbec558: sub             SP, SP, #0x98
+L789:     // 0xbec55c: SetupParameters(WordPredictionData this /* r1 => r1, fp-0x68 */, dynamic _ /* r2 => r2, fp-0x70 */)
+L790:     //     0xbec55c: stur            NULL, [fp, #-8]
+L791:     //     0xbec560: stur            x1, [fp, #-0x68]
+L792:     //     0xbec564: stur            x2, [fp, #-0x70]
+L793:     // 0xbec568: CheckStackOverflow
+L794:     //     0xbec568: ldr             x16, [THR, #0x48]  ; THR::stack_limit
+L795:     //     0xbec56c: cmp             SP, x16
+L796:     //     0xbec570: b.ls            #0xbec750
+L797:     // 0xbec574: InitAsync() -> Future<List<PredictionModel>>
+L798:     //     0xbec574: add             x0, PP, #0x35, lsl #12  ; [pp+0x35210] TypeArguments: <List<PredictionModel>>
+L799:     //     0xbec578: ldr             x0, [x0, #0x210]
+L800:     //     0xbec57c: bl              #0x6ff9e0  ; InitAsyncStub
+L801:     // 0xbec580: ldur            x2, [fp, #-0x70]
+L802:     // 0xbec584: LoadField: r0 = r2->field_7
+L803:     //     0xbec584: ldur            w0, [x2, #7]
+L804:     // 0xbec588: cbz             w0, #0xbec724
+L805:     // 0xbec58c: ldur            x0, [fp, #-0x68]
+L806:     // 0xbec590: r0 = LoadStaticField(0x13d0)
+L807:     //     0xbec590: ldr             x0, [THR, #0x78]  ; THR::field_table_values
+L808:     //     0xbec594: ldr             x0, [x0, #0x27a0]
+L809:     // 0xbec598: ldr             x16, [THR, #0x90]  ; THR::object_sentinel
+L810:     // 0xbec59c: cmp             w0, w16
+L811:     // 0xbec5a0: b.ne            #0xbec5b0
+L812:     // 0xbec5a4: r2 = _instance
+L813:     //     0xbec5a4: add             x2, PP, #0x35, lsl #12  ; [pp+0x352a0] Field <MetaphoneHelper._instance@2206192919>: static late final (offset: 0x13d0)
+L814:     //     0xbec5a8: ldr             x2, [x2, #0x2a0]
+L815:     // 0xbec5ac: r0 = InitLateFinalStaticField()
+L816:     //     0xbec5ac: bl              #0x1179d60  ; InitLateFinalStaticFieldStub
+L817:     // 0xbec5b0: mov             x1, x0
+L818:     // 0xbec5b4: ldur            x2, [fp, #-0x70]
+L819:     // 0xbec5b8: r0 = getMorph()
+L820:     //     0xbec5b8: bl              #0xbec758  ; [package:avaz_vocabulary/src/data/prediction/metaphone_helper.dart] MetaphoneHelper::getMorph
+L821:     // 0xbec5bc: mov             x3, x0
+L822:     // 0xbec5c0: ldur            x0, [fp, #-0x68]
+L823:     // 0xbec5c4: stur            x3, [fp, #-0x80]
+L824:     // 0xbec5c8: LoadField: r4 = r0->field_7
+L825:     //     0xbec5c8: ldur            w4, [x0, #7]
+L826:     // 0xbec5cc: DecompressPointer r4
+L827:     //     0xbec5cc: add             x4, x4, HEAP, lsl #32
+L828:     // 0xbec5d0: stur            x4, [fp, #-0x78]
+L829:     // 0xbec5d4: r1 = Null
+L830:     //     0xbec5d4: mov             x1, NULL
+L831:     // 0xbec5d8: r2 = 30
+L832:     //     0xbec5d8: mov             x2, #0x1e
+L833:     // 0xbec5dc: r0 = AllocateArray()
+L834:     //     0xbec5dc: bl              #0x117bc9c  ; AllocateArrayStub
+L835:     // 0xbec5e0: r16 = "SELECT "
+L836:     //     0xbec5e0: add             x16, PP, #0x15, lsl #12  ; [pp+0x15c00] "SELECT "
+L837:     //     0xbec5e4: ldr             x16, [x16, #0xc00]
+L838:     // 0xbec5e8: StoreField: r0->field_f = r16
+L839:     //     0xbec5e8: stur            w16, [x0, #0xf]
+L840:     // 0xbec5ec: r16 = "ZPARENT"
+L841:     //     0xbec5ec: add             x16, PP, #0x1b, lsl #12  ; [pp+0x1bca0] "ZPARENT"
+L842:     //     0xbec5f0: ldr             x16, [x16, #0xca0]
+L843:     // 0xbec5f4: StoreField: r0->field_13 = r16
+L844:     //     0xbec5f4: stur            w16, [x0, #0x13]
+L845:     // 0xbec5f8: r16 = ", "
+L846:     //     0xbec5f8: ldr             x16, [PP, #0xd28]  ; [pp+0xd28] ", "
+L847:     // 0xbec5fc: ArrayStore: r0[0] = r16  ; List_4
+L848:     //     0xbec5fc: stur            w16, [x0, #0x17]
+L849:     // 0xbec600: r16 = "ZFREQUENCY"
+L850:     //     0xbec600: add             x16, PP, #0x1b, lsl #12  ; [pp+0x1bcb0] "ZFREQUENCY"
+L851:     //     0xbec604: ldr             x16, [x16, #0xcb0]
+L852:     // 0xbec608: StoreField: r0->field_1b = r16
+L853:     //     0xbec608: stur            w16, [x0, #0x1b]
+L854:     // 0xbec60c: r16 = ", "
+L855:     //     0xbec60c: ldr             x16, [PP, #0xd28]  ; [pp+0xd28] ", "
+L856:     // 0xbec610: StoreField: r0->field_1f = r16
+L857:     //     0xbec610: stur            w16, [x0, #0x1f]
+L858:     // 0xbec614: r16 = "ZWORD"
+L859:     //     0xbec614: add             x16, PP, #0x19, lsl #12  ; [pp+0x19400] "ZWORD"
+L860:     //     0xbec618: ldr             x16, [x16, #0x400]
+L861:     // 0xbec61c: StoreField: r0->field_23 = r16
+L862:     //     0xbec61c: stur            w16, [x0, #0x23]
+L863:     // 0xbec620: r16 = " from "
+L864:     //     0xbec620: add             x16, PP, #0x1b, lsl #12  ; [pp+0x1bcf0] " from "
+L865:     //     0xbec624: ldr             x16, [x16, #0xcf0]
+L866:     // 0xbec628: StoreField: r0->field_27 = r16
+L867:     //     0xbec628: stur            w16, [x0, #0x27]
+L868:     // 0xbec62c: r16 = "ZWORDDATA"
+L869:     //     0xbec62c: add             x16, PP, #0x1b, lsl #12  ; [pp+0x1bcc0] "ZWORDDATA"
+L870:     //     0xbec630: ldr             x16, [x16, #0xcc0]
+L871:     // 0xbec634: StoreField: r0->field_2b = r16
+L872:     //     0xbec634: stur            w16, [x0, #0x2b]
+L873:     // 0xbec638: r16 = " where "
+L874:     //     0xbec638: add             x16, PP, #0x1b, lsl #12  ; [pp+0x1bcf8] " where "
+L875:     //     0xbec63c: ldr             x16, [x16, #0xcf8]
+L876:     // 0xbec640: StoreField: r0->field_2f = r16
+L877:     //     0xbec640: stur            w16, [x0, #0x2f]
+L878:     // 0xbec644: r16 = "ZMETA1"
+L879:     //     0xbec644: add             x16, PP, #0x35, lsl #12  ; [pp+0x352a8] "ZMETA1"
+L880:     //     0xbec648: ldr             x16, [x16, #0x2a8]
+L881:     // 0xbec64c: StoreField: r0->field_33 = r16
+L882:     //     0xbec64c: stur            w16, [x0, #0x33]
+L883:     // 0xbec650: r16 = " like \'"
+L884:     //     0xbec650: add             x16, PP, #0x35, lsl #12  ; [pp+0x352b0] " like \'"
+L885:     //     0xbec654: ldr             x16, [x16, #0x2b0]
+L886:     // 0xbec658: StoreField: r0->field_37 = r16
+L887:     //     0xbec658: stur            w16, [x0, #0x37]
+L888:     // 0xbec65c: ldur            x1, [fp, #-0x80]
+L889:     // 0xbec660: StoreField: r0->field_3b = r1
+L890:     //     0xbec660: stur            w1, [x0, #0x3b]
+L891:     // 0xbec664: r16 = "%\' order by "
+L892:     //     0xbec664: add             x16, PP, #0x35, lsl #12  ; [pp+0x352b8] "%\' order by "
+L893:     //     0xbec668: ldr             x16, [x16, #0x2b8]
+L894:     // 0xbec66c: StoreField: r0->field_3f = r16
+L895:     //     0xbec66c: stur            w16, [x0, #0x3f]
+L896:     // 0xbec670: r16 = "ZFREQUENCY"
+L897:     //     0xbec670: add             x16, PP, #0x1b, lsl #12  ; [pp+0x1bcb0] "ZFREQUENCY"
+L898:     //     0xbec674: ldr             x16, [x16, #0xcb0]
+L899:     // 0xbec678: StoreField: r0->field_43 = r16
+L900:     //     0xbec678: stur            w16, [x0, #0x43]
+L901:     // 0xbec67c: r16 = " desc limit 20"
+L902:     //     0xbec67c: add             x16, PP, #0x35, lsl #12  ; [pp+0x352c0] " desc limit 20"
+L903:     //     0xbec680: ldr             x16, [x16, #0x2c0]
+L904:     // 0xbec684: StoreField: r0->field_47 = r16
+L905:     //     0xbec684: stur            w16, [x0, #0x47]
+L906:     // 0xbec688: str             x0, [SP]
+L907:     // 0xbec68c: r0 = _interpolate()
+L908:     //     0xbec68c: bl              #0x6ddfcc  ; [dart:core] _StringBase::_interpolate
+L909:     // 0xbec690: str             NULL, [SP]
+L910:     // 0xbec694: ldur            x1, [fp, #-0x78]
+L911:     // 0xbec698: mov             x2, x0
+L912:     // 0xbec69c: r4 = const [0, 0x3, 0x1, 0x3, null]
+L913:     //     0xbec69c: ldr             x4, [PP, #0xb48]  ; [pp+0xb48] List(5) [0, 0x3, 0x1, 0x3, Null]
+L914:     // 0xbec6a0: r0 = rawQuery()
+L915:     //     0xbec6a0: bl              #0x71e484  ; [dart:mixin_deduplication] _MixinApplication458&Object&SqfliteDatabaseMixin&SqfliteDatabaseWithOpenHelperMixin&SqfliteDatabaseExecutorMixin::rawQuery
+L916:     // 0xbec6a4: mov             x1, x0
+L917:     // 0xbec6a8: stur            x1, [fp, #-0x78]
+L918:     // 0xbec6ac: r0 = Await()
+L919:     //     0xbec6ac: bl              #0x6ff788  ; AwaitStub
+L920:     // 0xbec6b0: r1 = Function '<anonymous closure>':.
+L921:     //     0xbec6b0: add             x1, PP, #0x35, lsl #12  ; [pp+0x352c8] AnonymousClosure: (0xbed584), in [package:avaz_vocabulary/src/data/prediction/word_prediction_data.dart] WordPredictionData::getPhoneticMatchPrediction (0xbec550)
+L922:     //     0xbec6b4: ldr             x1, [x1, #0x2c8]
+L923:     // 0xbec6b8: r2 = Null
+L924:     //     0xbec6b8: mov             x2, NULL
+L925:     // 0xbec6bc: stur            x0, [fp, #-0x78]
+L926:     // 0xbec6c0: r0 = AllocateClosure()
+L927:     //     0xbec6c0: bl              #0x117af80  ; AllocateClosureStub
+L928:     // 0xbec6c4: ldur            x1, [fp, #-0x78]
+L929:     // 0xbec6c8: r2 = LoadClassIdInstr(r1)
+L930:     //     0xbec6c8: ldur            x2, [x1, #-1]
+L931:     //     0xbec6cc: ubfx            x2, x2, #0xc, #0x14
+L932:     // 0xbec6d0: r16 = <PredictionModel>
+L933:     //     0xbec6d0: add             x16, PP, #0x35, lsl #12  ; [pp+0x351c0] TypeArguments: <PredictionModel>
+L934:     //     0xbec6d4: ldr             x16, [x16, #0x1c0]
+L935:     // 0xbec6d8: stp             x1, x16, [SP, #8]
+L936:     // 0xbec6dc: str             x0, [SP]
+L937:     // 0xbec6e0: mov             x0, x2
+L938:     // 0xbec6e4: r4 = const [0x1, 0x2, 0x2, 0x2, null]
+L939:     //     0xbec6e4: ldr             x4, [PP, #0x40]  ; [pp+0x40] List(5) [0x1, 0x2, 0x2, 0x2, Null]
+L940:     // 0xbec6e8: r0 = GDT[cid_x0 + 0xe59b]()
+L941:     //     0xbec6e8: mov             x17, #0xe59b
+L942:     //     0xbec6ec: add             lr, x0, x17
+L943:     //     0xbec6f0: ldr             lr, [x21, lr, lsl #3]
+L944:     //     0xbec6f4: blr             lr
+L945:     // 0xbec6f8: r1 = LoadClassIdInstr(r0)
+L946:     //     0xbec6f8: ldur            x1, [x0, #-1]
+L947:     //     0xbec6fc: ubfx            x1, x1, #0xc, #0x14
+L948:     // 0xbec700: mov             x16, x0
+L949:     // 0xbec704: mov             x0, x1
+L950:     // 0xbec708: mov             x1, x16
+L951:     // 0xbec70c: r4 = const [0, 0x1, 0, 0x1, null]
+L952:     //     0xbec70c: ldr             x4, [PP, #0x218]  ; [pp+0x218] List(5) [0, 0x1, 0, 0x1, Null]
+L953:     // 0xbec710: r0 = GDT[cid_x0 + 0xd474]()
+L954:     //     0xbec710: mov             x17, #0xd474
+L955:     //     0xbec714: add             lr, x0, x17
+L956:     //     0xbec718: ldr             lr, [x21, lr, lsl #3]
+L957:     //     0xbec71c: blr             lr
+L958:     // 0xbec720: r0 = ReturnAsyncNotFuture()
+L959:     //     0xbec720: b               #0x6ff514  ; ReturnAsyncNotFutureStub
+L960:     // 0xbec724: r1 = <PredictionModel>
+L961:     //     0xbec724: add             x1, PP, #0x35, lsl #12  ; [pp+0x351c0] TypeArguments: <PredictionModel>
+L962:     //     0xbec728: ldr             x1, [x1, #0x1c0]
+L963:     // 0xbec72c: r2 = 0
+L964:     //     0xbec72c: mov             x2, #0
+L965:     // 0xbec730: r0 = _GrowableList()
+L966:     //     0xbec730: bl              #0x6d7320  ; [dart:core] _GrowableList::_GrowableList
+L967:     // 0xbec734: r0 = ReturnAsyncNotFuture()
+L968:     //     0xbec734: b               #0x6ff514  ; ReturnAsyncNotFutureStub
+L969:     // 0xbec738: sub             SP, fp, #0x98
+L970:     // 0xbec73c: r1 = <PredictionModel>
+L971:     //     0xbec73c: add             x1, PP, #0x35, lsl #12  ; [pp+0x351c0] TypeArguments: <PredictionModel>
+L972:     //     0xbec740: ldr             x1, [x1, #0x1c0]
+L973:     // 0xbec744: r2 = 0
+L974:     //     0xbec744: mov             x2, #0
+L975:     // 0xbec748: r0 = _GrowableList()
+L976:     //     0xbec748: bl              #0x6d7320  ; [dart:core] _GrowableList::_GrowableList
+L977:     // 0xbec74c: r0 = ReturnAsyncNotFuture()
+L978:     //     0xbec74c: b               #0x6ff514  ; ReturnAsyncNotFutureStub
+L979:     // 0xbec750: r0 = StackOverflowSharedWithoutFPURegs()
+L980:     //     0xbec750: bl              #0x117bda8  ; StackOverflowSharedWithoutFPURegsStub
+L981:     // 0xbec754: b               #0xbec574
+L982:   }
+
+## Multigram prediction query
+Source: asm/avaz_vocabulary/src/data/prediction/multigram_prediction_data.dart
+Original generated lines: 196-324
+
+L196:   _ _getNextWordPrediction(/* No info */) async {
+L197:     // ** addr: 0xbec178, size: 0x15c
+L198:     // 0xbec178: EnterFrame
+L199:     //     0xbec178: stp             fp, lr, [SP, #-0x10]!
+L200:     //     0xbec17c: mov             fp, SP
+L201:     // 0xbec180: AllocStack(0x38)
+L202:     //     0xbec180: sub             SP, SP, #0x38
+L203:     // 0xbec184: SetupParameters(MultiGramPrediction this /* r1 => r1, fp-0x10 */, dynamic _ /* r2 => r2, fp-0x18 */)
+L204:     //     0xbec184: stur            NULL, [fp, #-8]
+L205:     //     0xbec188: stur            x1, [fp, #-0x10]
+L206:     //     0xbec18c: stur            x2, [fp, #-0x18]
+L207:     // 0xbec190: CheckStackOverflow
+L208:     //     0xbec190: ldr             x16, [THR, #0x48]  ; THR::stack_limit
+L209:     //     0xbec194: cmp             SP, x16
+L210:     //     0xbec198: b.ls            #0xbec2cc
+L211:     // 0xbec19c: InitAsync() -> Future<List<PredictionModel>>
+L212:     //     0xbec19c: add             x0, PP, #0x35, lsl #12  ; [pp+0x35210] TypeArguments: <List<PredictionModel>>
+L213:     //     0xbec1a0: ldr             x0, [x0, #0x210]
+L214:     //     0xbec1a4: bl              #0x6ff9e0  ; InitAsyncStub
+L215:     // 0xbec1a8: ldur            x0, [fp, #-0x18]
+L216:     // 0xbec1ac: LoadField: r1 = r0->field_7
+L217:     //     0xbec1ac: ldur            w1, [x0, #7]
+L218:     // 0xbec1b0: cbz             w1, #0xbec2b8
+L219:     // 0xbec1b4: ldur            x1, [fp, #-0x10]
+L220:     // 0xbec1b8: LoadField: r2 = r1->field_7
+L221:     //     0xbec1b8: ldur            w2, [x1, #7]
+L222:     // 0xbec1bc: DecompressPointer r2
+L223:     //     0xbec1bc: add             x2, x2, HEAP, lsl #32
+L224:     // 0xbec1c0: stur            x2, [fp, #-0x20]
+L225:     // 0xbec1c4: r1 = LoadClassIdInstr(r0)
+L226:     //     0xbec1c4: ldur            x1, [x0, #-1]
+L227:     //     0xbec1c8: ubfx            x1, x1, #0xc, #0x14
+L228:     // 0xbec1cc: str             x0, [SP]
+L229:     // 0xbec1d0: mov             x0, x1
+L230:     // 0xbec1d4: r0 = GDT[cid_x0 + -0x1000]()
+L231:     //     0xbec1d4: sub             lr, x0, #1, lsl #12
+L232:     //     0xbec1d8: ldr             lr, [x21, lr, lsl #3]
+L233:     //     0xbec1dc: blr             lr
+L234:     // 0xbec1e0: r1 = Null
+L235:     //     0xbec1e0: mov             x1, NULL
+L236:     // 0xbec1e4: r2 = 2
+L237:     //     0xbec1e4: mov             x2, #2
+L238:     // 0xbec1e8: stur            x0, [fp, #-0x10]
+L239:     // 0xbec1ec: r0 = AllocateArray()
+L240:     //     0xbec1ec: bl              #0x117bc9c  ; AllocateArrayStub
+L241:     // 0xbec1f0: mov             x2, x0
+L242:     // 0xbec1f4: ldur            x0, [fp, #-0x10]
+L243:     // 0xbec1f8: stur            x2, [fp, #-0x18]
+L244:     // 0xbec1fc: StoreField: r2->field_f = r0
+L245:     //     0xbec1fc: stur            w0, [x2, #0xf]
+L246:     // 0xbec200: r1 = <Object?>
+L247:     //     0xbec200: ldr             x1, [PP, #0x1568]  ; [pp+0x1568] TypeArguments: <Object?>
+L248:     // 0xbec204: r0 = AllocateGrowableArray()
+L249:     //     0xbec204: bl              #0x117ab6c  ; AllocateGrowableArrayStub
+L250:     // 0xbec208: mov             x1, x0
+L251:     // 0xbec20c: ldur            x0, [fp, #-0x18]
+L252:     // 0xbec210: StoreField: r1->field_f = r0
+L253:     //     0xbec210: stur            w0, [x1, #0xf]
+L254:     // 0xbec214: r0 = 2
+L255:     //     0xbec214: mov             x0, #2
+L256:     // 0xbec218: StoreField: r1->field_b = r0
+L257:     //     0xbec218: stur            w0, [x1, #0xb]
+L258:     // 0xbec21c: str             x1, [SP]
+L259:     // 0xbec220: ldur            x1, [fp, #-0x20]
+L260:     // 0xbec224: r2 = "SELECT ZPARENT, ZFREQUENCY, ZPREDICTION from ZPREDICTIONDICT where ZPARENT=\? order by ZFREQUENCY desc limit 20"
+L261:     //     0xbec224: add             x2, PP, #0x35, lsl #12  ; [pp+0x35250] "SELECT ZPARENT, ZFREQUENCY, ZPREDICTION from ZPREDICTIONDICT where ZPARENT=\? order by ZFREQUENCY desc limit 20"
+L262:     //     0xbec228: ldr             x2, [x2, #0x250]
+L263:     // 0xbec22c: r4 = const [0, 0x3, 0x1, 0x3, null]
+L264:     //     0xbec22c: ldr             x4, [PP, #0xb48]  ; [pp+0xb48] List(5) [0, 0x3, 0x1, 0x3, Null]
+L265:     // 0xbec230: r0 = rawQuery()
+L266:     //     0xbec230: bl              #0x71e484  ; [dart:mixin_deduplication] _MixinApplication458&Object&SqfliteDatabaseMixin&SqfliteDatabaseWithOpenHelperMixin&SqfliteDatabaseExecutorMixin::rawQuery
+L267:     // 0xbec234: mov             x1, x0
+L268:     // 0xbec238: stur            x1, [fp, #-0x10]
+L269:     // 0xbec23c: r0 = Await()
+L270:     //     0xbec23c: bl              #0x6ff788  ; AwaitStub
+L271:     // 0xbec240: r1 = Function '<anonymous closure>':.
+L272:     //     0xbec240: add             x1, PP, #0x35, lsl #12  ; [pp+0x35258] AnonymousClosure: (0xbec2d4), in [package:avaz_vocabulary/src/data/prediction/multigram_prediction_data.dart] MultiGramPrediction::_getNextWordPrediction (0xbec178)
+L273:     //     0xbec244: ldr             x1, [x1, #0x258]
+L274:     // 0xbec248: r2 = Null
+L275:     //     0xbec248: mov             x2, NULL
+L276:     // 0xbec24c: stur            x0, [fp, #-0x10]
+L277:     // 0xbec250: r0 = AllocateClosure()
+L278:     //     0xbec250: bl              #0x117af80  ; AllocateClosureStub
+L279:     // 0xbec254: mov             x1, x0
+L280:     // 0xbec258: ldur            x0, [fp, #-0x10]
+L281:     // 0xbec25c: r2 = LoadClassIdInstr(r0)
+L282:     //     0xbec25c: ldur            x2, [x0, #-1]
+L283:     //     0xbec260: ubfx            x2, x2, #0xc, #0x14
+L284:     // 0xbec264: r16 = <PredictionModel>
+L285:     //     0xbec264: add             x16, PP, #0x35, lsl #12  ; [pp+0x351c0] TypeArguments: <PredictionModel>
+L286:     //     0xbec268: ldr             x16, [x16, #0x1c0]
+L287:     // 0xbec26c: stp             x0, x16, [SP, #8]
+L288:     // 0xbec270: str             x1, [SP]
+L289:     // 0xbec274: mov             x0, x2
+L290:     // 0xbec278: r4 = const [0x1, 0x2, 0x2, 0x2, null]
+L291:     //     0xbec278: ldr             x4, [PP, #0x40]  ; [pp+0x40] List(5) [0x1, 0x2, 0x2, 0x2, Null]
+L292:     // 0xbec27c: r0 = GDT[cid_x0 + 0xe59b]()
+L293:     //     0xbec27c: mov             x17, #0xe59b
+L294:     //     0xbec280: add             lr, x0, x17
+L295:     //     0xbec284: ldr             lr, [x21, lr, lsl #3]
+L296:     //     0xbec288: blr             lr
+L297:     // 0xbec28c: r1 = LoadClassIdInstr(r0)
+L298:     //     0xbec28c: ldur            x1, [x0, #-1]
+L299:     //     0xbec290: ubfx            x1, x1, #0xc, #0x14
+L300:     // 0xbec294: mov             x16, x0
+L301:     // 0xbec298: mov             x0, x1
+L302:     // 0xbec29c: mov             x1, x16
+L303:     // 0xbec2a0: r4 = const [0, 0x1, 0, 0x1, null]
+L304:     //     0xbec2a0: ldr             x4, [PP, #0x218]  ; [pp+0x218] List(5) [0, 0x1, 0, 0x1, Null]
+L305:     // 0xbec2a4: r0 = GDT[cid_x0 + 0xd474]()
+L306:     //     0xbec2a4: mov             x17, #0xd474
+L307:     //     0xbec2a8: add             lr, x0, x17
+L308:     //     0xbec2ac: ldr             lr, [x21, lr, lsl #3]
+L309:     //     0xbec2b0: blr             lr
+L310:     // 0xbec2b4: r0 = ReturnAsyncNotFuture()
+L311:     //     0xbec2b4: b               #0x6ff514  ; ReturnAsyncNotFutureStub
+L312:     // 0xbec2b8: r1 = <PredictionModel>
+L313:     //     0xbec2b8: add             x1, PP, #0x35, lsl #12  ; [pp+0x351c0] TypeArguments: <PredictionModel>
+L314:     //     0xbec2bc: ldr             x1, [x1, #0x1c0]
+L315:     // 0xbec2c0: r2 = 0
+L316:     //     0xbec2c0: mov             x2, #0
+L317:     // 0xbec2c4: r0 = _GrowableList()
+L318:     //     0xbec2c4: bl              #0x6d7320  ; [dart:core] _GrowableList::_GrowableList
+L319:     // 0xbec2c8: r0 = ReturnAsyncNotFuture()
+L320:     //     0xbec2c8: b               #0x6ff514  ; ReturnAsyncNotFutureStub
+L321:     // 0xbec2cc: r0 = StackOverflowSharedWithoutFPURegs()
+L322:     //     0xbec2cc: bl              #0x117bda8  ; StackOverflowSharedWithoutFPURegsStub
+L323:     // 0xbec2d0: b               #0xbec19c
+L324:   }
+
+## Metaphone FFI bindings
+Source: asm/avaz_vocabulary/src/data/prediction/metaphone_helper.dart
+Original generated lines: 13-133
+
+L13:   _ getMorph(/* No info */) {
+L14:     // ** addr: 0xbec758, size: 0x148
+L15:     // 0xbec758: EnterFrame
+L16:     //     0xbec758: stp             fp, lr, [SP, #-0x10]!
+L17:     //     0xbec75c: mov             fp, SP
+L18:     // 0xbec760: AllocStack(0x30)
+L19:     //     0xbec760: sub             SP, SP, #0x30
+L20:     // 0xbec764: SetupParameters(MetaphoneHelper this /* r1 => r0, fp-0x8 */, dynamic _ /* r2 => r1, fp-0x10 */)
+L21:     //     0xbec764: mov             x0, x1
+L22:     //     0xbec768: stur            x1, [fp, #-8]
+L23:     //     0xbec76c: mov             x1, x2
+L24:     //     0xbec770: stur            x2, [fp, #-0x10]
+L25:     // 0xbec774: CheckStackOverflow
+L26:     //     0xbec774: ldr             x16, [THR, #0x48]  ; THR::stack_limit
+L27:     //     0xbec778: cmp             SP, x16
+L28:     //     0xbec77c: b.ls            #0xbec88c
+L29:     // 0xbec780: LoadField: r2 = r0->field_7
+L30:     //     0xbec780: ldur            w2, [x0, #7]
+L31:     // 0xbec784: DecompressPointer r2
+L32:     //     0xbec784: add             x2, x2, HEAP, lsl #32
+L33:     // 0xbec788: ldr             x16, [THR, #0x90]  ; THR::object_sentinel
+L34:     // 0xbec78c: cmp             w2, w16
+L35:     // 0xbec790: b.eq            #0xbec894
+L36:     // 0xbec794: r16 = <NativeFunction<(dynamic this, Pointer<Utf8>) => Void>>
+L37:     //     0xbec794: add             x16, PP, #0x35, lsl #12  ; [pp+0x35300] TypeArguments: <NativeFunction<(dynamic this, Pointer<Utf8>) => Void>>
+L38:     //     0xbec798: ldr             x16, [x16, #0x300]
+L39:     // 0xbec79c: stp             x2, x16, [SP, #8]
+L40:     // 0xbec7a0: r16 = "initWithString"
+L41:     //     0xbec7a0: add             x16, PP, #0x35, lsl #12  ; [pp+0x35308] "initWithString"
+L42:     //     0xbec7a4: ldr             x16, [x16, #0x308]
+L43:     // 0xbec7a8: str             x16, [SP]
+L44:     // 0xbec7ac: r4 = const [0x1, 0x2, 0x2, 0x2, null]
+L45:     //     0xbec7ac: ldr             x4, [PP, #0x40]  ; [pp+0x40] List(5) [0x1, 0x2, 0x2, 0x2, Null]
+L46:     // 0xbec7b0: r0 = lookup()
+L47:     //     0xbec7b0: bl              #0xbed2c0  ; [dart:ffi] DynamicLibrary::lookup
+L48:     // 0xbec7b4: stur            x0, [fp, #-0x18]
+L49:     // 0xbec7b8: r1 = 1
+L50:     //     0xbec7b8: mov             x1, #1
+L51:     // 0xbec7bc: r0 = AllocateContext()
+L52:     //     0xbec7bc: bl              #0x117abac  ; AllocateContextStub
+L53:     // 0xbec7c0: mov             x1, x0
+L54:     // 0xbec7c4: ldur            x0, [fp, #-0x18]
+L55:     // 0xbec7c8: StoreField: r1->field_f = r0
+L56:     //     0xbec7c8: stur            w0, [x1, #0xf]
+L57:     // 0xbec7cc: mov             x2, x1
+L58:     // 0xbec7d0: r1 = Function '#ffiClosure0':.
+L59:     //     0xbec7d0: add             x1, PP, #0x35, lsl #12  ; [pp+0x35310] AnonymousClosure: (0xbed4e8), in [package:avaz_vocabulary/src/data/prediction/metaphone_helper.dart] MetaphoneHelper::getMorph (0xbec758)
+L60:     //     0xbec7d4: ldr             x1, [x1, #0x310]
+L61:     // 0xbec7d8: r0 = AllocateClosure()
+L62:     //     0xbec7d8: bl              #0x117af80  ; AllocateClosureStub
+L63:     // 0xbec7dc: mov             x1, x0
+L64:     // 0xbec7e0: ldur            x0, [fp, #-8]
+L65:     // 0xbec7e4: stur            x1, [fp, #-0x18]
+L66:     // 0xbec7e8: LoadField: r2 = r0->field_7
+L67:     //     0xbec7e8: ldur            w2, [x0, #7]
+L68:     // 0xbec7ec: DecompressPointer r2
+L69:     //     0xbec7ec: add             x2, x2, HEAP, lsl #32
+L70:     // 0xbec7f0: r16 = <NativeFunction<(dynamic this) => Pointer<Utf8>>>
+L71:     //     0xbec7f0: add             x16, PP, #0x35, lsl #12  ; [pp+0x35318] TypeArguments: <NativeFunction<(dynamic this) => Pointer<Utf8>>>
+L72:     //     0xbec7f4: ldr             x16, [x16, #0x318]
+L73:     // 0xbec7f8: stp             x2, x16, [SP, #8]
+L74:     // 0xbec7fc: r16 = "getMetaph"
+L75:     //     0xbec7fc: add             x16, PP, #0x35, lsl #12  ; [pp+0x35320] "getMetaph"
+L76:     //     0xbec800: ldr             x16, [x16, #0x320]
+L77:     // 0xbec804: str             x16, [SP]
+L78:     // 0xbec808: r4 = const [0x1, 0x2, 0x2, 0x2, null]
+L79:     //     0xbec808: ldr             x4, [PP, #0x40]  ; [pp+0x40] List(5) [0x1, 0x2, 0x2, 0x2, Null]
+L80:     // 0xbec80c: r0 = lookup()
+L81:     //     0xbec80c: bl              #0xbed2c0  ; [dart:ffi] DynamicLibrary::lookup
+L82:     // 0xbec810: stur            x0, [fp, #-8]
+L83:     // 0xbec814: r1 = 1
+L84:     //     0xbec814: mov             x1, #1
+L85:     // 0xbec818: r0 = AllocateContext()
+L86:     //     0xbec818: bl              #0x117abac  ; AllocateContextStub
+L87:     // 0xbec81c: mov             x1, x0
+L88:     // 0xbec820: ldur            x0, [fp, #-8]
+L89:     // 0xbec824: StoreField: r1->field_f = r0
+L90:     //     0xbec824: stur            w0, [x1, #0xf]
+L91:     // 0xbec828: mov             x2, x1
+L92:     // 0xbec82c: r1 = Function '#ffiClosure1':.
+L93:     //     0xbec82c: add             x1, PP, #0x35, lsl #12  ; [pp+0x35328] AnonymousClosure: (0xbed444), in [package:avaz_vocabulary/src/data/prediction/metaphone_helper.dart] MetaphoneHelper::getMorph (0xbec758)
+L94:     //     0xbec830: ldr             x1, [x1, #0x328]
+L95:     // 0xbec834: r0 = AllocateClosure()
+L96:     //     0xbec834: bl              #0x117af80  ; AllocateClosureStub
+L97:     // 0xbec838: ldur            x1, [fp, #-0x10]
+L98:     // 0xbec83c: stur            x0, [fp, #-8]
+L99:     // 0xbec840: r0 = StringUtf8Pointer.toNativeUtf8()
+L100:     //     0xbec840: bl              #0xbecec0  ; [package:ffi/src/utf8.dart] ::StringUtf8Pointer.toNativeUtf8
+L101:     // 0xbec844: ldur            x16, [fp, #-0x18]
+L102:     // 0xbec848: stp             x0, x16, [SP]
+L103:     // 0xbec84c: ldur            x0, [fp, #-0x18]
+L104:     // 0xbec850: ClosureCall
+L105:     //     0xbec850: ldr             x4, [PP, #0x1f8]  ; [pp+0x1f8] List(5) [0, 0x2, 0x2, 0x2, Null]
+L106:     //     0xbec854: ldur            x2, [x0, #0x1f]
+L107:     //     0xbec858: blr             x2
+L108:     // 0xbec85c: ldur            x16, [fp, #-8]
+L109:     // 0xbec860: str             x16, [SP]
+L110:     // 0xbec864: ldur            x0, [fp, #-8]
+L111:     // 0xbec868: ClosureCall
+L112:     //     0xbec868: ldr             x4, [PP, #0x360]  ; [pp+0x360] List(5) [0, 0x1, 0x1, 0x1, Null]
+L113:     //     0xbec86c: ldur            x2, [x0, #0x1f]
+L114:     //     0xbec870: blr             x2
+L115:     // 0xbec874: mov             x1, x0
+L116:     // 0xbec878: r4 = const [0, 0x1, 0, 0x1, null]
+L117:     //     0xbec878: ldr             x4, [PP, #0x218]  ; [pp+0x218] List(5) [0, 0x1, 0, 0x1, Null]
+L118:     // 0xbec87c: r0 = Utf8Pointer.toDartString()
+L119:     //     0xbec87c: bl              #0xbec8a0  ; [package:ffi/src/utf8.dart] ::Utf8Pointer.toDartString
+L120:     // 0xbec880: LeaveFrame
+L121:     //     0xbec880: mov             SP, fp
+L122:     //     0xbec884: ldp             fp, lr, [SP], #0x10
+L123:     // 0xbec888: ret
+L124:     //     0xbec888: ret             
+L125:     // 0xbec88c: r0 = StackOverflowSharedWithoutFPURegs()
+L126:     //     0xbec88c: bl              #0x117bda8  ; StackOverflowSharedWithoutFPURegsStub
+L127:     // 0xbec890: b               #0xbec780
+L128:     // 0xbec894: r9 = nativeLib
+L129:     //     0xbec894: add             x9, PP, #0x35, lsl #12  ; [pp+0x35330] Field <MetaphoneHelper.nativeLib>: late (offset: 0x8)
+L130:     //     0xbec898: ldr             x9, [x9, #0x330]
+L131:     // 0xbec89c: r0 = LateInitializationErrorSharedWithoutFPURegs()
+L132:     //     0xbec89c: bl              #0x117c6c0  ; LateInitializationErrorSharedWithoutFPURegsStub
+L133:   }
+

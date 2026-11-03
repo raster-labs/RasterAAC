@@ -1,0 +1,4 @@
+interface:
+  display_name: "Avaz Parity Audit"
+  short_description: "Verify reconstructed behavior against evidence"
+  default_prompt: "Use $avaz-parity-audit for the authorized Avaz React task in this workspace."

@@ -1,0 +1,139 @@
+{
+  "capturedOn": "2026-11-03",
+  "evidenceBuild": "Avaz Android 8.0.4 build 335",
+  "precedence": [
+    "Decoded data and matched AOT findings",
+    "Controlled runtime observations",
+    "Earlier base APK blueprint",
+    "Explicit proposed React behavior"
+  ],
+  "files": [
+    {
+      "path": "reference/decoded/Avaz-Decoded-Backup-Technical-Specification.docx",
+      "upstream": "avaz_decompiled/outputs/backup-decoding-2026-11-03/Avaz-Decoded-Backup-Technical-Specification.docx",
+      "sha256": "01236f4d1a70013d552e20ab83ce83854d06ad9fee14fe1b48c02375b373afd6"
+    },
+    {
+      "path": "reference/decoded/populated-database-schema.sql",
+      "upstream": "avaz_decompiled/outputs/backup-decoding-2026-11-03/populated-database-schema.sql",
+      "sha256": "0dacc033f2d8827f663f8738cfba365a9d1728e0d443a979b0e79242d70ae74d"
+    },
+    {
+      "path": "reference/decoded/populated-database-inventory.json",
+      "upstream": "avaz_decompiled/outputs/backup-decoding-2026-11-03/populated-database-inventory.json",
+      "sha256": "4562eb772e8c2dbe676c0bd831b58e0adad4d1e2d5aa79aef88071167cdc3a27"
+    },
+    {
+      "path": "reference/decoded/populated-model-audit.json",
+      "upstream": "avaz_decompiled/outputs/backup-decoding-2026-11-03/populated-model-audit.json",
+      "sha256": "17749cb17be17bae541db7dd686fe59bd377fa9d30f6732cf833dffbb5125ea2"
+    },
+    {
+      "path": "reference/decoded/populated-model-findings.md",
+      "upstream": "avaz_decompiled/outputs/backup-decoding-2026-11-03/populated-model-findings.md",
+      "sha256": "ae431ef1ed410b3ece58877f664db9094f7ca219ed7c6c89dc1138fd35c686f0"
+    },
+    {
+      "path": "reference/decoded/settings-decoded-mapping.json",
+      "upstream": "avaz_decompiled/outputs/backup-decoding-2026-11-03/settings-decoded-mapping.json",
+      "sha256": "0322b28bcc6a577042eab40b38328b94bfc11cf4cdb91ad43709c937e597d911"
+    },
+    {
+      "path": "reference/decoded/settings-aot-findings.json",
+      "upstream": "avaz_decompiled/outputs/backup-decoding-2026-11-03/settings-aot-findings.json",
+      "sha256": "41c694042cd7bc91fd77cd2bd37345f3e39c2c3c788300690d10fb07ada8339b"
+    },
+    {
+      "path": "reference/decoded/avaz-settings-observed.schema.json",
+      "upstream": "avaz_decompiled/outputs/backup-decoding-2026-11-03/avaz-settings-observed.schema.json",
+      "sha256": "49fd83d64e5e709777a311290de85c19b93f1f8f6cc25114fc51540f3914a82b"
+    },
+    {
+      "path": "reference/decoded/asset-coverage.json",
+      "upstream": "avaz_decompiled/outputs/backup-decoding-2026-11-03/asset-coverage.json",
+      "sha256": "b2b7997df58bd52b789ca6dafd39bd73a785b5dc76597a3085bd15bc4891f6df"
+    },
+    {
+      "path": "reference/decoded/feature-dependency-graph.svg",
+      "upstream": "avaz_decompiled/outputs/backup-decoding-2026-11-03/feature-dependency-graph.svg",
+      "sha256": "26c30260017f20e4dd8ad0d865071874a2fb46ca6a94c52bbc7bb20d30fdef33"
+    },
+    {
+      "path": "reference/decoded/feature-dependency-graph.mmd",
+      "upstream": "avaz_decompiled/outputs/backup-decoding-2026-11-03/feature-dependency-graph.mmd",
+      "sha256": "eb8aba67d3afd8e5fafb14b71ffbd5546f2ca16edc9d197e83194ecf7b8e7dab"
+    },
+    {
+      "path": "reference/decoded/card-activation-flow.mmd",
+      "upstream": "avaz_decompiled/outputs/backup-decoding-2026-11-03/card-activation-flow.mmd",
+      "sha256": "b7a39c98e012636a4a1a13df6fc48bf1f331811d6abe64da37cf608a35590ad7"
+    },
+    {
+      "path": "reference/decoded/independent-verification.json",
+      "upstream": "avaz_decompiled/outputs/backup-decoding-2026-11-03/independent-verification.json",
+      "sha256": "a2a36b15082d9020b9ada46c53415019a102e0f0e8480f89505f85ae25af3302"
+    },
+    {
+      "path": "reference/decoded/settings-validation-results.json",
+      "upstream": "avaz_decompiled/outputs/backup-decoding-2026-11-03/settings-validation-results.json",
+      "sha256": "ddc7692a8e4edd97222e3e2c3d6094d266c57e1b83d9563c3e0eb250e766563a"
+    },
+    {
+      "path": "reference/decoded/native-aot/01-vocabulary-discriminators.asm.txt",
+      "upstream": "avaz_decompiled/outputs/backup-decoding-2026-11-03/native-aot/01-vocabulary-discriminators.asm.txt",
+      "sha256": "c2ef89e49e56f7cc091d07a29bcbbe8d4ee661eb09c54f5a5c096dfc87350f8a"
+    },
+    {
+      "path": "reference/decoded/native-aot/excerpt-index.json",
+      "upstream": "avaz_decompiled/outputs/backup-decoding-2026-11-03/native-aot/excerpt-index.json",
+      "sha256": "a55fb1f099e8e24b6a880d5564f775a76eaf6837663ada6c4bdeca796e14aedf"
+    },
+    {
+      "path": "reference/decoded/native-aot/06-backup-callsite-redacted.asm.txt",
+      "upstream": "avaz_decompiled/outputs/backup-decoding-2026-11-03/native-aot/06-backup-callsite-redacted.asm.txt",
+      "sha256": "d088b77cac89ca1cbb2cce719d4a838664937edf8fbddff812fc7e64104dc1cf"
+    },
+    {
+      "path": "reference/decoded/native-aot/08-prediction-queries.asm.txt",
+      "upstream": "avaz_decompiled/outputs/backup-decoding-2026-11-03/native-aot/08-prediction-queries.asm.txt",
+      "sha256": "ae3402dea26c8bc2a898791ea83a660b9801271d5d9f4d9fd006d8066fff2059"
+    },
+    {
+      "path": "reference/decoded/native-aot/07-dispatch-table-audit.txt",
+      "upstream": "avaz_decompiled/outputs/backup-decoding-2026-11-03/native-aot/07-dispatch-table-audit.txt",
+      "sha256": "0440b1bd55d6dc490ff803ffafb8ef5398e0c55a0f2222a3e26498b04abd385f"
+    },
+    {
+      "path": "reference/decoded/native-aot/04-grid-messagebox-routing.asm.txt",
+      "upstream": "avaz_decompiled/outputs/backup-decoding-2026-11-03/native-aot/04-grid-messagebox-routing.asm.txt",
+      "sha256": "f249428b51425a429bba983b3f75ca9ba3d0b6faa5213ccf93594156cd36f9a9"
+    },
+    {
+      "path": "reference/decoded/native-aot/03-card-ui-activation.asm.txt",
+      "upstream": "avaz_decompiled/outputs/backup-decoding-2026-11-03/native-aot/03-card-ui-activation.asm.txt",
+      "sha256": "0e2f9ed19ca4344c5aad1b1731afbd9c415de18869edbd5afa2603708af27f6f"
+    },
+    {
+      "path": "reference/decoded/native-aot/05-audio-routing.asm.txt",
+      "upstream": "avaz_decompiled/outputs/backup-decoding-2026-11-03/native-aot/05-audio-routing.asm.txt",
+      "sha256": "f44734a88a600105fe70f75a269e97f3090ab8abcebf747f6ca3fcfca3641b4b"
+    },
+    {
+      "path": "reference/decoded/native-aot/02-action-wire-format.asm.txt",
+      "upstream": "avaz_decompiled/outputs/backup-decoding-2026-11-03/native-aot/02-action-wire-format.asm.txt",
+      "sha256": "c9eaee1c96cacadd36280d365450a7bb3538b8a74d159e40e0191c5dabfc9c20"
+    },
+    {
+      "path": "reference/decoded/native-aot/aot-mapping-findings.md",
+      "upstream": "avaz_decompiled/outputs/backup-decoding-2026-11-03/native-aot/aot-mapping-findings.md",
+      "sha256": "0adf4e5a06f55d3bb813f4956794e46ff57d50814d04727148e61bf590763857"
+    }
+  ],
+  "upstreamOnly": {
+    "baseBlueprint": "../avaz_decompiled/outputs/avaz-react-blueprint-2026-11-03/Avaz-AAC-React-Technical-Specification.docx",
+    "runtimeObservations": "../avaz_decompiled/outputs/tablet-inspection-2026-11-03/runtime-navigation-evidence.json",
+    "runtimeScreens": "../avaz_decompiled/outputs/tablet-inspection-2026-11-03/screens",
+    "proposedContractReferenceOnly": "../avaz_decompiled/outputs/backup-decoding-2026-11-03/proposed-react-data-contract.ts"
+  },
+  "privateDataCopied": false
+}

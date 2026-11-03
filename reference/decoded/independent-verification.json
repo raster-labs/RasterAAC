@@ -1,0 +1,8 @@
+{
+  "independentArchiveCrcAndPlaintextComparison": "passed",
+  "entriesChecked": 3,
+  "independentSqliteIntegrity": "ok",
+  "settingsTopLevelKeys": 41,
+  "binaryAndArchiveSha256Match": true,
+  "noSecretPrinted": true
+}

@@ -1,0 +1,1944 @@
+{
+  "source": "private-extracted/DefaultData.sqlite",
+  "sha256": "d3218fdf2cf291acb6a5e29d73d7891f200f87190729c413f003d9f525cb803d",
+  "userVersion": 3,
+  "integrityCheck": [
+    "ok"
+  ],
+  "tables": [
+    {
+      "name": "ZAUDIODATA",
+      "sql": "CREATE TABLE ZAUDIODATA ( Z_PK INTEGER PRIMARY KEY, Z_ENT INTEGER, Z_OPT INTEGER, ZAUDIO_FILE_PATH VARCHAR )",
+      "rowCount": 0,
+      "columns": [
+        {
+          "cid": 0,
+          "name": "Z_PK",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 1
+        },
+        {
+          "cid": 1,
+          "name": "Z_ENT",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 2,
+          "name": "Z_OPT",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 3,
+          "name": "ZAUDIO_FILE_PATH",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "ZFROZENPAGESET",
+      "sql": "CREATE TABLE \"ZFROZENPAGESET\" (\n\t\"Z_PK\"\tINTEGER,\n\t\"ZID\"\tINTEGER,\n\t\"ZPAGESET_ID\"\tINTEGER,\n\t\"ZLANGUAGE\"\tTEXT,\n\t\"ZGRID_SIZE\"\tINTEGER,\n\t\"ZCOLUMN_INDEX\"\tINTEGER,\n\t\"ZROW_INDEX\"\tINTEGER,\n\t\"ZCOLUMN_SIZE\"\tINTEGER,\n\t\"ZROW_SIZE\"\tINTEGER,\n\t\"ZEXTRA1\"\tTEXT,\n\t\"ZEXTRA2\"\tTEXT\n)",
+      "rowCount": 0,
+      "columns": [
+        {
+          "cid": 0,
+          "name": "Z_PK",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 1,
+          "name": "ZID",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 2,
+          "name": "ZPAGESET_ID",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 3,
+          "name": "ZLANGUAGE",
+          "type": "TEXT",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 4,
+          "name": "ZGRID_SIZE",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 5,
+          "name": "ZCOLUMN_INDEX",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 6,
+          "name": "ZROW_INDEX",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 7,
+          "name": "ZCOLUMN_SIZE",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 8,
+          "name": "ZROW_SIZE",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 9,
+          "name": "ZEXTRA1",
+          "type": "TEXT",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 10,
+          "name": "ZEXTRA2",
+          "type": "TEXT",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "ZHISTORYDATA",
+      "sql": "CREATE TABLE ZHISTORYDATA ( Z_PK INTEGER PRIMARY KEY, Z_ENT INTEGER, Z_OPT INTEGER, ZDATE TIMESTAMP, ZHISTORY VARCHAR )",
+      "rowCount": 0,
+      "columns": [
+        {
+          "cid": 0,
+          "name": "Z_PK",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 1
+        },
+        {
+          "cid": 1,
+          "name": "Z_ENT",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 2,
+          "name": "Z_OPT",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 3,
+          "name": "ZDATE",
+          "type": "TIMESTAMP",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 4,
+          "name": "ZHISTORY",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "ZIMAGEDATA",
+      "sql": "CREATE TABLE ZIMAGEDATA ( Z_PK INTEGER PRIMARY KEY, Z_ENT INTEGER, Z_OPT INTEGER, ZINDEX DECIMAL, ZDIRECTORY_PATH VARCHAR, ZFILE_NAME VARCHAR, ZKEY_WORDS VARCHAR )",
+      "rowCount": 0,
+      "columns": [
+        {
+          "cid": 0,
+          "name": "Z_PK",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 1
+        },
+        {
+          "cid": 1,
+          "name": "Z_ENT",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 2,
+          "name": "Z_OPT",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 3,
+          "name": "ZINDEX",
+          "type": "DECIMAL",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 4,
+          "name": "ZDIRECTORY_PATH",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 5,
+          "name": "ZFILE_NAME",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 6,
+          "name": "ZKEY_WORDS",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "ZMORPHDATA",
+      "sql": "CREATE TABLE ZMORPHDATA(\n\tZ_PK INTEGER PRIMARY KEY,\n   \tZ_ENT INTEGER,\n\tZ_OPT INTEGER,\n\tZMORPH VARCHAR,\n\tZPART_OF_SPEECH VARCHAR,\n\tZWORD VARCHAR,\n\tZCOLOR VARCHAR\n)",
+      "rowCount": 0,
+      "columns": [
+        {
+          "cid": 0,
+          "name": "Z_PK",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 1
+        },
+        {
+          "cid": 1,
+          "name": "Z_ENT",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 2,
+          "name": "Z_OPT",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 3,
+          "name": "ZMORPH",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 4,
+          "name": "ZPART_OF_SPEECH",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 5,
+          "name": "ZWORD",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 6,
+          "name": "ZCOLOR",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "ZMORPHEXCEPTIONDATA",
+      "sql": "CREATE TABLE ZMORPHEXCEPTIONDATA ( Z_PK INTEGER PRIMARY KEY, Z_ENT INTEGER, Z_OPT INTEGER, ZMORPH1 VARCHAR, ZMORPH2 VARCHAR, ZMORPH3 VARCHAR, ZMORPH4 VARCHAR, ZMORPH5 VARCHAR, ZMORPH6 VARCHAR, ZMORPH_EXTRA VARCHAR, ZPART_OF_SPEECH VARCHAR, ZWORD VARCHAR )",
+      "rowCount": 0,
+      "columns": [
+        {
+          "cid": 0,
+          "name": "Z_PK",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 1
+        },
+        {
+          "cid": 1,
+          "name": "Z_ENT",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 2,
+          "name": "Z_OPT",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 3,
+          "name": "ZMORPH1",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 4,
+          "name": "ZMORPH2",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 5,
+          "name": "ZMORPH3",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 6,
+          "name": "ZMORPH4",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 7,
+          "name": "ZMORPH5",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 8,
+          "name": "ZMORPH6",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 9,
+          "name": "ZMORPH_EXTRA",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 10,
+          "name": "ZPART_OF_SPEECH",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 11,
+          "name": "ZWORD",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "ZPAGESET",
+      "sql": "CREATE TABLE \"ZPAGESET\" (\n\t\"Z_PK\"\tINTEGER,\n\t\"ZID\"\tINTEGER,\n\t\"ZLEVEL_ID\"\tINTEGER,\n\t\"ZLANGUAGE\"\tTEXT,\n\t\"ZGRID_SIZE\"\tINTEGER,\n\t\"ZPARENT_ID\"\tINTEGER,\n\t\"ZACTION_TYPE\"\tTEXT,\n\t\"ZACTION_DATA\"\tTEXT,\n\t\"ZPICTURE_ID\"\tINTEGER,\n\t\"ZEXTRA_PROPS\"\tTEXT,\n\t\"ZCOLUMN_INDEX\"\tINTEGER,\n\t\"ZROW_INDEX\"\tINTEGER,\n\t\"ZCOLUMN_SIZE\"\tINTEGER,\n\t\"ZROW_SIZE\"\tINTEGER,\n\t\"ZCOLOR\"\tTEXT,\n\t\"ZIS_ENABLED\"\tINTEGER,\n\t\"ZIS_MESSAGEBOX_ENABLED\"\tINTEGER,\n\t\"ZTYPE\"\tTEXT,\n\t\"ZSTATUS\"\tINTEGER,\n\t\"ZEXTRA1\"\tTEXT,\n\t\"ZEXTRA2\"\tTEXT,\n\t\"ZTAG_NAME\"\tTEXT,\n\t\"ZPOINTER\"\tINTEGER,\n\tPRIMARY KEY(\"Z_PK\")\n)",
+      "rowCount": 62504,
+      "columns": [
+        {
+          "cid": 0,
+          "name": "Z_PK",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 1
+        },
+        {
+          "cid": 1,
+          "name": "ZID",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 2,
+          "name": "ZLEVEL_ID",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 3,
+          "name": "ZLANGUAGE",
+          "type": "TEXT",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 4,
+          "name": "ZGRID_SIZE",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 5,
+          "name": "ZPARENT_ID",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 6,
+          "name": "ZACTION_TYPE",
+          "type": "TEXT",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 7,
+          "name": "ZACTION_DATA",
+          "type": "TEXT",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 8,
+          "name": "ZPICTURE_ID",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 9,
+          "name": "ZEXTRA_PROPS",
+          "type": "TEXT",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 10,
+          "name": "ZCOLUMN_INDEX",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 11,
+          "name": "ZROW_INDEX",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 12,
+          "name": "ZCOLUMN_SIZE",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 13,
+          "name": "ZROW_SIZE",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 14,
+          "name": "ZCOLOR",
+          "type": "TEXT",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 15,
+          "name": "ZIS_ENABLED",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 16,
+          "name": "ZIS_MESSAGEBOX_ENABLED",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 17,
+          "name": "ZTYPE",
+          "type": "TEXT",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 18,
+          "name": "ZSTATUS",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 19,
+          "name": "ZEXTRA1",
+          "type": "TEXT",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 20,
+          "name": "ZEXTRA2",
+          "type": "TEXT",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 21,
+          "name": "ZTAG_NAME",
+          "type": "TEXT",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 22,
+          "name": "ZPOINTER",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "ZPAGESETOVERRIDES",
+      "sql": "CREATE TABLE \"ZPAGESETOVERRIDES\" (\n\t\"Z_PK\"\tINTEGER,\n\t\"ZLINKED_PAGESET_ID\"\tINTEGER,\n\t\"ZPAGESET_ID\"\tINTEGER,\n\t\"ZLEVEL_ID\"\tINTEGER,\n\t\"ZPAGESET_PARENT_ID\"\tINTEGER,\n\t\"ZLANGUAGE\"\tTEXT,\n\t\"ZGRID_SIZE\"\tINTEGER,\n\t\"ZACTION_TYPE\"\tTEXT,\n\t\"ZACTION_DATA\"\tTEXT,\n\t\"ZEXTRA_PROPS\"\tTEXT,\n\t\"ZPICTURE_ID\"\tINTEGER,\n\t\"ZCOLUMN_INDEX\"\tINTEGER,\n\t\"ZROW_INDEX\"\tINTEGER,\n\t\"ZCOLUMN_SIZE\"\tINTEGER,\n\t\"ZROW_SIZE\"\tINTEGER,\n\t\"ZCOLOR\"\tTEXT,\n\t\"ZIS_ENABLED\"\tINTEGER,\n\t\"ZIS_MESSAGEBOX_ENABLED\"\tINTEGER,\n\t\"ZTYPE\"\tTEXT,\n\t\"ZSTATUS\"\tINTEGER,\n\t\"ZEXTRA1\"\tTEXT,\n\t\"ZEXTRA2\"\tTEXT,\n\t\"ZTAG_NAME\"\tINTEGER,\n\t\"ZPOINTER\"\tINTEGER,\n\tPRIMARY KEY(\"Z_PK\")\n)",
+      "rowCount": 0,
+      "columns": [
+        {
+          "cid": 0,
+          "name": "Z_PK",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 1
+        },
+        {
+          "cid": 1,
+          "name": "ZLINKED_PAGESET_ID",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 2,
+          "name": "ZPAGESET_ID",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 3,
+          "name": "ZLEVEL_ID",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 4,
+          "name": "ZPAGESET_PARENT_ID",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 5,
+          "name": "ZLANGUAGE",
+          "type": "TEXT",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 6,
+          "name": "ZGRID_SIZE",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 7,
+          "name": "ZACTION_TYPE",
+          "type": "TEXT",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 8,
+          "name": "ZACTION_DATA",
+          "type": "TEXT",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 9,
+          "name": "ZEXTRA_PROPS",
+          "type": "TEXT",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 10,
+          "name": "ZPICTURE_ID",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 11,
+          "name": "ZCOLUMN_INDEX",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 12,
+          "name": "ZROW_INDEX",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 13,
+          "name": "ZCOLUMN_SIZE",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 14,
+          "name": "ZROW_SIZE",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 15,
+          "name": "ZCOLOR",
+          "type": "TEXT",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 16,
+          "name": "ZIS_ENABLED",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 17,
+          "name": "ZIS_MESSAGEBOX_ENABLED",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 18,
+          "name": "ZTYPE",
+          "type": "TEXT",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 19,
+          "name": "ZSTATUS",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 20,
+          "name": "ZEXTRA1",
+          "type": "TEXT",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 21,
+          "name": "ZEXTRA2",
+          "type": "TEXT",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 22,
+          "name": "ZTAG_NAME",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 23,
+          "name": "ZPOINTER",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "ZPICMODEDICT",
+      "sql": "CREATE TABLE ZPICMODEDICT ( Z_PK INTEGER PRIMARY KEY, Z_ENT INTEGER, Z_OPT INTEGER, ZEXTRACOLUMN1 INTEGER, ZIS_ENABLED INTEGER, ZIS_SENTENCE_BOX_ENABLED INTEGER, ZSERIAL DECIMAL, ZVERSION DECIMAL, ZAUDIO_DATA VARCHAR, ZCATEGORY_OR_TEMPLATE VARCHAR, ZCOLOR VARCHAR, ZEXTRACOLUMN2 VARCHAR, ZIDENTIFIER VARCHAR, ZPARENT_ID VARCHAR, ZPART_OF_SPEECH VARCHAR, ZPICTURE VARCHAR, ZTAG_NAME VARCHAR )",
+      "rowCount": 0,
+      "columns": [
+        {
+          "cid": 0,
+          "name": "Z_PK",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 1
+        },
+        {
+          "cid": 1,
+          "name": "Z_ENT",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 2,
+          "name": "Z_OPT",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 3,
+          "name": "ZEXTRACOLUMN1",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 4,
+          "name": "ZIS_ENABLED",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 5,
+          "name": "ZIS_SENTENCE_BOX_ENABLED",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 6,
+          "name": "ZSERIAL",
+          "type": "DECIMAL",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 7,
+          "name": "ZVERSION",
+          "type": "DECIMAL",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 8,
+          "name": "ZAUDIO_DATA",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 9,
+          "name": "ZCATEGORY_OR_TEMPLATE",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 10,
+          "name": "ZCOLOR",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 11,
+          "name": "ZEXTRACOLUMN2",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 12,
+          "name": "ZIDENTIFIER",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 13,
+          "name": "ZPARENT_ID",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 14,
+          "name": "ZPART_OF_SPEECH",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 15,
+          "name": "ZPICTURE",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 16,
+          "name": "ZTAG_NAME",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "ZPICTURE",
+      "sql": "CREATE TABLE \"ZPICTURE\" (\n\t\"Z_PK\"\tINTEGER,\n\t\"ZID\"\tINTEGER,\n\t\"ZTAG_NAME\"\tTEXT,\n\t\"ZIMAGE\"\tTEXT,\n\t\"ZPOS\"\tTEXT,\n\t\"ZCOLOR\"\tTEXT,\n\t\"ZTYPE\"\tTEXT,\n\t\"ZLANGUAGE\"\tTEXT,\n\t\"ZIS_ENABLED\"\tINTEGER,\n\t\"ZEXTRA_PROPS\"\tTEXT,\n\t\"ZSTATUS\"\tINTEGER,\n\t\"ZEXTRA1\"\tTEXT,\n\t\"ZEXTRA2\"\tTEXT,\n\tPRIMARY KEY(\"Z_PK\")\n)",
+      "rowCount": 4502,
+      "columns": [
+        {
+          "cid": 0,
+          "name": "Z_PK",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 1
+        },
+        {
+          "cid": 1,
+          "name": "ZID",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 2,
+          "name": "ZTAG_NAME",
+          "type": "TEXT",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 3,
+          "name": "ZIMAGE",
+          "type": "TEXT",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 4,
+          "name": "ZPOS",
+          "type": "TEXT",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 5,
+          "name": "ZCOLOR",
+          "type": "TEXT",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 6,
+          "name": "ZTYPE",
+          "type": "TEXT",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 7,
+          "name": "ZLANGUAGE",
+          "type": "TEXT",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 8,
+          "name": "ZIS_ENABLED",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 9,
+          "name": "ZEXTRA_PROPS",
+          "type": "TEXT",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 10,
+          "name": "ZSTATUS",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 11,
+          "name": "ZEXTRA1",
+          "type": "TEXT",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 12,
+          "name": "ZEXTRA2",
+          "type": "TEXT",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "ZPREDICTIONDICT",
+      "sql": "CREATE TABLE ZPREDICTIONDICT ( Z_PK INTEGER PRIMARY KEY, Z_ENT INTEGER, Z_OPT INTEGER, ZFREQUENCY DECIMAL, ZPARENT VARCHAR, ZPREDICTION VARCHAR )",
+      "rowCount": 0,
+      "columns": [
+        {
+          "cid": 0,
+          "name": "Z_PK",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 1
+        },
+        {
+          "cid": 1,
+          "name": "Z_ENT",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 2,
+          "name": "Z_OPT",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 3,
+          "name": "ZFREQUENCY",
+          "type": "DECIMAL",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 4,
+          "name": "ZPARENT",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 5,
+          "name": "ZPREDICTION",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "ZPRONOUNCIATIONDATA",
+      "sql": "CREATE TABLE ZPRONOUNCIATIONDATA ( Z_PK INTEGER PRIMARY KEY, Z_ENT INTEGER, Z_OPT INTEGER, ZACTUAL VARCHAR, ZSPOKEN VARCHAR )",
+      "rowCount": 0,
+      "columns": [
+        {
+          "cid": 0,
+          "name": "Z_PK",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 1
+        },
+        {
+          "cid": 1,
+          "name": "Z_ENT",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 2,
+          "name": "Z_OPT",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 3,
+          "name": "ZACTUAL",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 4,
+          "name": "ZSPOKEN",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "ZQUICKACCESSCONTENT",
+      "sql": "CREATE TABLE ZQUICKACCESSCONTENT(\n\tZ_PK INTEGER PRIMARY KEY,\n   \tZ_ENT INTEGER,\n\tZ_OPT INTEGER,\n\tZ_FOLDER_IDENTIFIER INTEGER,\n\tZ_DATA_IDENTIFIER INTEGER,\n\tZ_QUICK_TEXT VARCHAR,\n\tZ_IS_DEFAULT INTEGER\n)",
+      "rowCount": 28,
+      "columns": [
+        {
+          "cid": 0,
+          "name": "Z_PK",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 1
+        },
+        {
+          "cid": 1,
+          "name": "Z_ENT",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 2,
+          "name": "Z_OPT",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 3,
+          "name": "Z_FOLDER_IDENTIFIER",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 4,
+          "name": "Z_DATA_IDENTIFIER",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 5,
+          "name": "Z_QUICK_TEXT",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 6,
+          "name": "Z_IS_DEFAULT",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "ZQUICKACCESSDATA",
+      "sql": "CREATE TABLE ZQUICKACCESSDATA ( Z_PK INTEGER PRIMARY KEY, Z_ENT INTEGER, Z_OPT INTEGER, ZKEY VARCHAR, ZQUICK_TEXT VARCHAR )",
+      "rowCount": 0,
+      "columns": [
+        {
+          "cid": 0,
+          "name": "Z_PK",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 1
+        },
+        {
+          "cid": 1,
+          "name": "Z_ENT",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 2,
+          "name": "Z_OPT",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 3,
+          "name": "ZKEY",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 4,
+          "name": "ZQUICK_TEXT",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "ZQUICKACCESSFOLDERS",
+      "sql": "CREATE TABLE ZQUICKACCESSFOLDERS(\n\tZ_PK INTEGER PRIMARY KEY,\n   \tZ_ENT INTEGER,\n\tZ_OPT INTEGER,\n\tZ_FOLDER_NAME VARCHAR,\n\tZ_FOLDER_IDENTIFIER INTEGER,\n\tZ_IS_DEFAULT INTEGER\n)",
+      "rowCount": 5,
+      "columns": [
+        {
+          "cid": 0,
+          "name": "Z_PK",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 1
+        },
+        {
+          "cid": 1,
+          "name": "Z_ENT",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 2,
+          "name": "Z_OPT",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 3,
+          "name": "Z_FOLDER_NAME",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 4,
+          "name": "Z_FOLDER_IDENTIFIER",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 5,
+          "name": "Z_IS_DEFAULT",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "ZROOTPAGE",
+      "sql": "CREATE TABLE \"ZROOTPAGE\" (\n\t\"Z_PK\"\tINTEGER,\n\t\"ZID\"\tINTEGER,\n\t\"ZLANGUAGE\"\tTEXT,\n\t\"ZGRID_SIZE\"\tINTEGER,\n\t\"ZPAGESET_ID\"\tINTEGER,\n\t\"ZEXTRA1\"\tTEXT,\n\t\"ZEXTRA2\"\tTEXT,\n\tPRIMARY KEY(\"Z_PK\")\n)",
+      "rowCount": 12,
+      "columns": [
+        {
+          "cid": 0,
+          "name": "Z_PK",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 1
+        },
+        {
+          "cid": 1,
+          "name": "ZID",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 2,
+          "name": "ZLANGUAGE",
+          "type": "TEXT",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 3,
+          "name": "ZGRID_SIZE",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 4,
+          "name": "ZPAGESET_ID",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 5,
+          "name": "ZEXTRA1",
+          "type": "TEXT",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 6,
+          "name": "ZEXTRA2",
+          "type": "TEXT",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "ZSETTINGSDATA",
+      "sql": "CREATE TABLE ZSETTINGSDATA ( Z_PK INTEGER PRIMARY KEY, Z_ENT INTEGER, Z_OPT INTEGER, ZACCESSHIGHLIGHTDELAY INTEGER, ZAUDIOSPEAKACTIONKEYS INTEGER, ZAUDIOSPEAKONSELECTION INTEGER, ZCOLORCODEINMSGBOX INTEGER, ZHOLDTIME INTEGER, ZPICMODEADDSHORTCUT INTEGER, ZPICMODEAUTOHOME INTEGER, ZPICMODECAPTIONSIZE INTEGER, ZPICMODEENLARGEIMAGE INTEGER, ZPICMODEMSGBOX INTEGER, ZPICMODEMSGBOXPICTURES INTEGER, ZREARRANGE_ON_DISABLE INTEGER, ZRELEASETIME INTEGER, ZSCANMODE INTEGER, ZSHOWMORPHOLOGY INTEGER, ZSHOW_SCROLL INTEGER, ZTEXTMODEPREDICTIONPICTURES INTEGER, ZTEXTMODEQUICKRESPONSE INTEGER, ZTEXTPREDICTIONDELAY INTEGER, ZTOUCHORRELEASE INTEGER, ZAUDIOSPEED VARCHAR, ZAUDIOVOICE VARCHAR, ZGENSTARTINGSCREEN VARCHAR, ZIDENTIFIER VARCHAR, ZPASSWORD VARCHAR, ZPICMODESIZE VARCHAR, ZPICMODESTARTINGPARENTID VARCHAR, ZSOCIAL_NETWORK VARCHAR, ZTEXTMODELAYOUT VARCHAR, ZTEXTMODESIZE VARCHAR )",
+      "rowCount": 0,
+      "columns": [
+        {
+          "cid": 0,
+          "name": "Z_PK",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 1
+        },
+        {
+          "cid": 1,
+          "name": "Z_ENT",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 2,
+          "name": "Z_OPT",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 3,
+          "name": "ZACCESSHIGHLIGHTDELAY",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 4,
+          "name": "ZAUDIOSPEAKACTIONKEYS",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 5,
+          "name": "ZAUDIOSPEAKONSELECTION",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 6,
+          "name": "ZCOLORCODEINMSGBOX",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 7,
+          "name": "ZHOLDTIME",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 8,
+          "name": "ZPICMODEADDSHORTCUT",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 9,
+          "name": "ZPICMODEAUTOHOME",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 10,
+          "name": "ZPICMODECAPTIONSIZE",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 11,
+          "name": "ZPICMODEENLARGEIMAGE",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 12,
+          "name": "ZPICMODEMSGBOX",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 13,
+          "name": "ZPICMODEMSGBOXPICTURES",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 14,
+          "name": "ZREARRANGE_ON_DISABLE",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 15,
+          "name": "ZRELEASETIME",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 16,
+          "name": "ZSCANMODE",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 17,
+          "name": "ZSHOWMORPHOLOGY",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 18,
+          "name": "ZSHOW_SCROLL",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 19,
+          "name": "ZTEXTMODEPREDICTIONPICTURES",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 20,
+          "name": "ZTEXTMODEQUICKRESPONSE",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 21,
+          "name": "ZTEXTPREDICTIONDELAY",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 22,
+          "name": "ZTOUCHORRELEASE",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 23,
+          "name": "ZAUDIOSPEED",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 24,
+          "name": "ZAUDIOVOICE",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 25,
+          "name": "ZGENSTARTINGSCREEN",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 26,
+          "name": "ZIDENTIFIER",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 27,
+          "name": "ZPASSWORD",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 28,
+          "name": "ZPICMODESIZE",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 29,
+          "name": "ZPICMODESTARTINGPARENTID",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 30,
+          "name": "ZSOCIAL_NETWORK",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 31,
+          "name": "ZTEXTMODELAYOUT",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 32,
+          "name": "ZTEXTMODESIZE",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "ZUSERHISTORY",
+      "sql": "CREATE TABLE ZUSERHISTORY(\n\tZ_PK INTEGER PRIMARY KEY,\n   \tZ_ENT INTEGER,\n\tZ_OPT INTEGER,\n\tZHISTORY VARCHAR,\n\tZDATE INTEGER\n)",
+      "rowCount": 10,
+      "columns": [
+        {
+          "cid": 0,
+          "name": "Z_PK",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 1
+        },
+        {
+          "cid": 1,
+          "name": "Z_ENT",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 2,
+          "name": "Z_OPT",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 3,
+          "name": "ZHISTORY",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 4,
+          "name": "ZDATE",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "ZWORDDATA",
+      "sql": "CREATE TABLE ZWORDDATA ( Z_PK INTEGER PRIMARY KEY, Z_ENT INTEGER, Z_OPT INTEGER, ZFREQUENCY DECIMAL, ZCHILDREN VARCHAR, ZMETA1 VARCHAR, ZMETA2 VARCHAR, ZPARENT VARCHAR, ZWORD VARCHAR )",
+      "rowCount": 0,
+      "columns": [
+        {
+          "cid": 0,
+          "name": "Z_PK",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 1
+        },
+        {
+          "cid": 1,
+          "name": "Z_ENT",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 2,
+          "name": "Z_OPT",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 3,
+          "name": "ZFREQUENCY",
+          "type": "DECIMAL",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 4,
+          "name": "ZCHILDREN",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 5,
+          "name": "ZMETA1",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 6,
+          "name": "ZMETA2",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 7,
+          "name": "ZPARENT",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 8,
+          "name": "ZWORD",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "Z_METADATA",
+      "sql": "CREATE TABLE Z_METADATA (Z_VERSION INTEGER PRIMARY KEY, Z_UUID VARCHAR(255), Z_PLIST BLOB)",
+      "rowCount": 1,
+      "columns": [
+        {
+          "cid": 0,
+          "name": "Z_VERSION",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 1
+        },
+        {
+          "cid": 1,
+          "name": "Z_UUID",
+          "type": "VARCHAR(255)",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 2,
+          "name": "Z_PLIST",
+          "type": "BLOB",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "Z_PRIMARYKEY",
+      "sql": "CREATE TABLE Z_PRIMARYKEY (Z_ENT INTEGER PRIMARY KEY, Z_NAME VARCHAR, Z_SUPER INTEGER, Z_MAX INTEGER)",
+      "rowCount": 10,
+      "columns": [
+        {
+          "cid": 0,
+          "name": "Z_ENT",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 1
+        },
+        {
+          "cid": 1,
+          "name": "Z_NAME",
+          "type": "VARCHAR",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 2,
+          "name": "Z_SUPER",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        },
+        {
+          "cid": 3,
+          "name": "Z_MAX",
+          "type": "INTEGER",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "android_metadata",
+      "sql": "CREATE TABLE android_metadata (locale TEXT)",
+      "rowCount": 1,
+      "columns": [
+        {
+          "cid": 0,
+          "name": "locale",
+          "type": "TEXT",
+          "notNull": 0,
+          "defaultValue": null,
+          "primaryKey": 0
+        }
+      ],
+      "foreignKeys": []
+    }
+  ],
+  "indexes": [
+    {
+      "name": "PGID_INDEX",
+      "sql": "CREATE INDEX PGID_INDEX ON ZPAGESET(ZID)"
+    },
+    {
+      "name": "PGPARENTID_INDEX",
+      "sql": "CREATE INDEX PGPARENTID_INDEX ON ZPAGESET(ZPARENT_ID)"
+    },
+    {
+      "name": "PICID_INDEX",
+      "sql": "CREATE INDEX \"PICID_INDEX\" ON \"ZPICTURE\" (\n\t\"ZID\"\n)"
+    },
+    {
+      "name": "PICTAGNAME_POS_TYPE_INDEX",
+      "sql": "CREATE INDEX \"PICTAGNAME_POS_TYPE_INDEX\" ON \"ZPICTURE\" (\n\t\"ZTAG_NAME\",\n\t\"ZPOS\",\n\t\"ZTYPE\"\n)"
+    },
+    {
+      "name": "ZAUDIODATA_ZAUDIO_FILE_PATH_INDEX",
+      "sql": "CREATE INDEX ZAUDIODATA_ZAUDIO_FILE_PATH_INDEX ON ZAUDIODATA (ZAUDIO_FILE_PATH)"
+    },
+    {
+      "name": "ZHISTORYDATA_ZDATE_INDEX",
+      "sql": "CREATE INDEX ZHISTORYDATA_ZDATE_INDEX ON ZHISTORYDATA (ZDATE)"
+    },
+    {
+      "name": "ZPICMODEDICT_ZIDENTIFIER_INDEX",
+      "sql": "CREATE INDEX ZPICMODEDICT_ZIDENTIFIER_INDEX ON ZPICMODEDICT (ZIDENTIFIER)"
+    },
+    {
+      "name": "ZPICMODEDICT_ZPARENT_ID_INDEX",
+      "sql": "CREATE INDEX ZPICMODEDICT_ZPARENT_ID_INDEX ON ZPICMODEDICT (ZPARENT_ID)"
+    },
+    {
+      "name": "ZPREDICTIONDICT_ZPARENT_INDEX",
+      "sql": "CREATE INDEX ZPREDICTIONDICT_ZPARENT_INDEX ON ZPREDICTIONDICT (ZPARENT)"
+    },
+    {
+      "name": "ZWORDDATA_ZPARENT_INDEX",
+      "sql": "CREATE INDEX ZWORDDATA_ZPARENT_INDEX ON ZWORDDATA (ZPARENT)"
+    },
+    {
+      "name": "ZWORDDATA_ZWORD_INDEX",
+      "sql": "CREATE INDEX ZWORDDATA_ZWORD_INDEX ON ZWORDDATA (ZWORD)"
+    }
+  ]
+}

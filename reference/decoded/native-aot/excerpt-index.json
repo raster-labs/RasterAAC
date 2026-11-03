@@ -1,0 +1,336 @@
+{
+  "01-vocabulary-discriminators.asm.txt": [
+    {
+      "label": "Item type",
+      "source": "asm/avaz_vocabulary/src/model/vocabulary/vocabulary_item.dart",
+      "originalStartLine": 342,
+      "originalEndLine": 452,
+      "excerptStartLine": 5,
+      "excerptEndLine": 120
+    },
+    {
+      "label": "Audio presence and value",
+      "source": "asm/avaz_vocabulary/src/model/vocabulary/vocabulary_item.dart",
+      "originalStartLine": 748,
+      "originalEndLine": 833,
+      "excerptStartLine": 121,
+      "excerptEndLine": 211
+    },
+    {
+      "label": "Action type",
+      "source": "asm/avaz_vocabulary/src/model/vocabulary/vocabulary_item.dart",
+      "originalStartLine": 888,
+      "originalEndLine": 969,
+      "excerptStartLine": 212,
+      "excerptEndLine": 298
+    },
+    {
+      "label": "Audio type",
+      "source": "asm/avaz_vocabulary/src/model/vocabulary/vocabulary_item.dart",
+      "originalStartLine": 1689,
+      "originalEndLine": 1730,
+      "excerptStartLine": 299,
+      "excerptEndLine": 345
+    },
+    {
+      "label": "Action enum pool",
+      "source": "pp.txt",
+      "originalStartLine": 17688,
+      "originalEndLine": 17740,
+      "excerptStartLine": 346,
+      "excerptEndLine": 403
+    },
+    {
+      "label": "Item enum pool",
+      "source": "pp.txt",
+      "originalStartLine": 18562,
+      "originalEndLine": 18586,
+      "excerptStartLine": 404,
+      "excerptEndLine": 433
+    },
+    {
+      "label": "Audio enum pool",
+      "source": "pp.txt",
+      "originalStartLine": 19717,
+      "originalEndLine": 19729,
+      "excerptStartLine": 434,
+      "excerptEndLine": 451
+    },
+    {
+      "label": "EDIT mode pool",
+      "source": "pp.txt",
+      "originalStartLine": 19452,
+      "originalEndLine": 19458,
+      "excerptStartLine": 452,
+      "excerptEndLine": 463
+    },
+    {
+      "label": "Message-box-only speech enum",
+      "source": "pp.txt",
+      "originalStartLine": 19996,
+      "originalEndLine": 20002,
+      "excerptStartLine": 464,
+      "excerptEndLine": 475
+    },
+    {
+      "label": "Words-only speech enum",
+      "source": "pp.txt",
+      "originalStartLine": 20036,
+      "originalEndLine": 20042,
+      "excerptStartLine": 476,
+      "excerptEndLine": 487
+    },
+    {
+      "label": "Everything speech enum",
+      "source": "pp.txt",
+      "originalStartLine": 21869,
+      "originalEndLine": 21875,
+      "excerptStartLine": 488,
+      "excerptEndLine": 499
+    }
+  ],
+  "02-action-wire-format.asm.txt": [
+    {
+      "label": "JumpToPage serialization",
+      "source": "asm/avaz_vocabulary/src/model/vocabulary/action_data_jumptopage.dart",
+      "originalStartLine": 10,
+      "originalEndLine": 265,
+      "excerptStartLine": 5,
+      "excerptEndLine": 265
+    },
+    {
+      "label": "JumpToPage parser",
+      "source": "asm/avaz_vocabulary/src/model/vocabulary/action_data_jumptopage.dart",
+      "originalStartLine": 266,
+      "originalEndLine": 486,
+      "excerptStartLine": 266,
+      "excerptEndLine": 491
+    },
+    {
+      "label": "YouTube serialization",
+      "source": "asm/avaz_vocabulary/src/model/vocabulary/action_data_youtube.dart",
+      "originalStartLine": 527,
+      "originalEndLine": 974,
+      "excerptStartLine": 492,
+      "excerptEndLine": 944
+    }
+  ],
+  "03-card-ui-activation.asm.txt": [
+    {
+      "label": "Simple combined activation",
+      "source": "asm/avaz_pictures_grid/src/ui/picture_grid/picture_item_ui.dart",
+      "originalStartLine": 5600,
+      "originalEndLine": 5630,
+      "excerptStartLine": 5,
+      "excerptEndLine": 40
+    },
+    {
+      "label": "Immediate phase",
+      "source": "asm/avaz_pictures_grid/src/ui/picture_grid/picture_item_ui.dart",
+      "originalStartLine": 3358,
+      "originalEndLine": 3818,
+      "excerptStartLine": 41,
+      "excerptEndLine": 506
+    },
+    {
+      "label": "Speech policy and source",
+      "source": "asm/avaz_pictures_grid/src/ui/picture_grid/picture_item_ui.dart",
+      "originalStartLine": 3819,
+      "originalEndLine": 4072,
+      "excerptStartLine": 507,
+      "excerptEndLine": 765
+    },
+    {
+      "label": "Post-animation routing",
+      "source": "asm/avaz_pictures_grid/src/ui/picture_grid/picture_item_ui.dart",
+      "originalStartLine": 2690,
+      "originalEndLine": 3357,
+      "excerptStartLine": 766,
+      "excerptEndLine": 1438
+    },
+    {
+      "label": "Media variant awaits player before navigation",
+      "source": "asm/avaz_pictures_grid/src/ui/picture_grid/picture_item_ui.dart",
+      "originalStartLine": 4881,
+      "originalEndLine": 4920,
+      "excerptStartLine": 1439,
+      "excerptEndLine": 1483
+    },
+    {
+      "label": "Double-tap route",
+      "source": "asm/avaz_pictures_grid/src/ui/picture_grid/picture_item_ui.dart",
+      "originalStartLine": 6331,
+      "originalEndLine": 6429,
+      "excerptStartLine": 1484,
+      "excerptEndLine": 1587
+    }
+  ],
+  "04-grid-messagebox-routing.asm.txt": [
+    {
+      "label": "GridItemTapped mode routing",
+      "source": "asm/avaz_pictures_grid/src/bloc/picture_grid/picture_grid_bloc.dart",
+      "originalStartLine": 18036,
+      "originalEndLine": 18092,
+      "excerptStartLine": 5,
+      "excerptEndLine": 66
+    },
+    {
+      "label": "Normal tap handler",
+      "source": "asm/avaz_pictures_grid/src/bloc/picture_grid/picture_grid_bloc.dart",
+      "originalStartLine": 18093,
+      "originalEndLine": 19871,
+      "excerptStartLine": 67,
+      "excerptEndLine": 1850
+    },
+    {
+      "label": "Perform configured actions",
+      "source": "asm/avaz_pictures_grid/src/bloc/picture_grid/picture_grid_bloc.dart",
+      "originalStartLine": 22126,
+      "originalEndLine": 22305,
+      "excerptStartLine": 1851,
+      "excerptEndLine": 2035
+    },
+    {
+      "label": "JumpToPage handler",
+      "source": "asm/avaz_pictures_grid/src/bloc/picture_grid/picture_grid_bloc.dart",
+      "originalStartLine": 6001,
+      "originalEndLine": 6318,
+      "excerptStartLine": 2036,
+      "excerptEndLine": 2358
+    },
+    {
+      "label": "Edit selection handler",
+      "source": "asm/avaz_pictures_grid/src/bloc/picture_grid/picture_grid_bloc.dart",
+      "originalStartLine": 22568,
+      "originalEndLine": 23130,
+      "excerptStartLine": 2359,
+      "excerptEndLine": 2926
+    },
+    {
+      "label": "MessageBox add-vocabulary handler",
+      "source": "asm/avaz_home_screen_commons/src/bloc/message_box/message_box_bloc.dart",
+      "originalStartLine": 6138,
+      "originalEndLine": 6403,
+      "excerptStartLine": 2927,
+      "excerptEndLine": 3197
+    }
+  ],
+  "05-audio-routing.asm.txt": [
+    {
+      "label": "Audio request and selected provider",
+      "source": "asm/avaz_audio/src/provider/audio_provider.dart",
+      "originalStartLine": 16,
+      "originalEndLine": 528,
+      "excerptStartLine": 5,
+      "excerptEndLine": 522
+    },
+    {
+      "label": "Stop current speech and clear queue",
+      "source": "asm/avaz_audio/src/provider/audio_provider.dart",
+      "originalStartLine": 766,
+      "originalEndLine": 914,
+      "excerptStartLine": 523,
+      "excerptEndLine": 676
+    },
+    {
+      "label": "Completion handler",
+      "source": "asm/avaz_audio/src/provider/audio_provider.dart",
+      "originalStartLine": 4458,
+      "originalEndLine": 4535,
+      "excerptStartLine": 677,
+      "excerptEndLine": 759
+    },
+    {
+      "label": "File playback wrapper",
+      "source": "asm/avaz_audio/src/provider/audio_player/avaz_audio_player.dart",
+      "originalStartLine": 13,
+      "originalEndLine": 59,
+      "excerptStartLine": 760,
+      "excerptEndLine": 811
+    },
+    {
+      "label": "User asset recognition",
+      "source": "asm/avaz_infra/src/utils/asset/asset_path_utils.dart",
+      "originalStartLine": 308,
+      "originalEndLine": 418,
+      "excerptStartLine": 812,
+      "excerptEndLine": 927
+    },
+    {
+      "label": "File path resolution",
+      "source": "asm/avaz_infra/src/utils/asset/asset_path_utils.dart",
+      "originalStartLine": 745,
+      "originalEndLine": 863,
+      "excerptStartLine": 928,
+      "excerptEndLine": 1051
+    },
+    {
+      "label": "Audio classification",
+      "source": "asm/avaz_infra/src/utils/asset/asset_path_utils.dart",
+      "originalStartLine": 864,
+      "originalEndLine": 1087,
+      "excerptStartLine": 1052,
+      "excerptEndLine": 1280
+    }
+  ],
+  "06-backup-callsite-redacted.asm.txt": [
+    {
+      "label": "ZIP channel argument mapping",
+      "source": "asm/flutter_zip_archive/flutter_zip_archive.dart",
+      "originalStartLine": 10,
+      "originalEndLine": 163,
+      "excerptStartLine": 5,
+      "excerptEndLine": 163
+    },
+    {
+      "label": "Replacement restore encrypted archive callsite",
+      "source": "asm/avaz_backup_restore/src/tasks/replace_backup_task.dart",
+      "originalStartLine": 205,
+      "originalEndLine": 252,
+      "excerptStartLine": 164,
+      "excerptEndLine": 216
+    },
+    {
+      "label": "Append-folder restore callsite",
+      "source": "asm/avaz_backup_restore/src/tasks/append_folder_backup_task.dart",
+      "originalStartLine": 210,
+      "originalEndLine": 235,
+      "excerptStartLine": 217,
+      "excerptEndLine": 247
+    }
+  ],
+  "08-prediction-queries.asm.txt": [
+    {
+      "label": "Word prediction prefix query",
+      "source": "asm/avaz_vocabulary/src/data/prediction/word_prediction_data.dart",
+      "originalStartLine": 1006,
+      "originalEndLine": 1202,
+      "excerptStartLine": 5,
+      "excerptEndLine": 206
+    },
+    {
+      "label": "Phonetic match query",
+      "source": "asm/avaz_vocabulary/src/data/prediction/word_prediction_data.dart",
+      "originalStartLine": 782,
+      "originalEndLine": 982,
+      "excerptStartLine": 207,
+      "excerptEndLine": 412
+    },
+    {
+      "label": "Multigram prediction query",
+      "source": "asm/avaz_vocabulary/src/data/prediction/multigram_prediction_data.dart",
+      "originalStartLine": 196,
+      "originalEndLine": 324,
+      "excerptStartLine": 413,
+      "excerptEndLine": 546
+    },
+    {
+      "label": "Metaphone FFI bindings",
+      "source": "asm/avaz_vocabulary/src/data/prediction/metaphone_helper.dart",
+      "originalStartLine": 13,
+      "originalEndLine": 133,
+      "excerptStartLine": 547,
+      "excerptEndLine": 672
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "scope": "Generic keyboard layout data recovered from user-provided APK; no private vocabulary/media/corpus",
+  "layouts": [
+    {
+      "path": "apps/web/src/runtime/keyboards/bn_bd.json",
+      "sha256": "0dbb7ba428c9fa2c1fe6ae8320820152c6c1e3b1253e819edf4d5b0ddce4d07e",
+      "source": "/Users/pushparaj/projects/avaz_decompiled/resources/assets/flutter_assets/avaz_infra/assets/keyboard_layouts/bn_bd.json"
+    },
+    {
+      "path": "apps/web/src/runtime/keyboards/da_abc.json",
+      "sha256": "c113a906b3e2c3a1aec8940acf022bc8d371e3f57c840666ab0103aabce203c7",
+      "source": "/Users/pushparaj/projects/avaz_decompiled/resources/assets/flutter_assets/avaz_infra/assets/keyboard_layouts/da_abc.json"
+    },
+    {
+      "path": "apps/web/src/runtime/keyboards/da_qwe.json",
+      "sha256": "e5bb410316cd1ed71edc4827831b47ce53a61f878e52c4e0e7a9f731c730b594",
+      "source": "/Users/pushparaj/projects/avaz_decompiled/resources/assets/flutter_assets/avaz_infra/assets/keyboard_layouts/da_qwe.json"
+    },
+    {
+      "path": "apps/web/src/runtime/keyboards/de_qwe.json",
+      "sha256": "585ad630e21f280d0d6f8d520d239cd141bc0eae1804f16e4a64afe30ffb01aa",
+      "source": "/Users/pushparaj/projects/avaz_decompiled/resources/assets/flutter_assets/avaz_infra/assets/keyboard_layouts/de_qwe.json"
+    },
+    {
+      "path": "apps/web/src/runtime/keyboards/en_abc.json",
+      "sha256": "301989341f71fcd82110a1d3862aa48bd57fc8f0865e9c4fcaab225ba3b6e739",
+      "source": "/Users/pushparaj/projects/avaz_decompiled/resources/assets/flutter_assets/avaz_infra/assets/keyboard_layouts/en_abc.json"
+    },
+    {
+      "path": "apps/web/src/runtime/keyboards/en_qwe.json",
+      "sha256": "c823b6022f6321f3936c57670f6fa3dd5da07e732387a22dcddf9876ab42c21d",
+      "source": "/Users/pushparaj/projects/avaz_decompiled/resources/assets/flutter_assets/avaz_infra/assets/keyboard_layouts/en_qwe.json"
+    },
+    {
+      "path": "apps/web/src/runtime/keyboards/fo_abc.json",
+      "sha256": "ce903848c5f323e178b4a1564f6278f6d68518a6b9460291c93257a6877db156",
+      "source": "/Users/pushparaj/projects/avaz_decompiled/resources/assets/flutter_assets/avaz_infra/assets/keyboard_layouts/fo_abc.json"
+    },
+    {
+      "path": "apps/web/src/runtime/keyboards/fo_qwe.json",
+      "sha256": "b66f8214b2d698e00a1b6efda2c5994c4c3a2512cfdb475195ae941556eb2811",
+      "source": "/Users/pushparaj/projects/avaz_decompiled/resources/assets/flutter_assets/avaz_infra/assets/keyboard_layouts/fo_qwe.json"
+    },
+    {
+      "path": "apps/web/src/runtime/keyboards/fr_abc.json",
+      "sha256": "20c98c951fff0404329e516c2e75adbdff984e5108ffc1936147aba9b2d8faf9",
+      "source": "/Users/pushparaj/projects/avaz_decompiled/resources/assets/flutter_assets/avaz_infra/assets/keyboard_layouts/fr_abc.json"
+    },
+    {
+      "path": "apps/web/src/runtime/keyboards/fr_aze.json",
+      "sha256": "3c83986c067bbdd7f0c12e894aa489730ed7e2360e64a2f33815dcd1d2dc9671",
+      "source": "/Users/pushparaj/projects/avaz_decompiled/resources/assets/flutter_assets/avaz_infra/assets/keyboard_layouts/fr_aze.json"
+    },
+    {
+      "path": "apps/web/src/runtime/keyboards/fr_qwe.json",
+      "sha256": "96c1c4f9a30a24fd2247dcaf5b844e9b79f191313e08f5bf1868aeae91126ff1",
+      "source": "/Users/pushparaj/projects/avaz_decompiled/resources/assets/flutter_assets/avaz_infra/assets/keyboard_layouts/fr_qwe.json"
+    },
+    {
+      "path": "apps/web/src/runtime/keyboards/hi_in.json",
+      "sha256": "9e1990e4d8267f778a681bc91c221ad1b3f9a95aa4cb795f6ad07876726f6160",
+      "source": "/Users/pushparaj/projects/avaz_decompiled/resources/assets/flutter_assets/avaz_infra/assets/keyboard_layouts/hi_in.json"
+    },
+    {
+      "path": "apps/web/src/runtime/keyboards/hu_qwe.json",
+      "sha256": "5def6fbb6b607aec5f111568b46002170de482afc046e3b20c4669ffe9b40306",
+      "source": "/Users/pushparaj/projects/avaz_decompiled/resources/assets/flutter_assets/avaz_infra/assets/keyboard_layouts/hu_qwe.json"
+    },
+    {
+      "path": "apps/web/src/runtime/keyboards/it_abc.json",
+      "sha256": "7bb793f57a7e90454b7095e4ffa64f756b73f8fa30deec34d86129fd26403622",
+      "source": "/Users/pushparaj/projects/avaz_decompiled/resources/assets/flutter_assets/avaz_infra/assets/keyboard_layouts/it_abc.json"
+    },
+    {
+      "path": "apps/web/src/runtime/keyboards/it_qwe.json",
+      "sha256": "b3cd54e0870c697e2b53a4f5556bd2c66d3901c23875cbf775a340add7b57af1",
+      "source": "/Users/pushparaj/projects/avaz_decompiled/resources/assets/flutter_assets/avaz_infra/assets/keyboard_layouts/it_qwe.json"
+    },
+    {
+      "path": "apps/web/src/runtime/keyboards/nl_abc.json",
+      "sha256": "beab3d8cdfb72c61b68e8d29d7f47b9cef58ca4748540b423154bcefa19d2e91",
+      "source": "/Users/pushparaj/projects/avaz_decompiled/resources/assets/flutter_assets/avaz_infra/assets/keyboard_layouts/nl_abc.json"
+    },
+    {
+      "path": "apps/web/src/runtime/keyboards/nl_qwe.json",
+      "sha256": "c823b6022f6321f3936c57670f6fa3dd5da07e732387a22dcddf9876ab42c21d",
+      "source": "/Users/pushparaj/projects/avaz_decompiled/resources/assets/flutter_assets/avaz_infra/assets/keyboard_layouts/nl_qwe.json"
+    },
+    {
+      "path": "apps/web/src/runtime/keyboards/ru_qwe.json",
+      "sha256": "22feaef436093a848092d05a9e498fa3212fb1a5aa8aa85f8438e2d800620653",
+      "source": "/Users/pushparaj/projects/avaz_decompiled/resources/assets/flutter_assets/avaz_infra/assets/keyboard_layouts/ru_qwe.json"
+    },
+    {
+      "path": "apps/web/src/runtime/keyboards/sv_abc.json",
+      "sha256": "84bd58ff679a8c6453fd779574592cda19e838c542a1e7a7d8772ff21e8f3479",
+      "source": "/Users/pushparaj/projects/avaz_decompiled/resources/assets/flutter_assets/avaz_infra/assets/keyboard_layouts/sv_abc.json"
+    },
+    {
+      "path": "apps/web/src/runtime/keyboards/sv_qwe.json",
+      "sha256": "9a61eca635d420cafd0e86cab770c9d371c46f7bec9a758e77b316d959a0cb3f",
+      "source": "/Users/pushparaj/projects/avaz_decompiled/resources/assets/flutter_assets/avaz_infra/assets/keyboard_layouts/sv_qwe.json"
+    },
+    {
+      "path": "apps/web/src/runtime/keyboards/ta_in.json",
+      "sha256": "038e60c2fecb0c4d5f766af841fc07dc3a7e040d49861a3e287a850b4e67633c",
+      "source": "/Users/pushparaj/projects/avaz_decompiled/resources/assets/flutter_assets/avaz_infra/assets/keyboard_layouts/ta_in.json"
+    },
+    {
+      "path": "apps/web/src/runtime/keyboards/vi_aaabc.json",
+      "sha256": "bfb499ee285c53b8c603bab7a18afec796d8f46211750d9a2ce4812302b3f36e",
+      "source": "/Users/pushparaj/projects/avaz_decompiled/resources/assets/flutter_assets/avaz_infra/assets/keyboard_layouts/vi_aaabc.json"
+    },
+    {
+      "path": "apps/web/src/runtime/keyboards/vi_qwe.json",
+      "sha256": "2988354a9ab53b83080ab9683115b4f3540ac3913aab0d1a11eab216bdf55207",
+      "source": "/Users/pushparaj/projects/avaz_decompiled/resources/assets/flutter_assets/avaz_infra/assets/keyboard_layouts/vi_qwe.json"
+    }
+  ]
+}

@@ -1,0 +1,489 @@
+{
+  "schemaVersion": 1,
+  "evidenceKind": "AOT_STATIC",
+  "sourceAppVersion": "8.0.4 build335",
+  "defaultStatus": "Fresh-install default selection not audited. Getter fallback must not be equated with universal product defaults.",
+  "enumMappings": {
+    "navbar_position": {
+      "storageCodes": {
+        "1": "left",
+        "2": "right"
+      },
+      "evidence": {
+        "file": "avaz_settings/src/data/settings/navbar_settings_data.dart",
+        "method": "_ getNavbarPosition(/* No info */) {",
+        "sourceLines": [
+          1899,
+          1960
+        ],
+        "address": "0xbc0814",
+        "excerptFile": "navbar-enum.txt"
+      },
+      "unknownNumericCodeFallback": "right",
+      "nullFallback": "caller-supplied except color coding (solid)"
+    },
+    "caption_position": {
+      "storageCodes": {
+        "0": "above",
+        "1": "below"
+      },
+      "evidence": {
+        "file": "avaz_settings/src/data/settings/picture_settings_data.dart",
+        "method": "_ getCaptionPosition(/* No info */) {",
+        "sourceLines": [
+          1071,
+          1131
+        ],
+        "address": "0xbc03f4",
+        "excerptFile": "picture-enums.txt"
+      },
+      "unknownNumericCodeFallback": "below",
+      "nullFallback": "caller-supplied except color coding (solid)"
+    },
+    "caption_size": {
+      "storageCodes": {
+        "0": "none",
+        "1": "small",
+        "2": "medium",
+        "3": "large",
+        "4": "caption-only"
+      },
+      "evidence": {
+        "file": "avaz_settings/src/data/settings/picture_settings_data.dart",
+        "method": "_ getCaptionSize(/* No info */) {",
+        "sourceLines": [
+          992,
+          1070
+        ],
+        "address": "0xbc0318",
+        "excerptFile": "picture-enums.txt"
+      },
+      "unknownNumericCodeFallback": "medium",
+      "nullFallback": "caller-supplied except color coding (solid)"
+    },
+    "color_coding": {
+      "storageCodes": {
+        "0": "none",
+        "1": "solid",
+        "2": "stripe"
+      },
+      "evidence": {
+        "file": "avaz_settings/src/data/settings/picture_settings_data.dart",
+        "method": "_ getColorCoding(/* No info */) {",
+        "sourceLines": [
+          841,
+          904
+        ],
+        "address": "0xbc00ac",
+        "excerptFile": "picture-enums.txt"
+      },
+      "unknownNumericCodeFallback": "solid",
+      "nullFallback": "caller-supplied except color coding (solid)"
+    },
+    "tts_what_to_speak": {
+      "storageCodes": {
+        "0": "message-box-only",
+        "1": "everything",
+        "2": "words-only"
+      },
+      "evidence": {
+        "file": "avaz_settings/src/data/settings/audio_settings_data.dart",
+        "method": "_ getSpeakBehaviour(/* No info */) {",
+        "sourceLines": [
+          177,
+          249
+        ],
+        "address": "0xb68f18",
+        "excerptFile": "audio-settings.txt"
+      },
+      "unknownNumericCodeFallback": "everything",
+      "nullFallback": "caller-supplied except color coding (solid)"
+    },
+    "zoom_speed": {
+      "storageCodes": {
+        "0": "none",
+        "1": "slow",
+        "2": "medium",
+        "3": "fast"
+      },
+      "evidence": {
+        "file": "avaz_settings/src/constants/picture_settings/zoom_behaviour.dart",
+        "method": "static _ intToZoomBehaviour(/* No info */) {",
+        "sourceLines": [
+          234,
+          322
+        ],
+        "address": "0xbc022c",
+        "excerptFile": "zoom.txt"
+      },
+      "unknownNumericCodeFallback": "NO_ZOOM with eye gaze enabled; otherwise medium",
+      "nullFallback": "caller-supplied except color coding (solid)"
+    },
+    "keyboard_zoom_speed": {
+      "storageCodes": {
+        "0": "none",
+        "1": "slow",
+        "2": "medium",
+        "3": "fast"
+      },
+      "evidence": {
+        "file": "avaz_settings/src/constants/picture_settings/zoom_behaviour.dart",
+        "method": "static _ intToZoomBehaviour(/* No info */) {",
+        "sourceLines": [
+          234,
+          322
+        ],
+        "address": "0xbc022c",
+        "excerptFile": "zoom.txt"
+      },
+      "unknownNumericCodeFallback": "NO_ZOOM with eye gaze enabled; otherwise medium",
+      "nullFallback": "caller-supplied except color coding (solid)"
+    }
+  },
+  "zoomDurationHelper": {
+    "address": "0x9bb094",
+    "source": "avaz_settings/src/constants/picture_settings/zoom_behaviour.dart",
+    "unit": "Dart Duration internal microseconds",
+    "durationsMicroseconds": {
+      "none": 100000000,
+      "slow": 1500000,
+      "medium": 1000000,
+      "fast": 750000
+    },
+    "interpretation": "Helper values are not verified end-to-end animation duration, tap latency, or audio timing. NO_ZOOM value must not be interpreted as a requested 100-second animation. Callers use ZoomForwardTarget; disabled behavior is separate.",
+    "unknownCodeFallback": "NO_ZOOM when isEyeGazeEnabled; otherwise medium.",
+    "evidence": {
+      "file": "avaz_settings/src/constants/picture_settings/zoom_behaviour.dart",
+      "method": "static _ getDurationFromZoomBehaviour(/* No info */) {",
+      "sourceLines": [
+        10,
+        142
+      ],
+      "address": "0x9bb094",
+      "excerptFile": "zoom.txt"
+    }
+  },
+  "predictionDelay": {
+    "key": "prediction_delay_on",
+    "type": "integer",
+    "observedValue": 0,
+    "meaning": "getPredictionDelay returns the integer without enum conversion.",
+    "units": "not established by bounded static trace",
+    "reactPath": "prediction.delaySettingRaw",
+    "evidence": {
+      "file": "avaz_settings/src/data/settings/keyboard_settings_data.dart",
+      "method": "_ getPredictionDelay(/* No info */) {",
+      "sourceLines": [
+        576,
+        619
+      ],
+      "address": "0xbc1b18",
+      "excerptFile": "keyboard-settings.txt"
+    }
+  },
+  "preferenceScopes": {
+    "normalTypedGetters": "getString/getInt/getBool default withLocale=true and withVocabType=true. Most ordinary backup settings therefore support separate locale and vocabulary scopes.",
+    "voice": "tts_config, selected_tts_service_name, selected_engine, voice_service_to_apply explicitly use withLocale=true, withVocabType=false.",
+    "touch": "Listed touch settings explicitly disable locale/vocabulary scoping; double getters are also global.",
+    "doubleGetter": "getDouble calls _getKey with both flags false. volume_level is global.",
+    "format": "When enabled, vocabulary kind is prepended with underscore; locale language tag is then prepended with underscore. Preserve import scope rather than flattening users/locales together.",
+    "evidence": {
+      "file": "avaz_infra/src/data/user_preference_data.dart",
+      "method": "_ _getKey(/* No info */) {",
+      "sourceLines": [
+        93,
+        235
+      ],
+      "address": "0x710c04",
+      "excerptFile": "preference-scopes.txt"
+    }
+  },
+  "additionalPreferencesNotInThisBackup": [
+    {
+      "key": "is_touch_accommodations_enabled",
+      "type": "boolean",
+      "scope": "global",
+      "currentValueStatus": "not exported",
+      "evidence": {
+        "file": "avaz_settings/src/data/settings/common_settings_data.dart",
+        "method": "_ getIsTouchAccommodationsEnabled(/* No info */) {",
+        "sourceLines": [
+          513,
+          556
+        ],
+        "address": "0x9610d0",
+        "excerptFile": "touch-preferences.txt"
+      }
+    },
+    {
+      "key": "touch_delay_time",
+      "type": "integer",
+      "scope": "global",
+      "currentValueStatus": "not exported",
+      "evidence": {
+        "file": "avaz_settings/src/data/settings/common_settings_data.dart",
+        "method": "_ getTouchDelayTime(/* No info */) {",
+        "sourceLines": [
+          773,
+          822
+        ],
+        "address": "0x968200",
+        "excerptFile": "touch-preferences.txt"
+      }
+    },
+    {
+      "key": "ignore_repeat_time",
+      "type": "integer",
+      "scope": "global",
+      "currentValueStatus": "not exported",
+      "evidence": {
+        "file": "avaz_settings/src/data/settings/common_settings_data.dart",
+        "method": "_ getIgnoreRepeatTime(/* No info */) {",
+        "sourceLines": [
+          679,
+          728
+        ],
+        "address": "0x967b10",
+        "excerptFile": "touch-preferences.txt"
+      }
+    },
+    {
+      "key": "is_ignore_repeat",
+      "type": "boolean",
+      "scope": "global",
+      "currentValueStatus": "not exported",
+      "evidence": {
+        "file": "avaz_settings/src/data/settings/common_settings_data.dart",
+        "method": "_ getIsIgnoreRepeatEnabled(/* No info */) {",
+        "sourceLines": [
+          729,
+          772
+        ],
+        "address": "0x967b90",
+        "excerptFile": "touch-preferences.txt"
+      }
+    },
+    {
+      "key": "is_showing_loader",
+      "type": "boolean",
+      "scope": "global",
+      "currentValueStatus": "not exported",
+      "evidence": {
+        "file": "avaz_settings/src/data/settings/common_settings_data.dart",
+        "method": "_ getIsShowingLoader(/* No info */) {",
+        "sourceLines": [
+          5222,
+          5265
+        ],
+        "address": "0xbbf980",
+        "excerptFile": "touch-preferences.txt"
+      }
+    },
+    {
+      "key": "touch_delay_loader_color",
+      "type": "string",
+      "scope": "global",
+      "currentValueStatus": "not exported",
+      "evidence": {
+        "file": "avaz_settings/src/data/settings/common_settings_data.dart",
+        "method": "_ getTouchBorderColor(/* No info */) {",
+        "sourceLines": [
+          823,
+          866
+        ],
+        "address": "0x968280",
+        "excerptFile": "touch-preferences.txt"
+      }
+    },
+    {
+      "key": "touch_release_type",
+      "type": "string",
+      "scope": "global",
+      "currentValueStatus": "not exported",
+      "evidence": {
+        "file": "avaz_settings/src/data/settings/common_settings_data.dart",
+        "method": "_ getTouchReleaseType(/* No info */) {",
+        "sourceLines": [
+          5173,
+          5221
+        ],
+        "address": "0xbbf908",
+        "excerptFile": "touch-preferences.txt"
+      }
+    },
+    {
+      "key": "touch_border_thickness",
+      "type": "number",
+      "scope": "global",
+      "currentValueStatus": "not exported",
+      "evidence": {
+        "file": "avaz_settings/src/data/settings/common_settings_data.dart",
+        "method": "_ getBorderThickness(/* No info */) {",
+        "sourceLines": [
+          640,
+          678
+        ],
+        "address": "0x966924",
+        "excerptFile": "touch-preferences.txt"
+      }
+    },
+    {
+      "key": "touch_border_radius",
+      "type": "number",
+      "scope": "global",
+      "currentValueStatus": "not exported",
+      "evidence": {
+        "file": "avaz_settings/src/data/settings/common_settings_data.dart",
+        "method": "_ getBorderRadius(/* No info */) {",
+        "sourceLines": [
+          601,
+          639
+        ],
+        "address": "0x9667cc",
+        "excerptFile": "touch-preferences.txt"
+      }
+    },
+    {
+      "key": "is_hold_duration_enabled",
+      "type": "boolean",
+      "scope": "global",
+      "currentValueStatus": "not exported",
+      "evidence": {
+        "file": "avaz_settings/src/data/settings/common_settings_data.dart",
+        "method": "_ getIsHoldDurationEnabled(/* No info */) {",
+        "sourceLines": [
+          867,
+          910
+        ],
+        "address": "0x9682ec",
+        "excerptFile": "touch-preferences.txt"
+      }
+    },
+    {
+      "key": "tts_config",
+      "type": "JSON-encoded string",
+      "scope": "locale",
+      "currentValueStatus": "not exported",
+      "evidence": {
+        "file": "avaz_settings/src/data/settings/audio_settings_data.dart",
+        "method": "_ getTTSConfig(/* No info */) {",
+        "sourceLines": [
+          10,
+          79
+        ],
+        "address": "0xa8b4a0",
+        "excerptFile": "audio-settings.txt"
+      }
+    },
+    {
+      "key": "selected_tts_service_name",
+      "type": "string",
+      "scope": "locale",
+      "currentValueStatus": "not exported",
+      "evidence": {
+        "file": "avaz_settings/src/data/settings/audio_settings_data.dart",
+        "method": "_ getTTSServiceName(/* No info */) {",
+        "sourceLines": [
+          370,
+          413
+        ],
+        "address": "0xb6b570",
+        "excerptFile": "audio-settings.txt"
+      }
+    },
+    {
+      "key": "selected_engine",
+      "type": "string",
+      "scope": "locale",
+      "currentValueStatus": "not exported",
+      "evidence": {
+        "file": "avaz_settings/src/data/settings/audio_settings_data.dart",
+        "method": "_ getTTSEngine(/* No info */) {",
+        "sourceLines": [
+          414,
+          457
+        ],
+        "address": "0xb6b5dc",
+        "excerptFile": "audio-settings.txt"
+      }
+    },
+    {
+      "key": "voice_service_to_apply",
+      "type": "string",
+      "scope": "locale",
+      "currentValueStatus": "not exported",
+      "evidence": {
+        "file": "avaz_settings/src/data/settings/audio_settings_data.dart",
+        "method": "_ getVoiceServiceToApply(/* No info */) {",
+        "sourceLines": [
+          458,
+          499
+        ],
+        "address": "0xb6c5d4",
+        "excerptFile": "audio-settings.txt"
+      }
+    },
+    {
+      "key": "volume_level",
+      "type": "number",
+      "scope": "global",
+      "currentValueStatus": "not exported",
+      "evidence": {
+        "file": "avaz_settings/src/data/settings/audio_settings_data.dart",
+        "method": "_ getAudioLevel(/* No info */) {",
+        "sourceLines": [
+          1087,
+          1125
+        ],
+        "address": "0xc20e44",
+        "excerptFile": "audio-settings.txt"
+      }
+    }
+  ],
+  "limitations": [
+    "The 41-field backup does not contain values for the additional voice/touch preferences. AOT establishes schema and storage keys, not this tablet current values.",
+    "Backing SharedPreferences private data was not read by this agent.",
+    "Prediction delay units/use remains unresolved.",
+    "Playback event order is owned by separate audio/tap analysis."
+  ],
+  "ttsConfigSchema": {
+    "type": "object",
+    "properties": {
+      "languageCode": {
+        "type": "string"
+      },
+      "languageName": {
+        "type": "string"
+      },
+      "voiceId": {
+        "type": "string"
+      },
+      "voiceName": {
+        "type": "string"
+      },
+      "voiceSpeed": {
+        "type": "number"
+      },
+      "voicePitch": {
+        "type": "number"
+      },
+      "voiceVolume": {
+        "type": "number"
+      },
+      "isPersonalVoice": {
+        "type": "boolean"
+      }
+    },
+    "evidence": {
+      "file": "avaz_audio/src/model/text_to_speech/tts_config.dart",
+      "method": "factory _ TTSConfig.fromJsonMap(/* No info */) {",
+      "sourceLines": [
+        10,
+        448
+      ],
+      "address": "0xa8b54c",
+      "excerptFile": "tts-config.txt"
+    },
+    "note": "Provider-specific units, allowed ranges and browser normalization are not established here. Do not copy old migration value33 into browser rate/pitch."
+  }
+}

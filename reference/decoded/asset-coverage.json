@@ -1,0 +1,16 @@
+{
+  "source": "Decoded DefaultData.sqlite.ZPICTURE.ZIMAGE",
+  "pictureRows": 4502,
+  "nonemptyDistinctImageReferences": 2146,
+  "emptyImageRows": 0,
+  "exactSuffixMatchedReferences": 1,
+  "ambiguousSuffixMatches": 0,
+  "basenameOnlyMatchesNotAccepted": 39,
+  "noBasenameMatch": 2106,
+  "referenceExtensions": {
+    ".png": 2016,
+    ".jpg": 130
+  },
+  "coverageScope": "Supplied decompiled resources/assets only; matching name does not prove image identity. APK copies, protected Android app directories and remote services were not searched for downloaded image files in this audit.",
+  "conclusion": "The backup supplies image references but not the full stock symbol library. Resolve each through a media manifest before claiming a complete offline reconstruction."
+}

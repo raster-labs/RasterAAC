@@ -1,0 +1,247 @@
+# Sanitized annotated ARM64 AOT excerpts (not original Dart source)
+# Original generated lines are prefixed L<number>; AOT virtual addresses are retained.
+# Known embedded backup key is redacted. Only allowlisted model/activation/audio/archive snippets included.
+
+## ZIP channel argument mapping
+Source: asm/flutter_zip_archive/flutter_zip_archive.dart
+Original generated lines: 10-163
+
+L10:   static _ unzip(/* No info */) async {
+L11:     // ** addr: 0xa89460, size: 0xbc
+L12:     // 0xa89460: EnterFrame
+L13:     //     0xa89460: stp             fp, lr, [SP, #-0x10]!
+L14:     //     0xa89464: mov             fp, SP
+L15:     // 0xa89468: AllocStack(0x40)
+L16:     //     0xa89468: sub             SP, SP, #0x40
+L17:     // 0xa8946c: SetupParameters(dynamic _ /* r1 => r1, fp-0x10 */, dynamic _ /* r2 => r2, fp-0x18 */, dynamic _ /* r3 => r3, fp-0x20 */)
+L18:     //     0xa8946c: stur            NULL, [fp, #-8]
+L19:     //     0xa89470: stur            x1, [fp, #-0x10]
+L20:     //     0xa89474: stur            x2, [fp, #-0x18]
+L21:     //     0xa89478: stur            x3, [fp, #-0x20]
+L22:     // 0xa8947c: CheckStackOverflow
+L23:     //     0xa8947c: ldr             x16, [THR, #0x48]  ; THR::stack_limit
+L24:     //     0xa89480: cmp             SP, x16
+L25:     //     0xa89484: b.ls            #0xa89514
+L26:     // 0xa89488: InitAsync() -> Future
+L27:     //     0xa89488: mov             x0, NULL
+L28:     //     0xa8948c: bl              #0x6ff9e0  ; InitAsyncStub
+L29:     // 0xa89490: r1 = Null
+L30:     //     0xa89490: mov             x1, NULL
+L31:     // 0xa89494: r2 = 12
+L32:     //     0xa89494: mov             x2, #0xc
+L33:     // 0xa89498: r0 = AllocateArray()
+L34:     //     0xa89498: bl              #0x117bc9c  ; AllocateArrayStub
+L35:     // 0xa8949c: r16 = "zip"
+L36:     //     0xa8949c: add             x16, PP, #0x1c, lsl #12  ; [pp+0x1c450] "zip"
+L37:     //     0xa894a0: ldr             x16, [x16, #0x450]
+L38:     // 0xa894a4: StoreField: r0->field_f = r16
+L39:     //     0xa894a4: stur            w16, [x0, #0xf]
+L40:     // 0xa894a8: ldur            x1, [fp, #-0x10]
+L41:     // 0xa894ac: StoreField: r0->field_13 = r1
+L42:     //     0xa894ac: stur            w1, [x0, #0x13]
+L43:     // 0xa894b0: r16 = "dest"
+L44:     //     0xa894b0: add             x16, PP, #0x1c, lsl #12  ; [pp+0x1c458] "dest"
+L45:     //     0xa894b4: ldr             x16, [x16, #0x458]
+L46:     // 0xa894b8: ArrayStore: r0[0] = r16  ; List_4
+L47:     //     0xa894b8: stur            w16, [x0, #0x17]
+L48:     // 0xa894bc: ldur            x1, [fp, #-0x18]
+L49:     // 0xa894c0: StoreField: r0->field_1b = r1
+L50:     //     0xa894c0: stur            w1, [x0, #0x1b]
+L51:     // 0xa894c4: r16 = "password"
+L52:     //     0xa894c4: add             x16, PP, #0x1c, lsl #12  ; [pp+0x1c460] "password"
+L53:     //     0xa894c8: ldr             x16, [x16, #0x460]
+L54:     // 0xa894cc: StoreField: r0->field_1f = r16
+L55:     //     0xa894cc: stur            w16, [x0, #0x1f]
+L56:     // 0xa894d0: ldur            x1, [fp, #-0x20]
+L57:     // 0xa894d4: StoreField: r0->field_23 = r1
+L58:     //     0xa894d4: stur            w1, [x0, #0x23]
+L59:     // 0xa894d8: r16 = <String, dynamic>
+L60:     //     0xa894d8: ldr             x16, [PP, #0x2e48]  ; [pp+0x2e48] TypeArguments: <String, dynamic>
+L61:     // 0xa894dc: stp             x0, x16, [SP]
+L62:     // 0xa894e0: r0 = Map._fromLiteral()
+L63:     //     0xa894e0: bl              #0x6df014  ; [dart:core] Map::Map._fromLiteral
+L64:     // 0xa894e4: r16 = Instance_MethodChannel
+L65:     //     0xa894e4: add             x16, PP, #0x1c, lsl #12  ; [pp+0x1c468] Obj!MethodChannel@f98c21
+L66:     //     0xa894e8: ldr             x16, [x16, #0x468]
+L67:     // 0xa894ec: stp             x16, NULL, [SP, #0x10]
+L68:     // 0xa894f0: r16 = "unzip"
+L69:     //     0xa894f0: add             x16, PP, #0x1c, lsl #12  ; [pp+0x1c470] "unzip"
+L70:     //     0xa894f4: ldr             x16, [x16, #0x470]
+L71:     // 0xa894f8: stp             x0, x16, [SP]
+L72:     // 0xa894fc: r4 = const [0x1, 0x3, 0x3, 0x3, null]
+L73:     //     0xa894fc: ldr             x4, [PP, #0x13f0]  ; [pp+0x13f0] List(5) [0x1, 0x3, 0x3, 0x3, Null]
+L74:     // 0xa89500: r0 = invokeMethod()
+L75:     //     0xa89500: bl              #0x1004e4c  ; [package:flutter/src/services/platform_channel.dart] MethodChannel::invokeMethod
+L76:     // 0xa89504: mov             x1, x0
+L77:     // 0xa89508: stur            x1, [fp, #-0x10]
+L78:     // 0xa8950c: r0 = Await()
+L79:     //     0xa8950c: bl              #0x6ff788  ; AwaitStub
+L80:     // 0xa89510: r0 = ReturnAsync()
+L81:     //     0xa89510: b               #0x719118  ; ReturnAsyncStub
+L82:     // 0xa89514: r0 = StackOverflowSharedWithoutFPURegs()
+L83:     //     0xa89514: bl              #0x117bda8  ; StackOverflowSharedWithoutFPURegsStub
+L84:     // 0xa89518: b               #0xa89488
+L85:   }
+L86:   static _ zip(/* No info */) async {
+L87:     // ** addr: 0xb67710, size: 0xbc
+L88:     // 0xb67710: EnterFrame
+L89:     //     0xb67710: stp             fp, lr, [SP, #-0x10]!
+L90:     //     0xb67714: mov             fp, SP
+L91:     // 0xb67718: AllocStack(0x38)
+L92:     //     0xb67718: sub             SP, SP, #0x38
+L93:     // 0xb6771c: SetupParameters(dynamic _ /* r1 => r1, fp-0x10 */, dynamic _ /* r2 => r2, fp-0x18 */)
+L94:     //     0xb6771c: stur            NULL, [fp, #-8]
+L95:     //     0xb67720: stur            x1, [fp, #-0x10]
+L96:     //     0xb67724: stur            x2, [fp, #-0x18]
+L97:     // 0xb67728: CheckStackOverflow
+L98:     //     0xb67728: ldr             x16, [THR, #0x48]  ; THR::stack_limit
+L99:     //     0xb6772c: cmp             SP, x16
+L100:     //     0xb67730: b.ls            #0xb677c4
+L101:     // 0xb67734: InitAsync() -> Future
+L102:     //     0xb67734: mov             x0, NULL
+L103:     //     0xb67738: bl              #0x6ff9e0  ; InitAsyncStub
+L104:     // 0xb6773c: r1 = Null
+L105:     //     0xb6773c: mov             x1, NULL
+L106:     // 0xb67740: r2 = 12
+L107:     //     0xb67740: mov             x2, #0xc
+L108:     // 0xb67744: r0 = AllocateArray()
+L109:     //     0xb67744: bl              #0x117bc9c  ; AllocateArrayStub
+L110:     // 0xb67748: r16 = "src"
+L111:     //     0xb67748: add             x16, PP, #0x21, lsl #12  ; [pp+0x217f8] "src"
+L112:     //     0xb6774c: ldr             x16, [x16, #0x7f8]
+L113:     // 0xb67750: StoreField: r0->field_f = r16
+L114:     //     0xb67750: stur            w16, [x0, #0xf]
+L115:     // 0xb67754: ldur            x1, [fp, #-0x10]
+L116:     // 0xb67758: StoreField: r0->field_13 = r1
+L117:     //     0xb67758: stur            w1, [x0, #0x13]
+L118:     // 0xb6775c: r16 = "dest"
+L119:     //     0xb6775c: add             x16, PP, #0x1c, lsl #12  ; [pp+0x1c458] "dest"
+L120:     //     0xb67760: ldr             x16, [x16, #0x458]
+L121:     // 0xb67764: ArrayStore: r0[0] = r16  ; List_4
+L122:     //     0xb67764: stur            w16, [x0, #0x17]
+L123:     // 0xb67768: ldur            x1, [fp, #-0x18]
+L124:     // 0xb6776c: StoreField: r0->field_1b = r1
+L125:     //     0xb6776c: stur            w1, [x0, #0x1b]
+L126:     // 0xb67770: r16 = "password"
+L127:     //     0xb67770: add             x16, PP, #0x1c, lsl #12  ; [pp+0x1c460] "password"
+L128:     //     0xb67774: ldr             x16, [x16, #0x460]
+L129:     // 0xb67778: StoreField: r0->field_1f = r16
+L130:     //     0xb67778: stur            w16, [x0, #0x1f]
+L131:     // 0xb6777c: r16 = "[REDACTED_EMBEDDED_BACKUP_KEY]"
+L132:     //     0xb6777c: add             x16, PP, #0x20, lsl #12  ; [pp+0x20a38] "[REDACTED_EMBEDDED_BACKUP_KEY]"
+L133:     //     0xb67780: ldr             x16, [x16, #0xa38]
+L134:     // 0xb67784: StoreField: r0->field_23 = r16
+L135:     //     0xb67784: stur            w16, [x0, #0x23]
+L136:     // 0xb67788: r16 = <String, dynamic>
+L137:     //     0xb67788: ldr             x16, [PP, #0x2e48]  ; [pp+0x2e48] TypeArguments: <String, dynamic>
+L138:     // 0xb6778c: stp             x0, x16, [SP]
+L139:     // 0xb67790: r0 = Map._fromLiteral()
+L140:     //     0xb67790: bl              #0x6df014  ; [dart:core] Map::Map._fromLiteral
+L141:     // 0xb67794: r16 = Instance_MethodChannel
+L142:     //     0xb67794: add             x16, PP, #0x1c, lsl #12  ; [pp+0x1c468] Obj!MethodChannel@f98c21
+L143:     //     0xb67798: ldr             x16, [x16, #0x468]
+L144:     // 0xb6779c: stp             x16, NULL, [SP, #0x10]
+L145:     // 0xb677a0: r16 = "zip"
+L146:     //     0xb677a0: add             x16, PP, #0x1c, lsl #12  ; [pp+0x1c450] "zip"
+L147:     //     0xb677a4: ldr             x16, [x16, #0x450]
+L148:     // 0xb677a8: stp             x0, x16, [SP]
+L149:     // 0xb677ac: r4 = const [0x1, 0x3, 0x3, 0x3, null]
+L150:     //     0xb677ac: ldr             x4, [PP, #0x13f0]  ; [pp+0x13f0] List(5) [0x1, 0x3, 0x3, 0x3, Null]
+L151:     // 0xb677b0: r0 = invokeMethod()
+L152:     //     0xb677b0: bl              #0x1004e4c  ; [package:flutter/src/services/platform_channel.dart] MethodChannel::invokeMethod
+L153:     // 0xb677b4: mov             x1, x0
+L154:     // 0xb677b8: stur            x1, [fp, #-0x10]
+L155:     // 0xb677bc: r0 = Await()
+L156:     //     0xb677bc: bl              #0x6ff788  ; AwaitStub
+L157:     // 0xb677c0: r0 = ReturnAsync()
+L158:     //     0xb677c0: b               #0x719118  ; ReturnAsyncStub
+L159:     // 0xb677c4: r0 = StackOverflowSharedWithoutFPURegs()
+L160:     //     0xb677c4: bl              #0x117bda8  ; StackOverflowSharedWithoutFPURegsStub
+L161:     // 0xb677c8: b               #0xb67734
+L162:   }
+L163: }
+
+## Replacement restore encrypted archive callsite
+Source: asm/avaz_backup_restore/src/tasks/replace_backup_task.dart
+Original generated lines: 205-252
+
+L205:     // 0xbd0c34: str             x3, [fp, x17]
+L206:     // 0xbd0c38: sub             x2, x3, #4
+L207:     // 0xbd0c3c: lsl             x4, x2, #1
+L208:     // 0xbd0c40: r17 = -312
+L209:     //     0xbd0c40: mov             x17, #-0x138
+L210:     // 0xbd0c44: str             x4, [fp, x17]
+L211:     // 0xbd0c48: stp             x4, x0, [SP, #8]
+L212:     // 0xbd0c4c: r16 = ".avt"
+L213:     //     0xbd0c4c: add             x16, PP, #0x14, lsl #12  ; [pp+0x149f0] ".avt"
+L214:     //     0xbd0c50: ldr             x16, [x16, #0x9f0]
+L215:     // 0xbd0c54: str             x16, [SP]
+L216:     // 0xbd0c58: r0 = _substringMatches()
+L217:     //     0xbd0c58: bl              #0x6ee778  ; [dart:core] _StringBase::_substringMatches
+L218:     // 0xbd0c5c: tbz             w0, #4, #0xbd0c90
+L219:     // 0xbd0c60: r17 = -320
+L220:     //     0xbd0c60: mov             x17, #-0x140
+L221:     // 0xbd0c64: ldr             x0, [fp, x17]
+L222:     // 0xbd0c68: sub             x1, x0, #5
+L223:     // 0xbd0c6c: lsl             x0, x1, #1
+L224:     // 0xbd0c70: r17 = -296
+L225:     //     0xbd0c70: mov             x17, #-0x128
+L226:     // 0xbd0c74: ldr             x16, [fp, x17]
+L227:     // 0xbd0c78: stp             x0, x16, [SP, #8]
+L228:     // 0xbd0c7c: r16 = ".avrt"
+L229:     //     0xbd0c7c: add             x16, PP, #0x14, lsl #12  ; [pp+0x149f8] ".avrt"
+L230:     //     0xbd0c80: ldr             x16, [x16, #0x9f8]
+L231:     // 0xbd0c84: str             x16, [SP]
+L232:     // 0xbd0c88: r0 = _substringMatches()
+L233:     //     0xbd0c88: bl              #0x6ee778  ; [dart:core] _StringBase::_substringMatches
+L234:     // 0xbd0c8c: tbnz            w0, #4, #0xbd0cc0
+L235:     // 0xbd0c90: r17 = -328
+L236:     //     0xbd0c90: mov             x17, #-0x148
+L237:     // 0xbd0c94: ldr             x1, [fp, x17]
+L238:     // 0xbd0c98: r17 = -288
+L239:     //     0xbd0c98: mov             x17, #-0x120
+L240:     // 0xbd0c9c: ldr             x2, [fp, x17]
+L241:     // 0xbd0ca0: r3 = "[REDACTED_EMBEDDED_BACKUP_KEY]"
+L242:     //     0xbd0ca0: add             x3, PP, #0x20, lsl #12  ; [pp+0x20a38] "[REDACTED_EMBEDDED_BACKUP_KEY]"
+L243:     //     0xbd0ca4: ldr             x3, [x3, #0xa38]
+L244:     // 0xbd0ca8: r0 = unzip()
+L245:     //     0xbd0ca8: bl              #0xa89460  ; [package:flutter_zip_archive/flutter_zip_archive.dart] FlutterZipArchive::unzip
+L246:     // 0xbd0cac: mov             x1, x0
+L247:     // 0xbd0cb0: r17 = -264
+L248:     //     0xbd0cb0: mov             x17, #-0x108
+L249:     // 0xbd0cb4: str             x1, [fp, x17]
+L250:     // 0xbd0cb8: r0 = Await()
+L251:     //     0xbd0cb8: bl              #0x6ff788  ; AwaitStub
+L252:     // 0xbd0cbc: b               #0xbd0d1c
+
+## Append-folder restore callsite
+Source: asm/avaz_backup_restore/src/tasks/append_folder_backup_task.dart
+Original generated lines: 210-235
+
+L210:     // 0xbc63f0: str             x16, [SP]
+L211:     // 0xbc63f4: r0 = _substringMatches()
+L212:     //     0xbc63f4: bl              #0x6ee778  ; [dart:core] _StringBase::_substringMatches
+L213:     // 0xbc63f8: tbnz            w0, #4, #0xbc6428
+L214:     // 0xbc63fc: ldur            x0, [fp, #-0x10]
+L215:     // 0xbc6400: LoadField: r2 = r0->field_27
+L216:     //     0xbc6400: ldur            w2, [x0, #0x27]
+L217:     // 0xbc6404: DecompressPointer r2
+L218:     //     0xbc6404: add             x2, x2, HEAP, lsl #32
+L219:     // 0xbc6408: ldur            x1, [fp, #-0x20]
+L220:     // 0xbc640c: r3 = "[REDACTED_EMBEDDED_BACKUP_KEY]"
+L221:     //     0xbc640c: add             x3, PP, #0x20, lsl #12  ; [pp+0x20a38] "[REDACTED_EMBEDDED_BACKUP_KEY]"
+L222:     //     0xbc6410: ldr             x3, [x3, #0xa38]
+L223:     // 0xbc6414: r0 = unzip()
+L224:     //     0xbc6414: bl              #0xa89460  ; [package:flutter_zip_archive/flutter_zip_archive.dart] FlutterZipArchive::unzip
+L225:     // 0xbc6418: mov             x1, x0
+L226:     // 0xbc641c: stur            x1, [fp, #-0x20]
+L227:     // 0xbc6420: r0 = Await()
+L228:     //     0xbc6420: bl              #0x6ff788  ; AwaitStub
+L229:     // 0xbc6424: b               #0xbc642c
+L230:     // 0xbc6428: r0 = Null
+L231:     //     0xbc6428: mov             x0, NULL
+L232:     // 0xbc642c: cmp             w0, NULL
+L233:     // 0xbc6430: b.eq            #0xbc6890
+L234:     // 0xbc6434: r16 = "result"
+L235:     //     0xbc6434: add             x16, PP, #0x1c, lsl #12  ; [pp+0x1c410] "result"
+

@@ -1,0 +1,210 @@
+name: avaz-react-production
+x-hardening: &hardening
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: ["ALL"]
+  read_only: true
+  pids_limit: 256
+  logging:
+    driver: json-file
+    options: {max-size: "10m", max-file: "3"}
+x-api-environment: &api-environment
+  NODE_ENV: production
+  PORT: "3000"
+  APP_ORIGIN: https://${APP_HOST:?Set APP_HOST}
+  OIDC_ISSUER: https://${LOGIN_HOST:?Set LOGIN_HOST}/realms/avaz
+  OIDC_INTERNAL_URL: http://keycloak:8080/realms/avaz
+  OIDC_CLIENT_ID: avaz-bff
+  OIDC_CLIENT_SECRET_FILE: /run/secrets/oidc_client_secret
+  SESSION_ENCRYPTION_KEY_FILE: /run/secrets/session_encryption_key
+  DATABASE_URL_FILE: /run/secrets/app_database_url
+  MEDIA_DIR: /data/media
+  ALLOW_INSECURE_LOCAL: "false"
+x-keycloak-environment: &keycloak-environment
+  KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
+  KC_DB_SCHEMA: public
+  KC_HTTP_ENABLED: "true"
+  KC_HTTP_PORT: "8080"
+  KC_HOSTNAME: https://${LOGIN_HOST:?Set LOGIN_HOST}
+  KC_HOSTNAME_STRICT: "true"
+  KC_HTTP_MANAGEMENT_PORT: "9000"
+  KC_CACHE: local
+  KC_PROXY_HEADERS: xforwarded
+  KC_HTTP_POOL_MAX_THREADS: "50"
+  JAVA_OPTS_KC_HEAP: "-Xms128m -Xmx512m"
+  AVAZ_APP_ORIGIN: https://${APP_HOST:?Set APP_HOST}
+  AVAZ_RP_ID: ${LOGIN_HOST:?Set LOGIN_HOST}
+  AVAZ_REALM_SSL_REQUIRED: external
+  AVAZ_SMTP_HOST: ""
+  AVAZ_SMTP_FROM: ""
+  AVAZ_BACKCHANNEL_URL: http://api:3000/auth/backchannel-logout
+services:
+  secrets-init:
+    image: node:26.13.0-bookworm-slim@sha256:bc0a2afd3b74ce12222fc8bab99271e66257f021078f5f4a5d687a77d280c1d9
+    user: "0:0"
+    network_mode: none
+    read_only: true
+    cap_drop: ["ALL"]
+    cap_add: ["CHOWN", "DAC_OVERRIDE", "FOWNER"]
+    security_opt: ["no-new-privileges:true"]
+    command: ["node", "/tool/stage.mjs"]
+    environment:
+      AVAZ_PRODUCTION: "true"
+      APP_HOST: ${APP_HOST:?Set APP_HOST}
+      LOGIN_HOST: ${LOGIN_HOST:?Set LOGIN_HOST}
+      API_IMAGE: ${API_IMAGE:?Set tested API_IMAGE digest}
+      KEYCLOAK_IMAGE: ${KEYCLOAK_IMAGE:?Set tested KEYCLOAK_IMAGE digest}
+      EDGE_IMAGE: ${EDGE_IMAGE:?Set tested EDGE_IMAGE digest}
+    volumes:
+      - ${SECRETS_DIR:?Set absolute SECRETS_DIR with provisioned secrets}:/source:ro
+      - ./infra/secrets:/tool:ro
+      - postgres_secrets:/staged/postgres
+      - api_secrets:/staged/api
+      - migration_secrets:/staged/migration
+      - keycloak_secrets:/staged/keycloak
+      - identity_migration_secrets:/staged/identityMigration
+      - media:/media
+      - caddy_data:/caddy-data
+      - caddy_config:/caddy-config
+      - postgres_data:/postgres-data
+    restart: "no"
+  postgres:
+    <<: *hardening
+    image: postgres:18.6-bookworm@sha256:5c4783a8cc3f0074912164f94dfa1be4e043438f0f707cf968d7af9a0d31a2c8
+    user: "999:999"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256 --auth-local=trust"
+      PGDATA: /var/lib/postgresql/18/docker
+    command: ["postgres", "-c", "password_encryption=scram-sha-256", "-c", "log_statement=none", "-c", "log_min_error_statement=panic"]
+    volumes:
+      - postgres_data:/var/lib/postgresql
+      - postgres_secrets:/run/secrets:ro
+      - ./infra/postgres/10-databases.sh:/docker-entrypoint-initdb.d/10-databases.sh:ro
+    tmpfs: ["/tmp:uid=999,gid=999,mode=1770", "/var/run/postgresql:uid=999,gid=999,mode=0770"]
+    networks: [database]
+    depends_on:
+      secrets-init: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    mem_limit: 1g
+    cpus: 1.5
+    shm_size: 128mb
+    restart: unless-stopped
+  identity-migrate:
+    <<: *hardening
+    image: ${KEYCLOAK_IMAGE:?Set tested KEYCLOAK_IMAGE digest}
+    environment:
+      <<: *keycloak-environment
+      KC_DB_USERNAME: keycloak_migrator
+      AVAZ_MIGRATION_ONLY: "true"
+      AVAZ_BOOTSTRAP_LOCAL_ADMIN: "false"
+    volumes: ["identity_migration_secrets:/run/secrets:ro"]
+    tmpfs: ["/tmp:uid=1000,gid=1000", "/opt/keycloak/data:uid=1000,gid=1000"]
+    networks: [database, identity]
+    depends_on:
+      postgres: {condition: service_healthy}
+    mem_limit: 1g
+    restart: "no"
+  keycloak:
+    <<: *hardening
+    image: ${KEYCLOAK_IMAGE:?Set tested KEYCLOAK_IMAGE digest}
+    environment:
+      <<: *keycloak-environment
+      KC_DB_USERNAME: keycloak_app
+    volumes: ["keycloak_secrets:/run/secrets:ro"]
+    tmpfs: ["/tmp:uid=1000,gid=1000", "/opt/keycloak/data:uid=1000,gid=1000"]
+    networks: [database, identity]
+    depends_on:
+      identity-migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "/bin/bash", "/opt/avaz/health.sh"]
+      interval: 10s
+      timeout: 5s
+      start_period: 90s
+      retries: 12
+    mem_limit: 1g
+    cpus: 1.5
+    restart: unless-stopped
+  migrate:
+    <<: *hardening
+    image: ${API_IMAGE:?Set tested API_IMAGE digest}
+    command: ["node", "apps/api/dist/migrate.js"]
+    environment:
+      APP_ORIGIN: https://${APP_HOST:?Set APP_HOST}
+      ALLOW_INSECURE_LOCAL: "false"
+      MIGRATION_DATABASE_URL_FILE: /run/secrets/app_migration_url
+      NODE_ENV: production
+    volumes: ["migration_secrets:/run/secrets:ro"]
+    tmpfs: ["/tmp:uid=1000,gid=1000"]
+    networks: [database]
+    depends_on:
+      postgres: {condition: service_healthy}
+    mem_limit: 512m
+    restart: "no"
+  api:
+    <<: *hardening
+    image: ${API_IMAGE:?Set tested API_IMAGE digest}
+    environment: *api-environment
+    volumes:
+      - api_secrets:/run/secrets:ro
+      - type: volume
+        source: media
+        target: /data/media
+        volume: {nocopy: true}
+    tmpfs: ["/tmp:uid=1000,gid=1000"]
+    networks: [frontend, database, identity]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      keycloak: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    mem_limit: 1g
+    cpus: 1
+    restart: unless-stopped
+  edge:
+    <<: *hardening
+    image: ${EDGE_IMAGE:?Set tested EDGE_IMAGE digest}
+    environment:
+      APP_HOST: ${APP_HOST:?Set APP_HOST}
+      LOGIN_HOST: ${LOGIN_HOST:?Set LOGIN_HOST}
+      ACME_EMAIL: ${ACME_EMAIL:?Set ACME_EMAIL}
+    ports: ["80:8080", "443:8443"]
+    volumes:
+      - ./infra/edge/Caddyfile.production:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    tmpfs: ["/tmp:uid=1000,gid=1000"]
+    networks: [frontend, identity]
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8081/healthz"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+    mem_limit: 256m
+    cpus: 1
+    restart: unless-stopped
+networks:
+  frontend: {}
+  database: {internal: true}
+  identity: {internal: true}
+volumes:
+  postgres_data: {}
+  media: {}
+  caddy_data: {}
+  caddy_config: {}
+  postgres_secrets: {}
+  api_secrets: {}
+  migration_secrets: {}
+  keycloak_secrets: {}
+  identity_migration_secrets: {}
+

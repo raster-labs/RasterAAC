@@ -1,0 +1,42 @@
+# Local/private evidence and runtime state
+.local/
+private-extracted/
+private/
+data/raw/
+evidence/private/
+*.sqlite
+*.sqlite-*
+*.db
+*.avrt
+*.avz
+*.apk
+*.aab
+*.so
+*.mp3
+*.wav
+*.m4a
+.env
+.env.*
+!.env.example
+# Build/test artifacts, when implementation begins
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+.tmp/
+.DS_Store
+__pycache__/
+*.pyc
+
+# Private service keys and operational artifacts
+secrets/
+*.key
+*.p12
+*.pfx
+*.dump
+*.backup
+
+# This directory contains source code, not secret values.
+!infra/secrets/
+!infra/secrets/*.mjs

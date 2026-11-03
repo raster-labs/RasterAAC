@@ -1,0 +1,54 @@
+{
+  "application": "React web application",
+  "language": "TypeScript",
+  "buildTool": "Vite",
+  "rendering": "Client SPA with precached PWA shell and offline local communication",
+  "styling": "Shared CSS and design tokens; coordinate-based communication targets",
+  "state": "Explicit domain events with independent composition/navigation/playback state; storage behind repository interfaces",
+  "persistence": "Native IndexedDB with atomic profiles, media and two prior snapshots",
+  "workers": [
+    "Bounded SQLite import in a module worker"
+  ],
+  "testingPlanned": [
+    "Node test runner with tsx",
+    "Real PostgreSQL integration",
+    "Playwright Chromium desktop/tablet viewports",
+    "Real Keycloak with virtual WebAuthn",
+    "Physical keyboard/touch/audio/passkeys pending"
+  ],
+  "backend": {
+    "runtime": "Node.js 26 Active LTS",
+    "language": "TypeScript",
+    "framework": "Fastify 5 implemented and locally tested",
+    "shape": "Modular API plus confidential BFF; separate worker only for isolated background workloads",
+    "sessions": "Opaque browser session cookie; sessions and encrypted provider tokens managed server-side",
+    "database": "PostgreSQL 18.6, digest-pinned",
+    "identity": "Keycloak 26.8.1, digest-pinned; real local virtual-WebAuthn flow tested",
+    "authorization": "Server-enforced roles plus current profile ownership/membership and object/action checks"
+  },
+  "versions": "Pinned package-lock.json and infra/image-lock.json. Production promotion/patch review remains required.",
+  "observedToolchain": {
+    "node": "26.13.0",
+    "npm": "11.20.0",
+    "codex": "0.166.0",
+    "dockerServer": "29.5.2",
+    "dockerCompose": "5.3.1",
+    "note": "Verified local environment; no claim of production qualification."
+  },
+  "noApplicationScaffold": false,
+  "deployment": {
+    "target": "Docker containers",
+    "orchestrationBaseline": "Docker Compose for defined single-host environments; production HA topology remains an infrastructure decision",
+    "services": [
+      "edge",
+      "api",
+      "identity",
+      "postgres",
+      "optional-worker"
+    ],
+    "media": "Private durable storage behind an adapter; provider/volume choice to be qualified",
+    "runtimeSecrets": "Mounted secrets or a secret manager; no build-time credentials"
+  },
+  "securityBaseline": "ASVS5.0 Level2-oriented scoped verification, with higher assurance for identity/admin/key operations; not a compliance claim",
+  "reverseEngineeringBoundary": "Delivered browser code, assets and customer-controlled containers cannot be made impossible to inspect; no client secret or client-only authorization."
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Avaz Secure Backend"
+  short_description: "Build scoped Node APIs with server authorization"
+  default_prompt: "Use $avaz-secure-backend for the authorized Avaz task in this workspace."

@@ -1,0 +1,495 @@
+{
+  "databaseSha256": "d3218fdf2cf291acb6a5e29d73d7891f200f87190729c413f003d9f525cb803d",
+  "userVersion": 3,
+  "integrityCheck": [
+    "ok"
+  ],
+  "tableCounts": {
+    "ZAUDIODATA": 0,
+    "ZFROZENPAGESET": 0,
+    "ZHISTORYDATA": 0,
+    "ZIMAGEDATA": 0,
+    "ZMORPHDATA": 0,
+    "ZMORPHEXCEPTIONDATA": 0,
+    "ZPAGESET": 62504,
+    "ZPAGESETOVERRIDES": 0,
+    "ZPICMODEDICT": 0,
+    "ZPICTURE": 4502,
+    "ZPREDICTIONDICT": 0,
+    "ZPRONOUNCIATIONDATA": 0,
+    "ZQUICKACCESSCONTENT": 28,
+    "ZQUICKACCESSDATA": 0,
+    "ZQUICKACCESSFOLDERS": 5,
+    "ZROOTPAGE": 12,
+    "ZSETTINGSDATA": 0,
+    "ZUSERHISTORY": 10,
+    "ZWORDDATA": 0,
+    "Z_METADATA": 1,
+    "Z_PRIMARYKEY": 10,
+    "android_metadata": 1
+  },
+  "schema": {
+    "tables": 22,
+    "indexes": 11,
+    "declaredForeignKeys": 0
+  },
+  "identity": {
+    "pagesetDistinctIds": 62504,
+    "pictureDistinctIds": 4502,
+    "pictureRefsMatchZID": 62492,
+    "nonrootCount": 62492,
+    "pictureRefsMatchZ_PK": 0,
+    "parentRefsResolveZID": 62492
+  },
+  "hierarchy": {
+    "artificialRootCount": 12,
+    "rootParentSentinel": -1,
+    "rootNodes": [
+      {
+        "id": 10001,
+        "gridSize": 1
+      },
+      {
+        "id": 10002,
+        "gridSize": 2
+      },
+      {
+        "id": 10003,
+        "gridSize": 3
+      },
+      {
+        "id": 10004,
+        "gridSize": 4
+      },
+      {
+        "id": 10005,
+        "gridSize": 8
+      },
+      {
+        "id": 10006,
+        "gridSize": 15
+      },
+      {
+        "id": 10007,
+        "gridSize": 24
+      },
+      {
+        "id": 10008,
+        "gridSize": 40
+      },
+      {
+        "id": 10009,
+        "gridSize": 60
+      },
+      {
+        "id": 10010,
+        "gridSize": 77
+      },
+      {
+        "id": 10011,
+        "gridSize": 96
+      },
+      {
+        "id": 10012,
+        "gridSize": 117
+      }
+    ],
+    "parentCycles": 0,
+    "unresolvedParentChains": 0,
+    "maxParentDepth": 7,
+    "combinedChildAndPointerBackEdges": 0
+  },
+  "types": {
+    "pageset": {
+      "D": 6342,
+      "T": 56162
+    },
+    "picture": {
+      "D": 343,
+      "T": 4159
+    },
+    "wordRowsWithChildren": 0
+  },
+  "links": {
+    "pointerCount": 66,
+    "resolvedByZID": 66,
+    "sameLanguageAndGrid": 66,
+    "samePictureId": 66,
+    "sourceFoldersWithoutChildren": 66,
+    "targetFoldersWithChildren": 66,
+    "pointerChains": 0
+  },
+  "gridVariants": [
+    {
+      "gridSize": 1,
+      "placementCount": 5202,
+      "minColumn": 0,
+      "maxColumn": 0,
+      "minRow": 0,
+      "maxRow": 96,
+      "observedContentColumns": 1
+    },
+    {
+      "gridSize": 2,
+      "placementCount": 5202,
+      "minColumn": 0,
+      "maxColumn": 1,
+      "minRow": 0,
+      "maxRow": 48,
+      "observedContentColumns": 2
+    },
+    {
+      "gridSize": 3,
+      "placementCount": 5202,
+      "minColumn": 0,
+      "maxColumn": 2,
+      "minRow": 0,
+      "maxRow": 32,
+      "observedContentColumns": 3
+    },
+    {
+      "gridSize": 4,
+      "placementCount": 5202,
+      "minColumn": 0,
+      "maxColumn": 1,
+      "minRow": 0,
+      "maxRow": 48,
+      "observedContentColumns": 2
+    },
+    {
+      "gridSize": 8,
+      "placementCount": 5202,
+      "minColumn": 0,
+      "maxColumn": 3,
+      "minRow": 0,
+      "maxRow": 24,
+      "observedContentColumns": 4
+    },
+    {
+      "gridSize": 15,
+      "placementCount": 5202,
+      "minColumn": 0,
+      "maxColumn": 4,
+      "minRow": 0,
+      "maxRow": 19,
+      "observedContentColumns": 5
+    },
+    {
+      "gridSize": 24,
+      "placementCount": 5207,
+      "minColumn": 0,
+      "maxColumn": 5,
+      "minRow": 0,
+      "maxRow": 16,
+      "observedContentColumns": 6
+    },
+    {
+      "gridSize": 40,
+      "placementCount": 5217,
+      "minColumn": 0,
+      "maxColumn": 7,
+      "minRow": 0,
+      "maxRow": 12,
+      "observedContentColumns": 8
+    },
+    {
+      "gridSize": 60,
+      "placementCount": 5217,
+      "minColumn": 0,
+      "maxColumn": 9,
+      "minRow": 0,
+      "maxRow": 12,
+      "observedContentColumns": 10
+    },
+    {
+      "gridSize": 77,
+      "placementCount": 5217,
+      "minColumn": 0,
+      "maxColumn": 10,
+      "minRow": 0,
+      "maxRow": 12,
+      "observedContentColumns": 11
+    },
+    {
+      "gridSize": 96,
+      "placementCount": 5217,
+      "minColumn": 0,
+      "maxColumn": 11,
+      "minRow": 0,
+      "maxRow": 12,
+      "observedContentColumns": 12
+    },
+    {
+      "gridSize": 117,
+      "placementCount": 5217,
+      "minColumn": 0,
+      "maxColumn": 12,
+      "minRow": 0,
+      "maxRow": 12,
+      "observedContentColumns": 13
+    }
+  ],
+  "layoutIdentity": {
+    "distinctLevelIds": 5217,
+    "variantCountDistribution": {
+      "12": 5202,
+      "6": 5,
+      "5": 10
+    },
+    "duplicateLevelAndGridPairs": 0,
+    "levelsWithVaryingPictureId": 168,
+    "duplicateSiblingCellGroups": 0
+  },
+  "actionData": {
+    "actionTypeCounts": [
+      {
+        "value": null,
+        "count": 36928
+      },
+      {
+        "value": "",
+        "count": 24988
+      },
+      {
+        "value": "none",
+        "count": 588
+      }
+    ],
+    "nonemptyActionDataRows": 0
+  },
+  "extraProperties": {
+    "nonemptyRows": 35632,
+    "jsonContainer": "array of objects",
+    "arrayLengthDistribution": {
+      "1": 35632
+    },
+    "keyCounts": {
+      "scrollType": 6318,
+      "audioData": 33656,
+      "imageData": 431
+    },
+    "valueTypes": {
+      "scrollType": {
+        "str": 6318
+      },
+      "audioData": {
+        "str": 33656
+      },
+      "imageData": {
+        "str": 431
+      }
+    },
+    "scrollTypeCounts": {
+      "vertical": 6318
+    },
+    "audioDataSuffixCounts": {
+      "[no-extension]": 2456,
+      ".mp3": 31200
+    }
+  },
+  "placementOverrides": {
+    "nonemptyTagNames": 62504,
+    "tagNamesDifferFromPicture": 3900
+  },
+  "audioAssets": {
+    "distinctAudioData": 2786,
+    "distinctMp3References": 2600,
+    "mp3PlacementCount": 31200,
+    "distinctNonMp3Strings": 186,
+    "nonMp3PlacementCount": 2456,
+    "archiveAudioFileCount": 1,
+    "distinctMp3BasenamesMatchingArchive": 0,
+    "bundledApkMp3FileCount": 9,
+    "distinctMp3BasenamesMatchingBundledApk": 0,
+    "qualification": "Comparisons cover the copied backup and supplied base-APK assets, not all installed tablet resources."
+  },
+  "paletteKeys": {
+    "ZPAGESET": [
+      {
+        "key": null,
+        "count": 312
+      },
+      {
+        "key": "",
+        "count": 33426
+      },
+      {
+        "key": "None",
+        "count": 12
+      },
+      {
+        "key": "adjective",
+        "count": 3778
+      },
+      {
+        "key": "noun",
+        "count": 10728
+      },
+      {
+        "key": "people",
+        "count": 1572
+      },
+      {
+        "key": "phrases",
+        "count": 3348
+      },
+      {
+        "key": "place",
+        "count": 1596
+      },
+      {
+        "key": "questions and time",
+        "count": 2681
+      },
+      {
+        "key": "short words",
+        "count": 951
+      },
+      {
+        "key": "thing",
+        "count": 1308
+      },
+      {
+        "key": "verb",
+        "count": 2792
+      }
+    ],
+    "ZPICTURE": [
+      {
+        "key": "",
+        "count": 2256
+      },
+      {
+        "key": "None",
+        "count": 1
+      },
+      {
+        "key": "adjective",
+        "count": 257
+      },
+      {
+        "key": "noun",
+        "count": 988
+      },
+      {
+        "key": "people",
+        "count": 115
+      },
+      {
+        "key": "phrases",
+        "count": 311
+      },
+      {
+        "key": "place",
+        "count": 118
+      },
+      {
+        "key": "questions and time",
+        "count": 200
+      },
+      {
+        "key": "short words",
+        "count": 65
+      },
+      {
+        "key": "thing",
+        "count": 7
+      },
+      {
+        "key": "verb",
+        "count": 183
+      },
+      {
+        "key": "verb1",
+        "count": 1
+      }
+    ]
+  },
+  "sourceTemplateDelta": {
+    "additionalTables": [
+      "android_metadata"
+    ],
+    "columnChanges": [],
+    "additionalIndexes": [
+      "PGID_INDEX",
+      "PGPARENTID_INDEX",
+      "PICID_INDEX",
+      "PICTAGNAME_POS_TYPE_INDEX"
+    ]
+  },
+  "defaultUiExamples": {
+    "HOME": {
+      "ZID": 46500,
+      "ZLEVEL_ID": 10001,
+      "ZPARENT_ID": 10008,
+      "ZGRID_SIZE": 40,
+      "ZPICTURE_ID": 505629,
+      "ZTYPE": "D",
+      "ZROW_INDEX": 0,
+      "ZCOLUMN_INDEX": 0,
+      "ZPOINTER": null,
+      "childCount": 40
+    },
+    "DRESS_FOLDER": {
+      "ZID": 47399,
+      "ZLEVEL_ID": 10900,
+      "ZPARENT_ID": 46500,
+      "ZGRID_SIZE": 40,
+      "ZPICTURE_ID": 500008,
+      "ZTYPE": "D",
+      "ZROW_INDEX": 4,
+      "ZCOLUMN_INDEX": 4,
+      "ZPOINTER": null,
+      "childCount": 15
+    },
+    "COLORS_LINK_IN_DRESS": {
+      "ZID": 47534,
+      "ZLEVEL_ID": 11035,
+      "ZPARENT_ID": 47399,
+      "ZGRID_SIZE": 40,
+      "ZPICTURE_ID": 500056,
+      "ZTYPE": "D",
+      "ZROW_INDEX": 1,
+      "ZCOLUMN_INDEX": 6,
+      "ZPOINTER": 46845,
+      "childCount": 0
+    },
+    "COLORS_TARGET": {
+      "ZID": 46845,
+      "ZLEVEL_ID": 10346,
+      "ZPARENT_ID": 46829,
+      "ZGRID_SIZE": 40,
+      "ZPICTURE_ID": 500056,
+      "ZTYPE": "D",
+      "ZROW_INDEX": 0,
+      "ZCOLUMN_INDEX": 7,
+      "ZPOINTER": null,
+      "childCount": 15
+    },
+    "FEEL_FOLDER": {
+      "ZID": 47239,
+      "ZLEVEL_ID": 10740,
+      "ZPARENT_ID": 46500,
+      "ZGRID_SIZE": 40,
+      "ZPICTURE_ID": 500006,
+      "ZTYPE": "D",
+      "ZROW_INDEX": 3,
+      "ZCOLUMN_INDEX": 6,
+      "ZPOINTER": null,
+      "childCount": 40
+    },
+    "HAPPY_WORD": {
+      "ZID": 47276,
+      "ZLEVEL_ID": 10777,
+      "ZPARENT_ID": 47239,
+      "ZGRID_SIZE": 40,
+      "ZPICTURE_ID": 500134,
+      "ZTYPE": "T",
+      "ZROW_INDEX": 0,
+      "ZCOLUMN_INDEX": 3,
+      "ZPOINTER": null,
+      "childCount": 0
+    }
+  },
+  "privacy": "Aggregate counts, schema, and fixed built-in navigation examples only. No user history, saved phrases, custom labels, media names, key material or raw personal records exported."
+}

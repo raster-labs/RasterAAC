@@ -1,0 +1,52 @@
+{
+  "sourceFieldCoverage": {
+    "input": 41,
+    "mapped": 41,
+    "unmapped": []
+  },
+  "nestedFavoritesParsed": true,
+  "referenceChecks": [
+    {
+      "setting": "root_identifier",
+      "value": 46500,
+      "join": "ZPAGESET.ZID",
+      "matches": [
+        {
+          "ZID": 46500,
+          "ZGRID_SIZE": 40,
+          "ZTYPE": "D",
+          "ZPARENT_ID": 10008,
+          "ZPOINTER": null
+        }
+      ]
+    },
+    {
+      "setting": "favourites_folder_data.folderId",
+      "value": 48827,
+      "join": "ZPAGESET.ZID",
+      "matches": [
+        {
+          "ZID": 48827,
+          "ZGRID_SIZE": 40,
+          "ZTYPE": "D",
+          "ZPARENT_ID": 46500,
+          "ZPOINTER": null
+        }
+      ]
+    }
+  ],
+  "schemaValidation": "Python type check against observed schema passed; all41keys mapped",
+  "defaultValuesInSchema": false,
+  "sourceUnchanged": true,
+  "aotEnumMappingsConfirmed": [
+    "navbar_position",
+    "caption_position",
+    "caption_size",
+    "color_coding",
+    "tts_what_to_speak",
+    "zoom_speed",
+    "keyboard_zoom_speed"
+  ],
+  "aotAdditionalPreferencesRecovered": 15,
+  "settingsSourceSha256Unchanged": true
+}

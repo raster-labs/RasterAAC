@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-03",
+  "result": "passed",
+  "scope": "API synthetic security tests plus actual isolated PostgreSQL integration",
+  "tests": 9,
+  "passed": 9,
+  "failed": 0,
+  "skipped": 0,
+  "runtime": "Docker node:26.13.0-bookworm-slim",
+  "database": "Isolated avaz_test PostgreSQL 18 with separate migration/runtime roles",
+  "sourceSha256": "c1ebd9025d17448e1d9505903dcf16b3febbb4186b5984a10a500bee581b044d",
+  "sourceFiles": 19,
+  "checks": [
+    "AES-GCM ciphertext/key/session-binding tampering",
+    "PKCE RFC7636 vector",
+    "Signed ID token issuer/audience/nonce/expiry",
+    "Opaque cookie session hashing; one-use callback state and browser binding",
+    "CSRF origin/token denial",
+    "Current profile authorization and cross-profile denial",
+    "Snapshot optimistic revision conflict, retry idempotency and concurrent transfer bound",
+    "Private media authorization, integrity and backup retention",
+    "Refresh-token rotation and invalid-grant invalidation",
+    "Signed backchannel logout, replay handling and isolated subject revocation",
+    "Fresh-authentication step-up gate",
+    "Redacted audit metadata",
+    "Revocation lock-wait race denies stale membership",
+    "Communicator snapshot excludes normalized/native history",
+    "Account-disable lock-wait race rejects profile creation",
+    "Runtime database role cannot delete audit records"
+  ],
+  "limitations": [
+    "Unit/integration OIDC provider is a local signed fixture; separate platform browser evidence verifies actual Keycloak with a virtual authenticator, not production recovery or physical devices",
+    "Physical passkey browser/device flows remain unqualified",
+    "No private user database, recordings or real identities uploaded",
+    "Media validation checks container headers/dimensions, not complete codec decoding",
+    "Distributed rate limits, retention/reconciliation and production restore remain operational gates"
+  ],
+  "sourceFingerprintMethod": "SHA-256 of sorted package-relative path + NUL + contents + NUL for src/*.ts, test/*.ts, migrations/*.sql, package.json and tsconfig.json",
+  "testedAt": "2026-11-03T15:39:08.530Z",
+  "evidenceFile": ".local/api-postgres-tests.txt"
+}

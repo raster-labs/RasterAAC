@@ -1,0 +1,15 @@
+Targeted static snapshot dispatch-table audit. No Android process was attached or executed.
+Blutter baseline commit: 4a60ac648bf448c5a7596437243bcd0b9376fdf0
+Dart 3.11.1 Android ARM64, compressed pointers.
+The task-local analyzer was instrumented after LoadInfo/finalizeFunctionsInfo.
+For Dart one-byte/two-byte String class IDs 94/95, read:
+  isolateGroup->dispatch_table()->ArrayOrigin()[cid + offset]
+Then subtracted loaded ELF base and resolved the function symbol or containing function.
+Dart ARM64 DispatchTable::kOriginElement is 4096.
+This resolves the methods used by AssetPathUtils::isAudioData and isUserGeneratedAsset.
+Only method names/addresses were emitted; no object contents were emitted.
+
+AVAZ_TASK_GDT cid=94 offset=-4092 target=11781c8 function=[dart:core] _OneByteString::contains
+AVAZ_TASK_GDT cid=94 offset=-4096 target=11788f8 function=[dart:core] _OneByteString::toLowerCase
+AVAZ_TASK_GDT cid=95 offset=-4092 target=117812c function=[dart:core] _StringBase::contains
+AVAZ_TASK_GDT cid=95 offset=-4096 target=1178874 function=[dart:core] _StringBase::toLowerCase

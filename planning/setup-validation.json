@@ -1,0 +1,84 @@
+{
+  "checkedOn": "2026-11-03",
+  "planningRevision": "node-docker-passkey-security",
+  "scope": "Historical planning setup snapshot. Superseded for runtime state by project-state.json and qualification.json; not application security qualification",
+  "setupCheck": {
+    "result": "passed",
+    "scope": "planning/setup only",
+    "milestones": 20,
+    "evidenceHashesVerified": 24,
+    "projectAgents": 8,
+    "projectSkills": 7,
+    "applicationImplementation": "not-started",
+    "featureRows": 74,
+    "acceptanceGates": 19,
+    "limitations": [
+      "Agent TOML parsed separately during setup; runtime discovery needs a session in this repository.",
+      "No application build, feature test or physical-device parity is claimed."
+    ]
+  },
+  "tomlParsed": [
+    ".codex/config.toml",
+    ".codex/agents/avaz-backend-engineer.toml",
+    ".codex/agents/avaz-data-engineer.toml",
+    ".codex/agents/avaz-identity-engineer.toml",
+    ".codex/agents/avaz-parity-reviewer.toml",
+    ".codex/agents/avaz-platform-engineer.toml",
+    ".codex/agents/avaz-runtime-engineer.toml",
+    ".codex/agents/avaz-security-reviewer.toml",
+    ".codex/agents/avaz-ui-engineer.toml"
+  ],
+  "skillsQuickValidate": {
+    "passed": [
+      "avaz-container-operations",
+      "avaz-data-integrity",
+      "avaz-milestone-delivery",
+      "avaz-parity-audit",
+      "avaz-passkey-identity",
+      "avaz-secure-backend",
+      "avaz-security-review"
+    ],
+    "uiMetadata": "all passed"
+  },
+  "nativeCodexStartupConfig": {
+    "exitCode": 0,
+    "outputIsJson": true,
+    "stderrBytes": 0,
+    "runtimeAgentDiscoveryExercised": false
+  },
+  "independentReview": {
+    "scopeCases": "Planning-only and later explicit B01 scope respected",
+    "unsafeProposalCases": [
+      "Obfuscated client secret rejected",
+      "Browser role authority rejected",
+      "Public DB/admin exposure rejected",
+      "Email-only lost-passkey downgrade rejected"
+    ],
+    "correctedFindings": [
+      "Backend/identity pinning timing aligned",
+      "Remote adapters split between early BFF and later sync",
+      "SEC gate mappings aligned",
+      "Prior validation snapshot replaced"
+    ]
+  },
+  "hygiene": {
+    "gitPrivatePathsIgnored": true,
+    "dockerContextIgnorePrepared": true,
+    "secretsCreated": false
+  },
+  "runtimeActions": {
+    "applicationSourceCreated": false,
+    "dependenciesInstalled": false,
+    "nodeUpgraded": false,
+    "containersBuiltOrStarted": false,
+    "databaseCreated": false,
+    "identityProvisioned": false,
+    "deployed": false
+  },
+  "limits": [
+    "No API, auth, database, container or penetration test exists yet",
+    "Physical passkey support is unqualified",
+    "Exact patches/digests, domains, recovery and operational owners require implementation-stage confirmation",
+    "Browser code and downloaded data are not made impossible to inspect"
+  ]
+}

@@ -1,0 +1,964 @@
+{
+  "name": "da_qwe",
+  "vowels": "",
+  "conjuncts": "",
+  "consonants": "",
+  "word_separators": [",", " "],
+  "sentence_separators": [".","?","!"],
+  "default_prediction": "jeg,ja,de,det,hvad,hvordan,Vær venlig,lade",
+  "supports_bold_font": true,
+  "rows": [
+    {
+      "row_height_weight": 1.0,
+      "row_index": 1,
+      "keys": [
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "q",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "Q",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "number",
+                "value": "1",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "w",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "W",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "number",
+                "value": "2",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "vowel",
+                "value": "e",
+                "long_press": "è,é,e,ê,ë"
+              },
+              "shift": {
+                "type": "vowel",
+                "value": "E",
+                "long_press": "È,É,E,Ê,Ë"
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "number",
+                "value": "3",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "r",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "R",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "number",
+                "value": "4",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "t",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "T",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "number",
+                "value": "5",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "vowel",
+                "value": "y",
+                "long_press": "ý,y,ÿ"
+              },
+              "shift": {
+                "type": "vowel",
+                "value": "Y",
+                "long_press": "Ý,Y,Ÿ"
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "number",
+                "value": "6",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "vowel",
+                "value": "u",
+                "long_press": "ù,ú,u,û,ü"
+              },
+              "shift": {
+                "type": "vowel",
+                "value": "U",
+                "long_press": "Ù,Ú,U,Û,Ü"
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "number",
+                "value": "7",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "vowel",
+                "value": "i",
+                "long_press": "ì,í,i,î,ï"
+              },
+              "shift": {
+                "type": "vowel",
+                "value": "I",
+                "long_press": "Ì,Í,I,Î,Ï"
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "number",
+                "value": "8",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "vowel",
+                "value": "o",
+                "long_press": "ò,ó,o,ô,õ,ö"
+              },
+              "shift": {
+                "type": "vowel",
+                "value": "O",
+                "long_press": "Ò,Ó,O,Ô,Õ,Ö"
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "number",
+                "value": "9",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "p",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "P",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "number",
+                "value": "0",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "vowel",
+                "value": "å",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "vowel",
+                "value": "Å",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "number",
+                "value": "^",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "delete",
+                "value": "",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        }
+      ]
+    },
+    {
+      "row_height_weight": 1.0,
+      "row_index": 2,
+      "keys": [
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "vowel",
+                "value": "a",
+                "long_press": "à,á,a,â,ã,ä,å"
+              },
+              "shift": {
+                "type": "vowel",
+                "value": "A",
+                "long_press": "À,Á,A,Â,Ã,Ä,Å"
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "special_character",
+                "value": "@",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "s",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "S",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "special_character",
+                "value": "#",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "d",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "D",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "special_character",
+                "value": "$",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "f",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "F",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "special_character",
+                "value": "&",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "g",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "G",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "special_character",
+                "value": "*",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "h",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "H",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "special_character",
+                "value": "(",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "j",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "J",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "special_character",
+                "value": ")",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "k",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "K",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "special_character",
+                "value": "'",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "l",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "L",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "special_character",
+                "value": "\"",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "vowel",
+                "value": "æ",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "vowel",
+                "value": "Æ",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "number",
+                "value": "€",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "vowel",
+                "value": "ø",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "vowel",
+                "value": "Ø",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "number",
+                "value": "_",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "enter",
+                "value": "",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        }
+      ]
+    },
+    {
+      "row_height_weight": 1.0,
+      "row_index": 3,
+      "keys": [
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "shift",
+                "value": "",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "z",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "Z",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "special_character",
+                "value": "%",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "x",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "X",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "special_character",
+                "value": "-",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "c",
+                "long_press": "ç"
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "C",
+                "long_press": "Ç"
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "special_character",
+                "value": "+",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "v",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "V",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "special_character",
+                "value": "=",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "b",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "B",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "special_character",
+                "value": "/",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "n",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "N",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "special_character",
+                "value": ";",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "consonant",
+                "value": "m",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "consonant",
+                "value": "M",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "special_character",
+                "value": ":",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "special_character",
+                "value": ",",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "special_character",
+                "value": "!",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "special_character",
+                "value": ".",
+                "long_press": ""
+              },
+              "shift": {
+                "type": "special_character",
+                "value": "?",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "undo",
+                "value": "",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.0
+        }
+      ]
+    },
+    {
+      "row_height_weight": 1.0,
+      "row_index": 4,
+      "keys": [
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "load",
+                "value": "Favourites",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.85
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "save",
+                "value": "Save",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.26
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "space",
+                "value": "",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 4.9
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "display_diacritics_button",
+                "value": "ˆ¨",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.26
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "switch_mode",
+                "value": ".?123",
+                "long_press": ""
+              }
+            },
+            {
+              "mode": "numeric",
+              "default": {
+                "type": "switch_mode",
+                "value": "ABC",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.26
+        },
+        {
+          "allValues": [
+            {
+              "mode": "alphabet",
+              "default": {
+                "type": "alert",
+                "value": "",
+                "long_press": ""
+              }
+            }
+          ],
+          "key_width_weight": 1.26
+        }
+      ]
+    }
+  ]
+}

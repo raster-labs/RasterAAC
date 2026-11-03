@@ -1,0 +1,4 @@
+interface:
+  display_name: "Avaz Security Review"
+  short_description: "Audit web identity and deployment boundaries"
+  default_prompt: "Use $avaz-security-review for the authorized Avaz task in this workspace."

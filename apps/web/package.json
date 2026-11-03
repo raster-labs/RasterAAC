@@ -1,0 +1,27 @@
+{
+  "name": "@avaz/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --import tsx --test src/runtime/*.test.ts src/data/*.test.ts"
+  },
+  "dependencies": {
+    "@avaz/domain": "*",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "lucide-react": "1.67.0",
+    "sql.js": "1.15.2"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@types/sql.js": "1.4.11",
+    "@vitejs/plugin-react": "6.2.1",
+    "vite": "8.3.5"
+  }
+}

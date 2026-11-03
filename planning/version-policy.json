@@ -1,0 +1,36 @@
+{
+  "reviewedOn": "2026-11-03",
+  "node": {
+    "targetMajor": 26,
+    "status": "Active LTS",
+    "plannedEndOfLife": "2029-04-30",
+    "setupNvmPin": "26.13.0",
+    "source": "https://github.com/nodejs/Release",
+    "releaseSource": "https://github.com/nodejs/node/releases",
+    "reverifyBeforeImplementation": true
+  },
+  "postgresql": {
+    "targetMajor": 18,
+    "supportEnd": "2030-11-14",
+    "policy": "Five years per upstream major, not a separate LTS product label",
+    "source": "https://www.postgresql.org/support/versioning/",
+    "pin": "Latest maintained compatible minor and immutable image digest at B01",
+    "keycloakCompatibilitySource": "https://www.keycloak.org/server/db"
+  },
+  "fastify": {
+    "major": 5,
+    "source": "https://fastify.dev/docs/latest/Reference/LTS/",
+    "gate": "Test Node26 and each plugin before acceptance; supported-LTS policy is not measured compatibility"
+  },
+  "keycloak": {
+    "version": "Maintained stable release selected, compatibility-tested and digest-pinned at B01; identity flows configured and qualified at B02",
+    "sources": [
+      "https://www.keycloak.org/server/features",
+      "https://www.keycloak.org/server/containers",
+      "https://www.keycloak.org/server/db"
+    ],
+    "automaticMajorUpgrade": false
+  },
+  "productionPinning": "No floating latest tags. Review signatures/provenance, architecture, vulnerabilities and DB migrations before digest updates. Security patches have an owner and a tested rollback/restore path.",
+  "localRuntimeUpgraded": false
+}
