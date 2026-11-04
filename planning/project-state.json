@@ -33,11 +33,12 @@
   "productName": "PIXIE",
   "productTagline": "Speech & Communication",
   "ipAccessDeployed": true,
-  "ipAccessUrl": "https://172.17.0.229:9443/",
-  "deviceSetupUrl": "http://172.17.0.229:9089/",
+  "ipAccessUrl": "https://172.17.2.146:9443/",
+  "deviceSetupUrl": "http://172.17.2.146:9089/",
   "currentDeployment": "Mac LAN, HTTPS IP-only, browser-local AAC",
   "passkeysDeferred": true,
   "ipAccessEvidence": "planning/ip-access.json",
   "deploymentStage": "LAN testing; client certificate warnings accepted by user for this phase",
-  "clientCertificateTrustQualified": false
+  "clientCertificateTrustQualified": false,
+  "ipAddressChangeEvidence": "planning/ip-address-change.json"
 }
