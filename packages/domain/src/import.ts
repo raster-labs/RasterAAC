@@ -24,7 +24,7 @@ export interface ImportOptions { id?: string; name?: string; sourceName?: string
 export function importAvazTables(tables: RawTables, settingsInput: RawRow = {}, options: ImportOptions = {}): Board {
   const settings = parseSettings(settingsInput);
   const rows = tables.ZPAGESET; const pictureRows = tables.ZPICTURE;
-  if (!rows?.length || !pictureRows) throw new DataValidationError('This file does not contain a populated Avaz page-set vocabulary (ZPAGESET/ZPICTURE). Legacy-only databases are preserved but cannot yet be activated.');
+  if (!rows?.length || !pictureRows) throw new DataValidationError('This file does not contain a populated Android AAC page-set vocabulary (ZPAGESET/ZPICTURE). Legacy-only databases are preserved but cannot yet be activated.');
   if (rows.length > 250_000 || pictureRows.length > 100_000) throw new DataValidationError('Vocabulary exceeds import limits');
   const now = options.now ?? new Date().toISOString();
   const diagnostics: ImportDiagnostic[] = [];

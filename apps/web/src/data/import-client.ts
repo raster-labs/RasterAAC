@@ -5,7 +5,7 @@ export async function importSQLite(file: File, settings: RawRow | string = {}, o
   if (file.size > MAX_SQLITE_BYTES) throw new DataValidationError('SQLite file exceeds 64 MiB.');
   const parsedSettings = parseSettings(settings);
   const bytes = await file.arrayBuffer();
-  if (new TextDecoder().decode(bytes.slice(0, 16)) !== 'SQLite format 3\0') throw new DataValidationError('Choose a decoded SQLite database. Encrypted Avaz archives must be decoded locally first.');
+  if (new TextDecoder().decode(bytes.slice(0, 16)) !== 'SQLite format 3\0') throw new DataValidationError('Choose a decoded SQLite database, or use the Android AAC backup importer for an encrypted archive.');
   if (options.signal?.aborted) throw new DOMException('Import canceled', 'AbortError');
   const worker = new Worker(new URL('./sqlite-import.worker.ts', import.meta.url), { type: 'module' });
   return new Promise((resolve, reject) => {

@@ -6,7 +6,8 @@ import { sourceFixture, sourceSettings } from './fixture.ts';
 test('starter is original, all 12 presets retain stable identities and unique positions', () => {
   const board = createStarterProfile(); validateBoard(board);
   assert.equal(Object.keys(board.homeIds).length, 12);
-  assert.match(board.source!.notice!, /not Avaz/);
+  assert.match(board.source!.notice!, /PIXIE starter pack/);
+  assert.doesNotMatch(board.source!.notice!, /avaz/i);
   for (const grid of GRID_SIZES) {
     validateBoard({ ...board, grid, homeId: homeForGrid(board, grid) });
     const rows = Object.values(board.placements).filter(card => card.grid === grid);

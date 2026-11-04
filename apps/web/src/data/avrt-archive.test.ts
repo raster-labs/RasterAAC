@@ -48,7 +48,7 @@ test('header bounds, unsupported formats and expansion-size lies are rejected', 
   const mismatch = zip(); mismatch[30] ^= 1; await assert.rejects(decodeAvrtArchive(mismatch, new Uint8Array()), /paths disagree/);
   const split = zip(); new DataView(split.buffer, split.byteOffset).setUint16(split.length - 18, 1, true); await assert.rejects(decodeAvrtArchive(split, new Uint8Array()), /Split/);
   await assert.rejects(decodeAvrtArchive(zip().subarray(0, -1), new Uint8Array()), /ZIP directory/);
-  await assert.rejects(decodeAvrtArchive(zip([{ path: 'other' }, defaults[1]]), new Uint8Array()), /requires root/);
+  await assert.rejects(decodeAvrtArchive(zip([{ path: 'other' }, defaults[1]]), new Uint8Array()), /requires (?:its )?root/);
   await assert.rejects(decodeAvrtArchive(zip(), new Uint8Array(257)), /password/);
   const controller = new AbortController(); controller.abort(); await assert.rejects(decodeAvrtArchive(zip(), new Uint8Array(), { signal: controller.signal }), { name: 'AbortError' });
 });

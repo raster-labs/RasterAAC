@@ -1,3 +1,4 @@
+// PIXIE shell refresh: retain the existing cache namespace and refresh installed branding.
 // Only static application assets are cached. Account and vocabulary APIs are never cached.
 const CACHE='avaz-shell-v1';
 self.addEventListener('install', event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(['/','/icon.svg','/manifest.webmanifest']))));

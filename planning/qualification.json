@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "qualifiedAt": "2026-11-04T07:28:57.737Z",
-  "scope": "Local continuation candidate with bounded physical Chrome observations; full original parity, audible/manual touch, physical authentication and LAN release remain open",
+  "scope": "Local continuation candidate with bounded physical Chrome observations; full original parity, audible/manual touch, physical authentication and LAN release remain open; this dated candidate predates PIXIE branding/IP hosting, which has a separate receipt",
   "localUrl": "http://localhost:8089",
   "productionDeployed": false,
   "physicalDeviceQualified": false,
@@ -550,5 +550,6 @@
     "forbiddenPrivatePaths": 0,
     "scope": "Known generated development/LAN secret file values and private path classes; not general secret scanning"
   },
-  "dockerStaticMatchesLocalBuild": true
+  "dockerStaticMatchesLocalBuild": true,
+  "laterFrontendDeployment": "planning/ip-access.json"
 }

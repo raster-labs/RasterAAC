@@ -20,9 +20,9 @@ export function AvrtImport({ disabled = false, onPreview, onBusyChange }: AvrtIm
     finally { controller.current = undefined; if (mounted.current) { setBusy(false); setProgress(undefined); onBusyChange?.(false); } }
   }
   return <section aria-labelledby="avrt-import-heading">
-    <h3 id="avrt-import-heading">Import an original Avaz backup</h3>
+    <h3 id="avrt-import-heading">Import an Android AAC backup</h3>
     <p>Choose an AVRT archive and enter its password if encrypted. Files are checked on this device; the password is used only for this inspection. This app does not supply or recover an unknown password.</p>
-    <Field label="Avaz archive (.avrt)"><input type="file" accept=".avrt,.zip,application/zip" disabled={disabled || busy} onChange={event => { setFile(event.target.files?.[0]); setError(''); }}/></Field>
+    <Field label="Android AAC backup (.avrt)"><input type="file" accept=".avrt,.zip,application/zip" disabled={disabled || busy} onChange={event => { setFile(event.target.files?.[0]); setError(''); }}/></Field>
     <Field label="Archive password" hint="Leave empty only for an unencrypted archive. It is cleared when inspection starts."><input type="password" value={password} autoComplete="off" spellCheck={false} disabled={disabled || busy} onChange={event => setPassword(event.target.value)}/></Field>
     <div className="button-row"><button disabled={disabled || busy || !file} onClick={() => void inspect()}>Inspect AVRT archive</button>{busy && <button onClick={() => controller.current?.abort()}>Cancel archive inspection</button>}</div>
     {progress && <p role="status">{progress.message ?? progress.phase} ({progress.completed}/{progress.total})</p>}

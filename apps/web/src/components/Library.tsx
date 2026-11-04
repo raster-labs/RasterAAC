@@ -75,7 +75,7 @@ export function Library({ board, onSave, onOpenProfile, onNotice, initialTab = '
   const copy = async (text: string) => { await navigator.clipboard.writeText(text); onNotice('Text copied.'); };
   const exportCurrent = async () => {
     const backup = await repository.exportProfile(board.id);
-    const filename = `${board.name.replace(/[^a-z0-9-]/gi, '-').slice(0, 60) || 'communication'}-${new Date().toISOString().slice(0, 10)}.aac.json`;
+    const filename = `pixie-${board.name.replace(/[^a-z0-9-]/gi, '-').slice(0, 60) || 'communication'}-${new Date().toISOString().slice(0, 10)}.aac.json`;
     download(new Blob([backup], { type: 'application/json' }), filename); onNotice('Backup downloaded. Keep it somewhere safe.');
   };
   const resourcePanel = <details><summary>Supply missing pictures and audio files</summary>
@@ -151,14 +151,14 @@ export function Library({ board, onSave, onOpenProfile, onNotice, initialTab = '
         <button disabled={busy || !folderSummary.closure} onClick={() => void run(async () => {
           const backup = await repository.exportFolder(board.id, exportFolderId);
           const name = (board.placements[exportFolderId]?.label || 'folder').replace(/[^a-z0-9-]/gi, '-').slice(0, 60);
-          download(new Blob([backup], { type: 'application/json' }), `${name}.folder.aac.json`); onNotice('Folder pack downloaded with required linked dependencies.');
+          download(new Blob([backup], { type: 'application/json' }), `pixie-${name}.folder.aac.json`); onNotice('Folder pack downloaded with required linked dependencies.');
         })}>Download folder and dependencies</button>
         <h3>Open a web backup</h3><Field label="AAC backup (.aac.json)"><input type="file" accept=".json,.aac.json,application/json" onChange={event => { setNativeFile(event.target.files?.[0]); setPreview(undefined); }}/></Field>
         <button disabled={busy || !nativeFile} onClick={() => void run(async () => { const backup = await parseBackup(nativeFile!); setPreview({ board: backup.profile, backup }); })}>Check backup</button>
         <AvrtImport disabled={busy} onBusyChange={setBusy} onPreview={backup => setPreview({ board: backup.profile, backup })}/>
-        <h3>Import a decoded Avaz database</h3><p>Choose a decoded SQLite database and, optionally, its settings JSON. Files are processed locally. Proprietary symbol and audio files are not included in a database alone.</p>
+        <h3>Import a decoded Android AAC database</h3><p>Choose a decoded SQLite database and, optionally, its settings JSON. Files are processed locally. Proprietary symbol and audio files are not included in a database alone.</p>
         <Field label="SQLite vocabulary"><input type="file" accept=".sqlite,.db,.sqlite3" onChange={event => { setSqlite(event.target.files?.[0]); setPreview(undefined); }}/></Field>
-        <Field label="Optional avaz_settings.json"><input type="file" accept=".json,application/json" onChange={event => { setSettingsFile(event.target.files?.[0]); setPreview(undefined); }}/></Field>
+        <Field label="Optional Android AAC settings (.json)"><input type="file" accept=".json,application/json" onChange={event => { setSettingsFile(event.target.files?.[0]); setPreview(undefined); }}/></Field>
         <div className="button-row"><button disabled={busy || !sqlite} onClick={() => void run(async () => {
           controller.current = new AbortController(); setPreview(undefined);
           try { const imported = await importSQLite(sqlite!, await settings(), setProgress, { signal: controller.current.signal }); setPreview({ board: imported }); } finally { controller.current = undefined; setProgress(undefined); }
@@ -197,7 +197,7 @@ export function Library({ board, onSave, onOpenProfile, onNotice, initialTab = '
         <p>Persistence: {storage.persisted ? 'granted' : 'not granted'}. Browser data can still be removed by the device owner. A downloaded backup is your recovery copy.</p>
         <div className="button-row"><button disabled={busy || storage.persisted || !navigator.storage?.persist} onClick={() => void run(async () => { const granted = await navigator.storage.persist(); await refresh(); onNotice(granted ? 'Persistent storage granted.' : 'The browser did not grant persistent storage. Keep downloaded backups.'); })}>Request persistent storage</button><button disabled={busy} onClick={() => void run(refresh)}>Refresh usage</button><button disabled={busy} onClick={() => void run(exportCurrent)}>Download backup</button></div>
         <h3>This profile</h3><p>{Object.keys(board.placements).length.toLocaleString()} placements · {board.phrases.length} saved phrases · {media.length} local media files ({size(media.reduce((sum, item) => sum + item.size, 0))})</p>
-        <p>{board.source?.notice}</p>
+        <p>{board.source?.kind === 'starter' ? 'PIXIE starter pack: original example vocabulary using emoji. Commercial symbols and recordings are not included.' : board.source?.notice}</p>
         <details><summary>Local media inventory</summary><ul>{media.map(item => <li key={item.id}>{item.mime} · {size(item.size)} · {item.id}</li>)}</ul></details>
       </>}
     </div>

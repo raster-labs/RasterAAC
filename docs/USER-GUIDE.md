@@ -1,10 +1,10 @@
-# Using the local AAC application
+# PIXIE — Speech & Communication
 
 Open **http://localhost:8089** on this computer. Use the same browser and origin each time: browser profiles and different hostnames have separate local vocabularies. The application works locally without signing in. An account is needed only for online sharing and cloud storage.
 
 ## Start and communicate
 
-Create a named profile and choose a grid size. The English starter uses original example vocabulary and emoji. Select a folder to find words, then tap words to build a message. **Speak** plays the sentence; **Stop** interrupts playback. Home, Back and switching between Pictures and Keyboard retain the message. The separate undo-word and clear controls change the sentence.
+PIXIE supports everyday communication and speech therapy practice. Create a named profile and choose a grid size. The English starter uses original example vocabulary and emoji. Select a folder to find words, then tap words to build a message. **Speak** plays the sentence; **Stop** interrupts playback. Home, Back and switching between Pictures and Keyboard retain the message. The separate undo-word and clear controls change the sentence.
 
 Choose a device voice in **Settings → Speech**. Browser and device support determine the available voices and whether they work offline. A missing imported recording produces a notice and speaks its caption. The **Mistake** button announces a correction without removing the sentence.
 
@@ -28,7 +28,7 @@ Open **My phrases** to create, rename or duplicate phrase folders. Move/copy sel
 
 Open **Your communication library → Import & backup**. A native `.aac.json` backup includes the vocabulary and its stored media. Keep a private exported copy outside the browser: clearing site data or browser eviction can remove local profiles. Available recovery revisions appear in the library's storage tools.
 
-Import a decoded SQLite database with its settings, or inspect an original `.avrt` archive using its password. Archive inspection runs in a cancellable local worker and saves nothing until **Import as new profile**. Passwords are not recovered or supplied by this application. Supported AVRT files use traditional ZIP encryption or no encryption, stored/DEFLATE entries, at most 128 MiB compressed/expanded and a 64 MiB database. Unsupported attachments/formats are rejected; missing stock assets remain visibly unresolved.
+Import a decoded Android AAC SQLite database with its settings, or inspect an Android AAC backup (`.avrt`) using its password. Archive inspection runs in a cancellable local worker and saves nothing until **Import as new profile**. Passwords are not recovered or supplied by this application. Supported AVRT files use traditional ZIP encryption or no encryption, stored/DEFLATE entries, at most 128 MiB compressed/expanded and a 64 MiB database. Unsupported attachments/formats are rejected; missing stock assets remain visibly unresolved.
 
 Bulk resource import previews exact image/audio path matches. Choose root-folder removal explicitly when needed. Files are not guessed by basename. Confirm the selected matches to save their media and bindings atomically.
 

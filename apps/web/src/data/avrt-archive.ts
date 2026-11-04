@@ -70,7 +70,7 @@ function catalog(bytes: Uint8Array): Entry[] {
   if (offset !== end) fail('Unexpected ZIP directory content.');
   ranges.sort((a, b) => a.start - b.start); for (let index = 1; index < ranges.length; index++) if (ranges[index].start < ranges[index - 1].end) fail('Overlapping archive entries are refused.');
   for (const name of names.keys()) { const parts = name.split('/'); for (let length = 1; length < parts.length; length++) if (names.get(parts.slice(0, length).join('/')) === false) fail('Archive paths contain a file/directory conflict.'); }
-  if (names.get('DefaultData.sqlite') !== false || names.get('avaz_settings.json') !== false) fail('AVRT requires root DefaultData.sqlite and avaz_settings.json entries.');
+  if (names.get('DefaultData.sqlite') !== false || names.get('avaz_settings.json') !== false) fail('The Android AAC backup requires its root database and settings files.');
   return entries;
 }
 

@@ -1,5 +1,7 @@
 # Local qualification record
 
+**Later PIXIE deployment:** the current frontend is branded PIXIE and served through the [IP-only Mac deployment](IP-ACCESS.md), with 32 domain, 68 web/data/runtime and 66 stable browser checks. [Current deployment evidence](../planning/ip-access.json) records that later build. The detailed record below retains the preceding frozen/identity candidate and its original dates; passkeys are deferred for the IP deployment.
+
 Updated 4 November 2026 for the isolated Docker application at **http://localhost:8089**. This record distinguishes implemented behavior, executed local tests and remaining device/deployment acceptance. Full original-app parity and production release are not claimed.
 
 The final Docker candidate includes the compact-landscape correction and passes all 64 browser cases. Type checks and production builds pass, and all 31 served static files match the local build byte for byte. [planning/qualification.json](../planning/qualification.json) records source hashes, current results, retained prior-candidate evidence and remaining gates.

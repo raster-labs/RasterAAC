@@ -1,8 +1,10 @@
-# Avaz Web reconstruction
+# PIXIE — Speech & Communication
 
 A working React AAC application with a Node.js/Fastify backend, PostgreSQL 18, Keycloak passkeys and an isolated Docker stack. The original Android workspaces remain unchanged evidence. This is an independent reconstruction; original vocabulary media and premium services are not bundled.
 
-The local application is **http://localhost:8089**. Use `localhost` consistently for passkeys. The development identity service binds only to localhost:8180; the database has no published port.
+The network application is **https://172.17.0.229:9443/**. Complete the one-time certificate setup at **http://172.17.0.229:9089/** on each device. This IP-only instance stores vocabulary in the browser; accounts/passkeys are deferred. See [IP access and operations](docs/IP-ACCESS.md).
+
+The separate development application is **http://localhost:8089**. Use `localhost` consistently for passkeys. The development identity service binds only to localhost:8180; the database has no published port.
 
 ```sh
 npm install --ignore-scripts

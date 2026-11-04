@@ -1,0 +1,52 @@
+name: pixie-ip
+services:
+  initialize:
+    image: pixie-ip-edge:local
+    user: "0:0"
+    entrypoint: /bin/sh
+    command: ["-ec", "mkdir -p /data/caddy /config/caddy; chown 1000:1000 /data /config /data/caddy /config/caddy; chmod 700 /data /config /data/caddy /config/caddy"]
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [CHOWN, FOWNER, DAC_OVERRIDE]
+    security_opt: ["no-new-privileges:true"]
+    volumes: ["ip_tls_data:/data", "ip_tls_config:/config"]
+    restart: "no"
+  edge:
+    image: pixie-ip-edge:local
+    build: {context: ., dockerfile: infra/edge/Dockerfile}
+    user: "1000:1000"
+    environment:
+      PIXIE_BIND_IP: ${PIXIE_BIND_IP:?An assigned private IPv4 address is required}
+    ports: ["127.0.0.1:19443:8443"]
+    volumes:
+      - ./infra/edge/Caddyfile.ip:/etc/caddy/Caddyfile:ro
+      - ip_tls_data:/data
+      - ip_tls_config:/config
+    tmpfs: ["/tmp:uid=1000,gid=1000"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 128
+    mem_limit: 256m
+    cpus: 1
+    networks: [ip_static]
+    depends_on:
+      initialize: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8081/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    logging:
+      driver: json-file
+      options: {max-size: "5m", max-file: "2"}
+    restart: unless-stopped
+networks:
+  # A dedicated bridge allows Docker's loopback port publication. An internal
+  # network suppresses published ports on this host; no application/DB network
+  # or Docker socket is shared with this static server.
+  ip_static: {}
+volumes:
+  ip_tls_data:
+  ip_tls_config:

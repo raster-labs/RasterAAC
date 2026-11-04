@@ -56,5 +56,5 @@ export function createStarterProfile(name = 'My communication', options: { id?: 
   return { id: options.id ?? newId('profile'), name, language: 'en-IN', grid, homeId: homeIds[grid]!, homeIds, roots, placements, pictures,
     settings, phrases: [{ id: 'starter-phrase-help', text: 'Please help me.' }, { id: 'starter-phrase-break', text: 'I need a break.' }], history: [],
     revision: 0, createdAt: now, updatedAt: now,
-    source: { kind: 'starter', notice: 'Starter pack: original example vocabulary using emoji. This is not Avaz vocabulary or its proprietary symbol library.' } };
+    source: { kind: 'starter', notice: 'PIXIE starter pack: original example vocabulary using emoji. Commercial symbols and recordings are not included.' } };
 }

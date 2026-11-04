@@ -1,0 +1,62 @@
+{
+	admin off
+	https_port 8443
+	auto_https disable_redirects
+	local_certs
+	skip_install_trust
+	default_sni {$PIXIE_BIND_IP}
+	# The Mac bridge forwards TCP only. Do not advertise the container's UDP port.
+	servers {
+		protocols h1 h2
+	}
+	pki {
+		ca local {
+			name "PIXIE Private Network CA"
+		}
+	}
+}
+
+https://{$PIXIE_BIND_IP} {
+	tls internal
+	encode zstd gzip
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		X-Frame-Options DENY
+		Permissions-Policy "camera=(self), microphone=(self), geolocation=()"
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+		-Server
+	}
+	route {
+		@write not method GET HEAD
+		respond @write "This PIXIE deployment stores communication data in your browser. Online accounts are deferred." 405
+		handle /auth/session {
+			header Content-Type application/json
+			header Cache-Control no-store
+			respond `{"authenticated":false,"available":false}` 200
+		}
+		handle /deployment.json {
+			header Content-Type application/json
+			header Cache-Control no-store
+			respond `{"mode":"ip-local","brand":"PIXIE","accountAccess":false}` 200
+		}
+		@private path /api /api/* /auth /auth/* /admin /admin/* /realms/* /resources/* /metrics
+		handle @private {
+			header Cache-Control no-store
+			respond "Online accounts and shared server storage are not enabled on this IP-only installation." 503
+		}
+		handle /healthz {
+			respond "ok" 200
+		}
+		handle {
+			root * /srv
+			try_files {path} /index.html
+			header /index.html Cache-Control no-cache
+			file_server
+		}
+	}
+}
+
+:8081 {
+	respond /healthz "ok" 200
+}

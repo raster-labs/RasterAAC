@@ -1,4 +1,5 @@
 import { AccountSecurity, captureInvitation } from './AccountSecurity';
+import { useDeployment } from './DeploymentNotice';
 import { ProfileSharing } from './ProfileSharing';
 import { AuditLog } from './AuditLog';
 import { useEffect, useRef, useState } from 'react';
@@ -69,6 +70,7 @@ function describeError(error: unknown): string {
 }
 
 export function Cloud({ board, onOpenProfile }: { board: Board; onOpenProfile: (b: Board) => Promise<void> }) {
+  const localDeployment = useDeployment();
   const [session, setSession] = useState<Session>();
   const [profiles, setProfiles] = useState<CloudProfile[]>([]);
   const [status, setStatus] = useState(''); const [busy, setBusy] = useState(false);
@@ -213,12 +215,12 @@ export function Cloud({ board, onOpenProfile }: { board: Board; onOpenProfile: (
     await load(); setStatus('Cloud vocabulary and private media saved.');
   }
 
-  return <><div className="account-intro"><Fingerprint size={44} /><div><h3>Your communication, across devices</h3><p>Local communication works without an account. Sign in with a passkey to save private snapshots and manage shared access.</p></div></div>
+  return <><div className="account-intro"><Fingerprint size={44} /><div><h3>{localDeployment ? 'Your communication, on this browser' : 'Your communication, across devices'}</h3><p>{localDeployment ? 'PIXIE is running in local mode. Your vocabulary and communication tools work without an online account.' : 'Local communication works without an account. Sign in with a passkey to save private snapshots and manage shared access.'}</p></div></div>
     {!session ? <p>Checking sign-in availability…</p> : !session.authenticated ? <>
-      {session.available !== false && <a className="button primary" href="/auth/login?returnTo=%2F%3Faccount%3Dsecurity">Sign in with a passkey</a>}
-      {session.available === false && <p className="notice">Sign-in is currently unavailable. You can continue communicating locally.</p>}
-      <p className="muted">Caregiver accounts are invitation-only. Use the enrollment invitation from your account operator, then sign in with your passkey.</p>
-      <button onClick={() => run(load)} disabled={busy}>Check again</button></> : <>
+      {!localDeployment && session.available !== false && <a className="button primary" href="/auth/login?returnTo=%2F%3Faccount%3Dsecurity">Sign in with a passkey</a>}
+      {(localDeployment || session.available === false) && <p className="notice">{localDeployment ? 'Online accounts and cloud sharing are not enabled on this IP-only site. Use your library to export or import local backups.' : 'Sign-in is currently unavailable. You can continue communicating locally.'}</p>}
+      {!localDeployment && <><p className="muted">Caregiver accounts are invitation-only. Use the enrollment invitation from your account operator, then sign in with your passkey.</p>
+      <button onClick={() => run(load)} disabled={busy}>Check again</button></>}</> : <>
       <div className="signed-in"><span>Signed in as <strong>{session.account?.displayName}</strong></span><button disabled={busy} onClick={() => run(signOut)}><LogOut size={16} /> Sign out</button></div>
       <nav className="tabs">{CLOUD_TABS.map(t => <button disabled={busy} key={t} className={t === tab ? 'active' : ''} onClick={() => setTab(t)}>{t}</button>)}</nav>
       <Field label="Cloud profile"><select disabled={busy} value={selected} onChange={e => { setSelected(e.target.value); setBackups([]); pending.current = undefined; }}><option value="">Create a new cloud profile</option>{profiles.map(p => <option key={p.id} value={p.id}>{p.name} · {p.role}</option>)}</select></Field>

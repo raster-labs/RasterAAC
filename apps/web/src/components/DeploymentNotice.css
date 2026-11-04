@@ -1,0 +1,5 @@
+.deployment-notice{padding:12px 14px;margin:0 0 18px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:inherit;font-size:13px}
+.deployment-notice strong{display:block;margin-bottom:4px}
+.deployment-notice p{margin:0;line-height:1.5}
+.deployment-indicator{white-space:nowrap}
+@media print{.deployment-notice,.deployment-indicator{display:none!important}}

@@ -1,6 +1,6 @@
 # Active authorization
 
-The user has explicitly authorized implementation of the complete milestone sequence from M01 onward. Planning-only statements below and in earlier skills/documents are historical and superseded for local development. Proceed with application code, dependency installation, isolated development containers and necessary build/startup checks. Conduct integrated acceptance testing after implementation as requested; do not skip build/startup checks necessary to make progress. Production deployment, real-account enrollment and external sends are not authorized. Report missing resources/services and unverified parity honestly.
+The user has explicitly authorized implementation of the complete milestone sequence from M01 onward. Planning-only statements below and in earlier skills/documents are historical and superseded for local development. Proceed with application code, dependency installation, isolated development containers and necessary build/startup checks. Conduct integrated acceptance testing after implementation as requested; do not skip build/startup checks necessary to make progress. The latest user instruction additionally authorizes publishing PIXIE from this Mac to its same LAN using only an IP address, with passkeys deferred. Real-account enrollment, external sends and public-internet hosting are not authorized. Report missing resources/services and unverified parity honestly.
 
 # Avaz React project instructions
 
@@ -31,7 +31,7 @@ If the user explicitly delegates implementation to Antigravity, use the availabl
 
 Keep decoded private databases, recordings, raw backups, binaries and keys out of Git and public build assets. `.local/evidence-paths.json` contains ignored local pointers. Use synthetic fixtures for committed tests; inspect real local data only as needed, without printing communication histories or custom content.
 
-Do not connect the new product to original Avaz endpoints or reuse extracted credentials. The selected backend is Node.js 26 LTS / TypeScript / Fastify 5, PostgreSQL 18, and Keycloak passkeys/OIDC, deployed in Docker. Environment/domain/key/storage ownership still requires concrete deployment decisions; use project-owned contracts. The isolated local development services are authorized. External sends, purchases and production deployment remain outside the current scope.
+Do not connect the new product to original Avaz endpoints or reuse extracted credentials. The selected backend is Node.js 26 LTS / TypeScript / Fastify 5, PostgreSQL 18, and Keycloak passkeys/OIDC, deployed in Docker. Environment/domain/key/storage ownership still requires concrete deployment decisions; use project-owned contracts. The isolated local development services are authorized. External sends, purchases and public production deployment remain outside the current scope; the explicitly requested Mac IP-only LAN instance is authorized.
 
 ## Skills and verification
 
