@@ -7,7 +7,7 @@
   "dependenciesInstalled": true,
   "applicationSourceCreated": true,
   "nextMilestone": "M16",
-  "nextAction": "Keep PIXIE available on the Mac LAN IP for initial team testing. Resolve trusted client HTTPS before go-live; passkeys and online accounts remain deferred by user choice.",
+  "nextAction": "Confirm PIXIE access from a device on the user-selected 172.16.0.0/21 subnet; IT routing/firewall path remains unchecked. Continue initial team testing and resolve trusted client HTTPS before go-live. Passkeys and online accounts remain deferred.",
   "qualification": "32 domain, 64 web/data/runtime, 10 real PostgreSQL API and 64 stable Docker browser checks passed. Actual Keycloak virtual-passkey lifecycle and encrypted restore passed. Bounded physical Chrome observations do not close full device or release gates. The user confirmed one selected English-voice phrase clearly audible on the physical tablet.",
   "planningRevision": "frozen-identity-recovery-private-lan",
   "plannedBackend": "Node.js 26 / TypeScript / Fastify 5",
@@ -40,5 +40,9 @@
   "ipAccessEvidence": "planning/ip-access.json",
   "deploymentStage": "LAN testing; client certificate warnings accepted by user for this phase",
   "clientCertificateTrustQualified": false,
-  "ipAddressChangeEvidence": "planning/ip-address-change.json"
+  "ipAddressChangeEvidence": "planning/ip-address-change.json",
+  "ipAccessAllowedAdditionalSubnets": [
+    "172.16.0.0/21"
+  ],
+  "ipSubnetAccessEvidence": "planning/ip-subnet-access.json"
 }

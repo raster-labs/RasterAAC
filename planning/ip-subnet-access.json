@@ -1,0 +1,71 @@
+{
+  "checkedAt": "2026-11-04T10:29:39.778Z",
+  "applicationUrl": "https://172.17.2.146:9443/",
+  "deviceSetupUrl": "http://172.17.2.146:9089/",
+  "allowedInterfaceSubnet": "172.17.0.0/22",
+  "allowedAdditionalClientSubnets": [
+    "172.16.0.0/21"
+  ],
+  "requestedSubnet": {
+    "network": "172.16.0.0/21",
+    "netmask": "255.255.248.0",
+    "firstAddress": "172.16.0.0",
+    "lastAddress": "172.16.7.255"
+  },
+  "configuredOnHost": true,
+  "sourceSHA256": {
+    "scripts/ip-access-bridge.mjs": "69e83c1cba4690f5b884896d4591e6b03b9124e23078530b05d8bc4cc1a52f02",
+    "scripts/ip-access.mjs": "3f7f743a3cbb61cd1b60689192fbe5313743dbdb42c5f8d4e55a04ec6a71bb70",
+    "scripts/ip-access.test.mjs": "ff66302cbc91bbe4a643d5e33369499eef3e0b5e3b43490e0bc4699696a95dfd"
+  },
+  "validation": {
+    "unitGroupsPassed": 13,
+    "unitGroupsFailed": 0,
+    "completeRequestedSubnetAddressesChecked": 2048,
+    "IPv4MappedRequestedSubnetAddressesChecked": 2048,
+    "existingLocalSubnetAddressesChecked": 1024,
+    "independentArithmeticAssertions": 430,
+    "invalidCliRequestsRejectedWithoutMutation": 4,
+    "duplicateSubnetAndInitIdempotencyPassed": true,
+    "configurationMode": "0600",
+    "startupExplicitCaTlsAndSetupPassed": true,
+    "certificateAuthorityPreserved": true,
+    "certificateSHA256": "50:E3:B0:3C:FE:44:22:51:0D:6E:E3:45:67:95:51:12:76:DE:8D:82:8C:15:8A:3F:5B:68:29:05:D8:EB:10:E6",
+    "unrelatedRunningContainerIdsPreserved": 27,
+    "setupMetadataCheckPassed": true
+  },
+  "limits": {
+    "actualClientSubnetReachabilityVerified": false,
+    "clientCertificateTrustQualified": false,
+    "routerOrFirewallModified": false,
+    "dockerNetworkOrAddressPoolModified": false,
+    "volumesDeleted": false,
+    "frontendChanged": false,
+    "accountsEnabled": false
+  },
+  "itRequirements": {
+    "source": "172.16.0.0/21",
+    "destination": "172.17.2.146",
+    "appTcpPort": 9443,
+    "setupTcpPort": 9089,
+    "routing": "Client-to-Mac routing and return traffic required; preserve allowed source addresses or identify translated source explicitly."
+  },
+  "scope": "Explicit additional subnet permission on both existing Mac listeners. Tests validate the access decision and local service; no end-to-end connection from the routed client subnet is claimed.",
+  "independentReview": {
+    "result": "passed",
+    "blockingFindings": 0,
+    "pureHelperAssertions": 430,
+    "hostHttpChecksPassed": 9,
+    "listenerAddresses": [
+      "172.17.2.146:9443",
+      "172.17.2.146:9089"
+    ],
+    "runtimeProcessId": 27226,
+    "configurationMode": "0600",
+    "configuredSubnetReadBack": "172.16.0.0/21",
+    "tlsIpAndExistingCaValidated": true,
+    "apiLoginAdminUnavailable": true,
+    "reviewerMutations": false,
+    "actualCorporateClientConnectivityVerified": false
+  }
+}

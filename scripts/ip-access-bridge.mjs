@@ -14,8 +14,27 @@ export function ipv4Number(value){
   return parts.reduce((a,p)=>((a<<8)|Number(p))>>>0,0);
 }
 export function privateIPv4(ip){try{ipv4Number(ip);const [a,b]=ip.split('.').map(Number);return a===10||a===172&&b>=16&&b<=31||a===192&&b===168;}catch{return false;}}
-export function allowedPeer(peer,ip,mask){
-  try{const host=ipv4Number(ip),subnet=ipv4Number(mask),address=ipv4Number(peer?.replace(/^::ffff:/,''));return (host&subnet)===(address&subnet);}catch{return false;}
+export function parsePrivateSubnet(cidr){
+  if(typeof cidr!=='string')throw Error('Expected canonical private IPv4 CIDR');
+  const parts=cidr.split('/'),prefix=Number(parts[1]);
+  if(parts.length!==2||!/^\d{1,2}$/.test(parts[1])||String(prefix)!==parts[1]||prefix>32)throw Error('Expected canonical private IPv4 CIDR');
+  const network=ipv4Number(parts[0]),mask=prefix===0?0:(0xffffffff<<(32-prefix))>>>0;
+  const last=(network|(~mask>>>0))>>>0;
+  // Require the entire range to fit inside one RFC1918 block, not just its base.
+  const privateBlocks=[[0x0a000000,0x0affffff],[0xac100000,0xac1fffff],[0xc0a80000,0xc0a8ffff]];
+  if(((network&mask)>>>0)!==network||!privateBlocks.some(([start,end])=>network>=start&&last<=end))throw Error('Expected network-aligned, entirely private IPv4 CIDR');
+  return {network,mask};
+}
+function clientSubnets(value=[]){
+  if(!Array.isArray(value)||value.length>16||new Set(value).size!==value.length)throw Error('Expected at most 16 distinct allowed client subnets');
+  return Array.from(value,parsePrivateSubnet);
+}
+export function allowedPeer(peer,ip,mask,allowedClientSubnets=[]){
+  try{
+    const ranges=clientSubnets(allowedClientSubnets);
+    const host=ipv4Number(ip),subnet=ipv4Number(mask),address=ipv4Number(peer?.replace(/^::ffff:/,''));
+    return (host&subnet)===(address&subnet)||ranges.some(({network,mask})=>((address&mask)>>>0)===network);
+  }catch{return false;}
 }
 export function assignedInterface(ip){return Object.values(os.networkInterfaces()).flat().find(n=>n?.family==='IPv4'&&!n.internal&&n.address===ip);}
 export function readConfiguration(file=path.join(root,'.local/ip-access/config.json')){
@@ -24,6 +43,7 @@ export function readConfiguration(file=path.join(root,'.local/ip-access/config.j
   const st=fs.lstatSync(file);if(!st.isFile()||st.isSymbolicLink()||st.nlink!==1||st.uid!==process.getuid()||st.size>4096||(st.mode&0o077))throw Error('Expected private regular IP configuration');
   const c=JSON.parse(fs.readFileSync(file,'utf8'));
   if(c.version!==1||!privateIPv4(c.bindIP)||c.httpsPort!==9443||c.setupPort!==9089||c.targetPort!==19443)throw Error('Unexpected IP configuration');
+  clientSubnets(c.allowedClientSubnets);
   return c;
 }
 export function startBridge(){
@@ -39,7 +59,7 @@ export function startBridge(){
   const html=fs.readFileSync(htmlFile);
   const live=()=>assignedInterface(c.bindIP)?.netmask===adapter.netmask;
   const sockets=new Set();let stopping=false;
-  const permitted=socket=>live()&&allowedPeer(socket.remoteAddress,c.bindIP,adapter.netmask);
+  const permitted=socket=>live()&&allowedPeer(socket.remoteAddress,c.bindIP,adapter.netmask,c.allowedClientSubnets);
   const track=socket=>{sockets.add(socket);socket.on('close',()=>sockets.delete(socket));socket.on('error',()=>socket.destroy());};
   const tls=net.createServer(client=>{
     if(!permitted(client)||sockets.size>=128){client.destroy();return;}
@@ -67,6 +87,6 @@ export function startBridge(){
   for(const server of [tls,setup]){server.maxConnections=128;server.on('error',error=>{console.error(`PIXIE listener failed: ${error.code??'network_error'}`);stop(1);});}
   process.on('SIGTERM',()=>stop());process.on('SIGINT',()=>stop());
   tls.listen(c.httpsPort,c.bindIP);setup.listen(c.setupPort,c.bindIP);
-  console.log(`PIXIE HTTPS ${c.bindIP}:${c.httpsPort}; certificate setup ${c.bindIP}:${c.setupPort}; subnet ${adapter.netmask}`);
+  console.log(`PIXIE HTTPS ${c.bindIP}:${c.httpsPort}; certificate setup ${c.bindIP}:${c.setupPort}; interface mask ${adapter.netmask}; additional client subnets ${(c.allowedClientSubnets??[]).join(', ')||'none'}`);
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))try{startBridge();}catch(error){console.error(error.message);process.exitCode=1;}

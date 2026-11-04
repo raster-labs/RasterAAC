@@ -6,7 +6,7 @@ import crypto from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {assertLocalDocker} from './lan-stack.mjs';
-import {assignedInterface,privateIPv4,readConfiguration} from './ip-access-bridge.mjs';
+import {assignedInterface,parsePrivateSubnet,privateIPv4,readConfiguration} from './ip-access-bridge.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const directory=path.join(root,'.local/ip-access'),configFile=path.join(directory,'config.json');
@@ -74,30 +74,41 @@ function verifyTLS(c){
   });
 }
 async function main(){
-  const [command,arg,...extra]=process.argv.slice(2);if(extra.length||arg&&command!=='init')throw Error('Use init PRIVATE_IP, build, start, status, stop or export-root');
+  const usage='Use init PRIVATE_IP, allow-subnet PRIVATE_CIDR, build, start, status, stop or export-root';
+  const [command,arg,...extra]=process.argv.slice(2);if(extra.length||arg&&!['init','allow-subnet'].includes(command))throw Error(usage);
   if(process.platform!=='darwin')throw Error('This helper targets the current macOS/Colima host');
   if(command==='init'){
     if(!privateIPv4(arg)||!assignedInterface(arg))throw Error('Choose a private IPv4 currently assigned to this Mac');
     privateDirectory(path.join(root,'.local'));privateDirectory(directory);
     const c={version:1,bindIP:arg,httpsPort:9443,setupPort:9089,targetPort:19443};
-    if(fs.existsSync(configFile)){if(JSON.stringify(readConfiguration())!==JSON.stringify(c))throw Error('Existing deployment IP differs; stop and deliberately reconfigure first');}
+    if(fs.existsSync(configFile)){const existing=readConfiguration();if(Object.entries(c).some(([key,value])=>existing[key]!==value))throw Error('Existing deployment IP differs; stop and deliberately reconfigure first');}
     else fs.writeFileSync(configFile,JSON.stringify(c,null,2)+'\n',{flag:'wx',mode:0o600});
     console.log('PIXIE IP-only configuration prepared. No services started.');return;
   }
   const c=command==='stop'?readConfiguration():config();
+  if(command==='allow-subnet'){
+    parsePrivateSubnet(arg);
+    const allowed=c.allowedClientSubnets??[];
+    if(allowed.includes(arg)){console.log('Client subnet already configured; start applies the saved configuration.');return;}
+    if(allowed.length>=16)throw Error('At most 16 additional client subnets are supported');
+    const pending=path.join(directory,`config-${crypto.randomUUID()}.tmp`);
+    fs.writeFileSync(pending,JSON.stringify({...c,allowedClientSubnets:[...allowed,arg]},null,2)+'\n',{flag:'wx',mode:0o600});
+    try{readConfiguration(pending);fs.renameSync(pending,configFile);}finally{fs.rmSync(pending,{force:true});}
+    console.log(`Saved client subnet ${arg}. Run node scripts/ip-access.mjs start to apply.`);return;
+  }
   if(command==='build'){docker(c,['config','--quiet']);docker(c,['build','edge']);return;}
   if(command==='start'){
     docker(c,['config','--quiet']);docker(c,['up','--detach','--force-recreate','--no-build','--pull','never','--wait','--wait-timeout','90']);
     const fingerprint=exportPublicCertificate(c);installAgent();
     for(let attempt=0;attempt<20;attempt++){
-      try{const response=await fetch(`http://${c.bindIP}:${c.setupPort}/healthz`,{signal:AbortSignal.timeout(1000)});if(response.ok&&await verifyTLS(c)){console.log(JSON.stringify({application:`https://${c.bindIP}:${c.httpsPort}/`,deviceSetup:`http://${c.bindIP}:${c.setupPort}/`,certificateSHA256:fingerprint,accounts:'deferred',scope:'same-subnet IP-only AAC; clients must trust the public certificate'},null,2));return;}}catch{}
+      try{const response=await fetch(`http://${c.bindIP}:${c.setupPort}/healthz`,{signal:AbortSignal.timeout(1000)});if(response.ok&&await verifyTLS(c)){console.log(JSON.stringify({application:`https://${c.bindIP}:${c.httpsPort}/`,deviceSetup:`http://${c.bindIP}:${c.setupPort}/`,certificateSHA256:fingerprint,accounts:'deferred',allowedClientSubnets:c.allowedClientSubnets??[],scope:'IP-only AAC; interface subnet plus configured client subnets; clients must trust the public certificate'},null,2));return;}}catch{}
       await new Promise(r=>setTimeout(r,500));
     }
     throw Error('Docker started but verified HTTPS and setup readiness did not both pass; inspect private bridge.log');
   }
   if(command==='export-root'){console.log('Public certificate SHA256: '+exportPublicCertificate(c));return;}
-  if(command==='status'){docker(c,['ps']);console.log(JSON.stringify({application:`https://${c.bindIP}:${c.httpsPort}/`,deviceSetup:`http://${c.bindIP}:${c.setupPort}/`,agentLoaded:run('launchctl',['print',`${domain}/${label}`],{capture:true,allowFailure:true})!==null},null,2));return;}
+  if(command==='status'){docker(c,['ps']);console.log(JSON.stringify({application:`https://${c.bindIP}:${c.httpsPort}/`,deviceSetup:`http://${c.bindIP}:${c.setupPort}/`,allowedClientSubnets:c.allowedClientSubnets??[],agentLoaded:run('launchctl',['print',`${domain}/${label}`],{capture:true,allowFailure:true})!==null},null,2));return;}
   if(command==='stop'){stopAgent(true);docker(c,['stop']);console.log('PIXIE IP access stopped; data and certificates retained.');return;}
-  throw Error('Use init PRIVATE_IP, build, start, status, stop or export-root');
+  throw Error(usage);
 }
 main().catch(error=>{console.error(error.message);process.exitCode=1;});

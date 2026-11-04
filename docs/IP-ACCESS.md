@@ -38,15 +38,33 @@ node scripts/ip-access.mjs stop
 node scripts/ip-access.mjs start
 ```
 
+The user also selected the routed client network `172.16.0.0/21` (mask `255.255.248.0`, addresses `172.16.0.0–172.16.7.255`). It is an additional permitted client subnet; the server address remains `172.17.2.146`. The following command saves an explicitly selected subnet in the private configuration, and `start` applies it:
+
+```sh
+node scripts/ip-access.mjs allow-subnet 172.16.0.0/21
+node scripts/ip-access.mjs start
+```
+
+The optional `allowedClientSubnets` list accepts at most 16 distinct canonical IPv4 CIDRs, aligned to their network boundaries and wholly within RFC1918 private address blocks. An absent or empty list retains only the interface's own subnet. Malformed entries reject the entire configuration. Both HTTPS and certificate setup check the socket's actual peer address; forwarding headers cannot extend access. Adding an already configured subnet is idempotent. Back up the private configuration before deliberate policy changes; removing an entry requires a deliberate private configuration edit and restart.
+
 `stop` removes only PIXIE's owned LaunchAgent and stops its containers. Data and certificates remain. `start` recreates only the PIXIE containers, retains the CA, registers its user LaunchAgent (or atomically restarts an unchanged owned definition), and verifies both HTTPS certificate/IP validation and setup-page readiness. For source updates, run `node scripts/ip-access.mjs build` before `start`. Initialization is idempotent with `node scripts/ip-access.mjs init 172.17.2.146`; it refuses an unexpected address change.
 
 Local state is in ignored `.local/ip-access/`. The configuration and logs are private; the exported CA contains no private key. The persistent Docker volumes are `pixie-ip_ip_tls_data` and `pixie-ip_ip_tls_config`. Preserve them securely; deleting the CA requires distributing new trust to clients. Never delete volumes as routine cleanup.
 
 ## Exposure and checks
 
-The Mac relay binds only `172.17.2.146:9443` and `:9089` and accepts IPv4 clients in the selected interface's `172.17.0.0/22` subnet. Its TLS target is fixed at `127.0.0.1:19443`; it forwards encrypted bytes without handling TLS keys or application data. Connection limits, timeouts and backpressure bound the relay. The setup HTTP listener serves only the exact public files and rejects unexpected Host values and paths.
+The Mac relay binds only `172.17.2.146:9443` and `:9089` and accepts IPv4 clients in the selected interface's `172.17.0.0/22` subnet plus the explicitly configured `172.16.0.0/21` client subnet. Its TLS target is fixed at `127.0.0.1:19443`; it forwards encrypted bytes without handling TLS keys or application data. Connection limits, timeouts and backpressure bound the relay. The setup HTTP listener serves only the exact public files and rejects unexpected Host values and paths.
 
-For IT: PIXIE's Docker subnet is `10.201.7.0/24` (gateway `10.201.7.1`); Docker's allocation pool is `10.201.0.0/16` in `/24` blocks, and its default bridge is `10.200.0.0/24`. An unrelated existing stack also uses `172.19.0.0/16`. None overlaps this Mac's `172.17.0.0/22`. Clients use the Mac URL above, not a container IP. Access from other routed subnets remains blocked by the current peer filter; changing the Mac address has not broadened it.
+For IT: PIXIE's Docker subnet is `10.201.7.0/24` (gateway `10.201.7.1`); Docker's allocation pool is `10.201.0.0/16` in `/24` blocks, and its default bridge is `10.200.0.0/24`. An unrelated existing stack also uses `172.19.0.0/16`. None overlaps this Mac's `172.17.0.0/22` or the selected `172.16.0.0/21` client subnet. Clients use the Mac URL above, not a container IP. Other unlisted routed subnets remain blocked.
+
+IT must provide routing in both directions between the client subnet and the Mac, and permit these client-initiated connections and their return traffic:
+
+| Source | Destination | TCP port | Purpose |
+|---|---|---|---|
+| `172.16.0.0/21` | `172.17.2.146` | `9443` | PIXIE HTTPS application |
+| `172.16.0.0/21` | `172.17.2.146` | `9089` | Public certificate setup only |
+
+The application change does not modify router/VLAN/firewall policy. It assumes the Mac sees client source addresses in the allowed ranges; if a router translates them to a different address, IT must identify that translated source before any further allowlist change. End-to-end access must be checked from a device on `172.16.0.0/21`; host-side checks do not establish that network path. See the [subnet access receipt](../planning/ip-subnet-access.json).
 
 Docker publishes the static edge only to loopback `127.0.0.1:19443`. A dedicated normal bridge is necessary because Docker suppressed port publishing on an internal-only network on this host. The bridge allows outbound traffic, but shares no API/database network, Docker socket or identity credentials. The edge uses a non-root user, read-only root filesystem and dropped capabilities. Its one-shot, no-network initializer receives only the file-ownership capabilities needed to initialize its two private volumes. HTTP/3 is disabled because the Mac relay forwards TCP only.
 
