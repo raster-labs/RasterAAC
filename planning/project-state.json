@@ -8,7 +8,7 @@
   "applicationSourceCreated": true,
   "nextMilestone": "M16",
   "nextAction": "Continue resource-dependent parity and device acceptance; prepare actual private Ubuntu LAN startup once server IP, DNS/trust and operator inputs are provided. Frozen panels, identity lifecycle, invitations, ownership and recovery UI are implemented and locally verified.",
-  "qualification": "32 domain, 64 web/data/runtime, 10 real PostgreSQL API and 64 stable Docker browser checks passed. Actual Keycloak virtual-passkey lifecycle and encrypted restore passed. Bounded physical Chrome observations do not close full device or release gates.",
+  "qualification": "32 domain, 64 web/data/runtime, 10 real PostgreSQL API and 64 stable Docker browser checks passed. Actual Keycloak virtual-passkey lifecycle and encrypted restore passed. Bounded physical Chrome observations do not close full device or release gates. The user confirmed one selected English-voice phrase clearly audible on the physical tablet.",
   "planningRevision": "frozen-identity-recovery-private-lan",
   "plannedBackend": "Node.js 26 / TypeScript / Fastify 5",
   "plannedDatabase": "PostgreSQL 18",

@@ -463,13 +463,14 @@
         "startedAt": "2026-11-04T07:26:57.521Z",
         "endedAt": "2026-11-04T07:27:00.398Z"
       },
-      "humanAudibleConfirmation": "pending user reply",
+      "humanAudibleConfirmation": "User confirmed: Yes, clearly audible",
       "originalDataHashesUnchanged": true,
       "activeIdRestored": true,
       "originalDraftsUnchanged": true,
       "mappingsRemoved": true,
       "nativeAvazForeground": true,
-      "fullSpeechMatrixQualified": false
+      "fullSpeechMatrixQualified": false,
+      "humanConfirmedAt": "2026-11-04T07:29:28.582142+00:00"
     }
   },
   "services": [
@@ -537,7 +538,7 @@
   "remainingGates": [
     "Authorized original stock symbols/audio and prediction/morphology corpora",
     "Remaining native keyboard, frozen/axis and linked-gender variants; full original parity",
-    "Physical audible/manual-touch/switch/passkey acceptance, additional browsers and print",
+    "Broader physical speech/manual-touch/switch/passkey acceptance, additional browsers and print",
     "Actual Ubuntu LAN IP/private DNS, trusted HTTPS on clients, designated enrollment and total-key-loss recovery operator",
     "Commercial entitlements, premium voices and optional remote providers if required",
     "Capacity, aggregate quotas, retention/reconciliation and complete erasure policy",
