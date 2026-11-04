@@ -57,6 +57,8 @@ export interface Picture {
 }
 export interface Phrase { id: string; text: string; folderId?: string; folderName?: string; isDefault?: boolean; raw?: RawRow }
 export interface PhraseFolder { id: string; name: string; isDefault?: boolean; raw?: RawRow }
+/** Source ZFROZENPAGESET identity and reference; its other columns remain raw evidence. */
+export interface FrozenPanelItem { id: string; cardId: string; grid: GridSize; raw?: RawRow }
 export interface HistoryEntry { id: string; text: string; createdAt: string }
 export interface ImportDiagnostic { code: string; message: string; count?: number; ids?: string[] }
 export interface Board {
@@ -73,6 +75,8 @@ export interface Board {
   phrases: Phrase[];
   /** Absent in older backups; explicit [] is authoritative and never resurrects raw source folders. */
   phraseFolders?: PhraseFolder[];
+  /** Absent in older backups; explicit [] prevents deleted source memberships from returning. */
+  frozenPanels?: FrozenPanelItem[];
   history?: HistoryEntry[];
   revision: number;
   createdAt: string;

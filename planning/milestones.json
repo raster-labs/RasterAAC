@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedOn": "2026-11-03",
+  "updatedOn": "2026-11-04",
   "applicationImplementation": "in-progress",
   "milestones": [
     {
@@ -103,7 +103,7 @@
       "externalDependencies": "Docker-capable host/architecture, TLS/domain configuration, private registry, storage and secret/key delivery choices. Local isolated provisioning is authorized and implemented; production provisioning remains separate.",
       "parallelWork": "The primary agent assigns bounded files. Security review is independent of implementation; source recovery can continue alongside this stream.",
       "implementationStatus": "implemented-local-with-open-parity-gates",
-      "qualification": "See docs/IMPLEMENTATION.md and current qualification artifacts. Code presence does not close all acceptance gates."
+      "qualification": "Retained-volume Docker startup, separate database privileges and migration003; encrypted restore15/101tables. LAN configuration prepared, actual host/upgrade/ACL gates open."
     },
     {
       "id": "B02",
@@ -132,7 +132,7 @@
       "externalDependencies": "Stable authentication domains/RP IDs, credential recovery and session policies; physical tablet/passkey/security-key qualification. No real user enrollment occurs in planning.",
       "parallelWork": "The primary agent assigns bounded files. Security review is independent of implementation; source recovery can continue alongside this stream.",
       "implementationStatus": "implemented-local-with-open-parity-gates",
-      "qualification": "See docs/IMPLEMENTATION.md and current qualification artifacts. Code presence does not close all acceptance gates."
+      "qualification": "Invitation-only Keycloak passkeys; server authorization, credential/session management, durable account disable, recipient consent and ownership transfer verified locally. Hardware and operator recovery acceptance open."
     },
     {
       "id": "M02",
@@ -209,7 +209,7 @@
         "Connect ordinary activation routing and explicit jump navigation with missing-target/cycle handling; maintain stable slots."
       ],
       "acceptance": [
-        "Home \u2192 DRESS \u2192 linked COLORS \u2192 Back returns through DRESS.",
+        "Home → DRESS → linked COLORS → Back returns through DRESS.",
         "Grid 40 rows beyond viewport row 4 remain reachable; hidden items do not silently compact other positions.",
         "All presets have deterministic geometry; ZLEVEL_ID is never interpreted as depth.",
         "Repeated navigation and mode changes preserve the sentence strip.",
@@ -218,7 +218,7 @@
       "externalDependencies": "None beyond the named entry dependencies.",
       "parallelWork": "Assign one writer to shared contracts; use independent review.",
       "implementationStatus": "implemented-local-with-open-parity-gates",
-      "qualification": "See docs/IMPLEMENTATION.md and current qualification artifacts. Code presence does not close all acceptance gates."
+      "qualification": "Frozen-row normalization, rendering, authoring, source-linked navigation, stable slots and backups implemented; native variants and complete physical parity remain open."
     },
     {
       "id": "M05",
@@ -330,7 +330,7 @@
       "externalDependencies": "None beyond the named entry dependencies.",
       "parallelWork": "Assign one writer to shared contracts; use independent review.",
       "implementationStatus": "implemented-local-with-open-parity-gates",
-      "qualification": "See docs/IMPLEMENTATION.md and current qualification artifacts. Code presence does not close all acceptance gates."
+      "qualification": "Freeze/unfreeze, per-preset capacity and base-caption editing implemented; independent source/UI review and synthetic browser checks pass."
     },
     {
       "id": "M09",
@@ -413,7 +413,7 @@
         "Define foreground/scheduled backup behavior within browser lifecycle limits and recovery across schema/app versions."
       ],
       "acceptance": [
-        "Export \u2192 fresh profile \u2192 restore preserves geometry, labels, actions, unknown fields, scopes and media semantics.",
+        "Export → fresh profile → restore preserves geometry, labels, actions, unknown fields, scopes and media semantics.",
         "Corrupt/truncated/traversal/oversized archives and interrupted restore leave the active dataset intact.",
         "Offline relaunch works after a qualified install; missing cached resources are reported accurately.",
         "An update does not activate halfway through communication or destroy vocabulary.",
@@ -423,7 +423,7 @@
       "externalDependencies": "Storage/device limits; source archive compatibility does not require backend. Cloud backup is M13.",
       "parallelWork": "Assign one writer to shared contracts; use independent review.",
       "implementationStatus": "implemented-local-with-open-parity-gates",
-      "qualification": "See docs/IMPLEMENTATION.md and current qualification artifacts. Code presence does not close all acceptance gates."
+      "qualification": "Retained revision preview and guarded restoration into a separate profile implemented; media integrity, stale-write and cloud-binding isolation checks pass. Off-host/eviction durability gates remain open."
     },
     {
       "id": "M12",
@@ -480,7 +480,7 @@
       "externalDependencies": "Hosting/domain/storage/KMS/backup ownership and any commercial/notification/voice providers; technology families are selected, services are not provisioned.",
       "parallelWork": "Backend foundation runs before React through B01/B02. Resource and commercial-provider research may proceed in parallel; product integration follows local recovery support.",
       "implementationStatus": "implemented-local-with-open-parity-gates",
-      "qualification": "See docs/IMPLEMENTATION.md and current qualification artifacts. Code presence does not close all acceptance gates."
+      "qualification": "Recipient-bound invitations, role updates, two-party ownership transfer, activity view and step-up return UI implemented; optional commercial/provider contracts remain open."
     },
     {
       "id": "M14",
@@ -548,7 +548,7 @@
       "externalDependencies": "Complete required media/corpora, backend staging, target devices and product decisions. Scope reductions require an explicit recorded decision.",
       "parallelWork": "Assign one writer to shared contracts; use independent review.",
       "implementationStatus": "local-qualification-passed-with-open-original-parity-and-device-gates",
-      "qualification": "planning/qualification.json: 85 domain/web/API tests, 28 browser checks, actual Keycloak virtual-passkey and original AVRT flows; physical/original parity gates remain open."
+      "qualification": "32 domain, 64 web/data/runtime, 10 real PostgreSQL API and 64 stable Docker browser checks passed. Actual Keycloak virtual-passkey lifecycle and encrypted restore passed. Bounded physical Chrome observations do not close full device or release gates."
     },
     {
       "id": "M16",
@@ -576,7 +576,7 @@
       "externalDependencies": "Chosen hosting/backend environment and release authorization; production deployment requires a chosen environment and release authorization.",
       "parallelWork": "Assign one writer to shared contracts; use independent review.",
       "implementationStatus": "local-release-package-prepared",
-      "qualification": "Docker candidate and operations/user guidance prepared; local encrypted restore drill passes; production promotion, upgrade/rollback, off-host recovery and release gates remain open."
+      "qualification": "Private Ubuntu LAN configuration/operator tooling and guides prepared; local encrypted restore passed; actual LAN DNS/HTTPS/trust, deployment and release gates remain open."
     }
   ],
   "planningRevision": "node-docker-passkey-security"

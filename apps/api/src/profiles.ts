@@ -52,7 +52,7 @@ export function registerProfiles(app: FastifyInstance, db: Database, auth: Auth,
   });
   app.get('/api/profiles',async request => {
     const s = await auth.actor(request);
-    const rows = await db.query(`SELECT p.id,p.name,p.owner_id AS "ownerId",p.created_at AS "createdAt",m.role,
+    const rows = await db.query(`SELECT p.id,p.name,p.owner_id AS "ownerId",p.owner_id AS "primaryOwnerId",p.owner_id=$1 AS "ownedByMe",p.created_at AS "createdAt",m.role,
       ps.revision FROM profiles p JOIN memberships m ON m.profile_id=p.id
       JOIN profile_snapshots ps ON ps.profile_id=p.id WHERE m.account_id=$1 ORDER BY p.created_at,p.id LIMIT 200`,[s.account_id]);
     return { profiles:rows.rows };
@@ -64,6 +64,7 @@ export function registerProfiles(app: FastifyInstance, db: Database, auth: Auth,
     await db.transaction(async tx => {
       const account = await tx.query('SELECT id FROM app_accounts WHERE id=$1 AND disabled_at IS NULL FOR UPDATE',[s.account_id]);
       if (!account.rowCount) throw new ApiError(403,'account_unavailable');
+      await auth.assertCurrent(tx,s);
       const count = await tx.query('SELECT count(*)::int AS count FROM profiles WHERE owner_id=$1',[s.account_id]);
       if (count.rows[0].count >= 100) throw new ApiError(409,'profile_limit_reached');
       await tx.query('INSERT INTO profiles(id,owner_id,name) VALUES($1,$2,$3)',[profileId,s.account_id,body.name]);
@@ -83,6 +84,7 @@ export function registerProfiles(app: FastifyInstance, db: Database, auth: Auth,
     const s = await auth.actor(request,true), {id:profileId} = profileParams.parse(request.params);
     const body = z.object({name:z.string().trim().min(1).max(120)}).strict().parse(request.body);
     await db.transaction(async tx => { await authorize(tx,s.account_id,profileId,'manage',true);
+      await auth.assertCurrent(tx,s);
       await tx.query('UPDATE profiles SET name=$2,updated_at=now() WHERE id=$1',[profileId,body.name]);
       await audit(tx,s.account_id,profileId,'profile.updated',profileId); });
     return {id:profileId,name:body.name};
@@ -90,6 +92,7 @@ export function registerProfiles(app: FastifyInstance, db: Database, auth: Auth,
   app.delete('/api/profiles/:id',async (request,reply) => {
     const s = await auth.actor(request,true,true), {id:profileId} = profileParams.parse(request.params);
     await db.transaction(async tx => { await authorize(tx,s.account_id,profileId,'manage',true);
+      await auth.assertCurrent(tx,s,true);
       await tx.query('DELETE FROM profiles WHERE id=$1',[profileId]); await audit(tx,s.account_id,profileId,'profile.deleted',profileId); });
     // After authorization metadata is removed, residual files are inaccessible even if filesystem cleanup fails.
     await rm(join(config.mediaDir,profileId),{recursive:true,force:true}).catch(() => {});
@@ -116,6 +119,7 @@ export function registerProfiles(app: FastifyInstance, db: Database, auth: Auth,
     const hash = digest(`${body.baseRevision}:${canonical}`);
     return db.transaction(async tx => {
       await authorize(tx,s.account_id,profileId,'write',true);
+      await auth.assertCurrent(tx,s);
       const old = await tx.query('SELECT actor_id,payload_hash,revision FROM mutations WHERE profile_id=$1 AND mutation_id=$2',[profileId,body.mutationId]);
       if (old.rowCount) {
         if (old.rows[0].actor_id !== s.account_id || old.rows[0].payload_hash !== hash) throw new ApiError(409,'mutation_id_reused');
@@ -159,7 +163,9 @@ export function registerProfiles(app: FastifyInstance, db: Database, auth: Auth,
     const body = z.object({accountId:id,role:roleSchema}).strict().parse(request.body);
     await db.transaction(async tx => {
       const profile = await authorize(tx,s.account_id,profileId,'manage',true);
+      await auth.assertCurrent(tx,s,true);
       if (body.accountId === profile.owner_id && body.role !== 'owner') throw new ApiError(409,'primary_owner_required');
+      if(!(await tx.query('SELECT 1 FROM memberships WHERE profile_id=$1 AND account_id=$2',[profileId,body.accountId])).rowCount)throw new ApiError(409,'membership_requires_invitation');
       const account = await tx.query('SELECT id FROM app_accounts WHERE id=$1 AND disabled_at IS NULL',[body.accountId]);
       if (!account.rowCount) throw new ApiError(400,'member_account_unavailable');
       await tx.query(`INSERT INTO memberships(profile_id,account_id,role) VALUES($1,$2,$3)
@@ -172,6 +178,7 @@ export function registerProfiles(app: FastifyInstance, db: Database, auth: Auth,
     const s = await auth.actor(request,true,true), {id:profileId,accountId} = z.object({id,accountId:id}).parse(request.params);
     await db.transaction(async tx => {
       const profile = await authorize(tx,s.account_id,profileId,'manage',true);
+      await auth.assertCurrent(tx,s,true);
       if (accountId === profile.owner_id) throw new ApiError(409,'primary_owner_required');
       await tx.query('DELETE FROM memberships WHERE profile_id=$1 AND account_id=$2',[profileId,accountId]);
       await audit(tx,s.account_id,profileId,'membership.removed',accountId);
@@ -189,6 +196,7 @@ export function registerProfiles(app: FastifyInstance, db: Database, auth: Auth,
     const backupId = randomUUID();
     const backup = await db.transaction(async tx => {
       await authorize(tx,s.account_id,profileId,'manage',true);
+      await auth.assertCurrent(tx,s);
       const count = await tx.query('SELECT count(*)::int AS count FROM backups WHERE profile_id=$1',[profileId]);
       if (count.rows[0].count >= 100) throw new ApiError(409,'backup_limit_reached');
       const result = await tx.query(`INSERT INTO backups(id,profile_id,created_by,label,revision,snapshot)
@@ -210,6 +218,7 @@ export function registerProfiles(app: FastifyInstance, db: Database, auth: Auth,
   app.delete('/api/profiles/:id/backups/:backupId',async (request,reply) => {
     const s = await auth.actor(request,true), {id:profileId,backupId} = z.object({id,backupId:id}).parse(request.params);
     await db.transaction(async tx => { await authorize(tx,s.account_id,profileId,'manage',true);
+      await auth.assertCurrent(tx,s);
       const deleted = await tx.query('DELETE FROM backups WHERE id=$1 AND profile_id=$2 RETURNING id',[backupId,profileId]);
       if (!deleted.rowCount) throw new ApiError(404,'backup_not_found');
       await audit(tx,s.account_id,profileId,'backup.deleted',backupId); });
@@ -220,22 +229,5 @@ export function registerProfiles(app: FastifyInstance, db: Database, auth: Auth,
     await authorize(db,s.account_id,profileId,'audit');
     return {events:(await db.query(`SELECT id,actor_id AS "actorId",action,resource_id AS "resourceId",created_at AS "createdAt"
       FROM audit_events WHERE profile_id=$1 ORDER BY created_at DESC LIMIT 200`,[profileId])).rows};
-  });
-  app.get('/api/account',async request => {
-    const s = await auth.actor(request);
-    return {id:s.account_id,displayName:s.display_name};
-  });
-  app.delete('/api/account',async request => {
-    const s = await auth.actor(request,true,true);
-    await db.transaction(async tx => {
-      await tx.query('SELECT id FROM app_accounts WHERE id=$1 FOR UPDATE',[s.account_id]);
-      const owned = await tx.query('SELECT id FROM profiles WHERE owner_id=$1 LIMIT 1',[s.account_id]);
-      if (owned.rowCount) throw new ApiError(409,'owned_profiles_require_resolution');
-      await tx.query('UPDATE app_accounts SET disabled_at=now(),display_name=\'Deleted account\' WHERE id=$1',[s.account_id]);
-      await tx.query('DELETE FROM memberships WHERE account_id=$1',[s.account_id]);
-      await tx.query('DELETE FROM sessions WHERE account_id=$1',[s.account_id]);
-      await audit(tx,s.account_id,null,'account.disabled');
-    });
-    return {deleted:true,identityProviderAccountDeleted:false};
   });
 }

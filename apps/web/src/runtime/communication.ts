@@ -1,6 +1,6 @@
 import { type Board, type Card, resolveFolder, homeForGrid } from '@avaz/domain';
 import { localPredictions } from './prediction';
-export interface Location { id:string; label:string; linkedContext?:string }
+export interface Location { id:string; label:string; linkedContext?:string; frozen?:true }
 export interface Token { id:string; text:string; cardId?:string; sourceText?:string; symbol?:string; image?:string; audio?:string }
 export interface TapResult { token?:Token; speech?:Card; route?:Location; returnHome?:boolean; returnBack?:boolean; error?:string; video?:Extract<NonNullable<Card['action']>,{type:'youtube'}> }
 export interface TapContext { folderId?:string; pathDepth?:number; online?:boolean }

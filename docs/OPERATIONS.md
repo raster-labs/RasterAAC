@@ -22,9 +22,9 @@ docker compose -p avaz-react -f compose.yaml run --rm --no-deps migrate
 docker compose -p avaz-react -f compose.yaml up --detach --no-deps --wait api
 ```
 
-Run the application migration before serving the new API. Migration 002 restricts audit-event mutations; do not replace migrations with ad hoc permission changes. A Keycloak version/schema upgrade is separate: take and test a backup, stop its runtime, run the supported migration job, then start the runtime in schema-validation mode. Its realm importer skips existing realms, so changing a JSON file and restarting does not update an existing realm. Use a reviewed supported administrative change for that case.
+Run the application migration before serving the new API. Migration 002 restricts audit-event mutations; migration 003 adds invitation, session and identity-lifecycle state; do not replace migrations with ad hoc permission changes. A Keycloak version/schema upgrade is separate: take and test a backup, stop its runtime, run the supported migration job, then start the runtime in schema-validation mode. Its realm importer skips existing realms, so changing a JSON file and restarting does not update an existing realm. Use a reviewed supported administrative change for that case.
 
-`node scripts/dev-stack.mjs down` stops this project without deleting volumes. Do not use volume deletion as a restart or recovery shortcut. Production uses the separate `compose.production.yaml`, required deployment inputs and promoted image digests; never combine it with the development file.
+`node scripts/dev-stack.mjs down` stops this project without deleting volumes. Do not use volume deletion as a restart or recovery shortcut. Public production uses the separate `compose.production.yaml`, required deployment inputs and promoted image digests. The selected private Ubuntu deployment uses `compose.lan.yaml` and the [LAN guide](LAN-DEPLOYMENT.md). Never combine either standalone definition with the development file. The backup helper in this runbook targets the development project; it is not a qualified LAN backup runner.
 
 ## Encrypted local backup
 
@@ -70,3 +70,11 @@ On failure, inspect the bounded error and service status. Confirm the API restar
 ## Production recovery still required
 
 Assign owners for off-host encrypted storage, separate key custody/KMS, retention, deletion, monitoring, backup scheduling, RPO/RTO, PostgreSQL WAL/PITR and restore exercises on a separate host. Recovery must also establish current runtime secrets, roles/grants, identity-server compatibility, durable media permissions and controlled application cutover. Retest passkey login/session revocation after restoring identity state; credential revocation and sessions may have changed since capture. Single-host Compose and this local drill do not establish high availability or meet a production recovery objective.
+
+## Identity lifecycle startup
+
+The lifecycle service requires the new private `identity_lifecycle_client_secret` in the API and identity secret mounts. `scripts/dev-secrets.mjs` creates it once without replacing existing values. The local `dev-stack.mjs up` starts lifecycle management disabled, verifies the live Keycloak policy through `configure-lifecycle.mjs verify`, then enables it only after success. A stale evidence file does not enable it. If verification fails, normal local AAC remains available and lifecycle routes fail closed.
+
+For an existing local realm, review `node infra/keycloak/configure-lifecycle.mjs plan`, then use its `apply` operation and rerun startup. Applying policy signs out existing identity sessions. The normal realm importer does not update an existing realm. These helpers target this isolated development realm. Production policy verification, SMTP, operator credentials and the explicit `KEYCLOAK_LIFECYCLE_POLICY_VERIFIED` deployment setting require their own controlled rollout.
+
+[Identity lifecycle operations](../infra/keycloak/LIFECYCLE.md) documents new-account invitations, surviving-passkey recovery and pending provider jobs. Never clear an account's pending identity flag to bypass unfinished revocation. The designated operator must investigate failed jobs and restore the provider operation first.

@@ -79,6 +79,7 @@ export function registerMedia(app: FastifyInstance,db: Database,auth: Auth,confi
     try {
       await db.transaction(async tx => {
         await authorize(tx,s.account_id,profileId,'write',true);
+        await auth.assertCurrent(tx,s);
         const usage=await tx.query('SELECT count(*)::int AS count,coalesce(sum(byte_size),0)::bigint AS bytes FROM media WHERE profile_id=$1',[profileId]);
         if (usage.rows[0].count>=10000 || Number(usage.rows[0].bytes)+data.length>1024*1024*1024) throw new ApiError(409,'media_quota_exceeded');
         await mkdir(join(config.mediaDir,profileId),{recursive:true,mode:0o700});
@@ -110,6 +111,7 @@ export function registerMedia(app: FastifyInstance,db: Database,auth: Auth,confi
       if (!result.rowCount) throw new ApiError(404,'media_not_found');
       const profile=result.rows[0].profile_id;
       await authorize(tx,s.account_id,profile,'write',true);
+      await auth.assertCurrent(tx,s);
       // Conservative retention: immutable backups retain the entire profile media set.
       const retained=await tx.query('SELECT 1 FROM backups WHERE profile_id=$1 LIMIT 1',[profile]);
       const referenced=await tx.query('SELECT 1 FROM profile_snapshots WHERE profile_id=$1 AND position($2 in snapshot::text)>0',[profile,id]);

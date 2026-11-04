@@ -39,3 +39,19 @@ Bulk resource import previews exact image/audio path matches. Choose root-folder
 The local caregiver passphrase prevents accidental settings/editor changes. It does not protect data from the owner of an unlocked device. Server roles protect online profiles; disconnected local copies cannot be remotely retracted. Keep backups and this browser profile private on shared devices.
 
 For current supported behavior and unresolved original-app requirements, see [implementation status](IMPLEMENTATION.md) and [qualification evidence](QUALIFICATION.md).
+
+## Frozen cards
+
+Choose **Edit board**, select a word or folder, then **Freeze selected**. It moves into a fixed bottom row for the current picture preset. The original folder position is preserved; **Unfreeze selected** restores that position. **Manage frozen cards** lists all saved pins, including imported entries beyond the visible row. Hidden pins keep their blank slot. Change the picture preset in Settings to manage another preset.
+
+In **Settings → Display**, **Show frozen panel** hides or shows the saved row without deleting its cards. Frozen folders remember where you entered them. Choosing another frozen folder replaces the earlier frozen branch; **Back** returns to the starting folder. Your sentence stays intact. Presets with only one row have no frozen strip.
+
+## Account and shared access
+
+Caregiver accounts are invitation-only. An account operator supplies the initial enrollment invitation. Register a passkey, then open **Account & cloud**. Local communication works independently of sign-in.
+
+In **Account**, give your sharing code to a profile owner. The owner creates an invitation under **Sharing**; accept it in your Account tab before downloading a separate local copy. Owners can change existing members' roles or revoke cloud access. Revocation does not erase downloaded local copies.
+
+The primary owner can request ownership transfer to an existing member. The recipient has 15 minutes to accept with a fresh passkey confirmation; the former primary owner becomes a caregiver.
+
+Use **Account** to add a second passkey, inspect application sessions, revoke sessions, or sign out everywhere. Passkey removal requires a remaining passkey, signs out application sessions immediately, and then completes through the identity service. Account changes may require **Confirm passkey again**. If every passkey is lost, contact the designated account operator; there is no automatic email-only recovery.

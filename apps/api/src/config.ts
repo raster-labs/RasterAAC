@@ -7,6 +7,7 @@ export interface Config {
   encryptionKey?: Buffer; mediaDir: string; insecureLocal: boolean;
   sessionIdleSeconds: number; sessionMaxSeconds: number; stepUpSeconds: number;
   snapshotMaxBytes: number;
+  adminClientId?: string; adminClientSecret?: string; lifecyclePolicyVerified?: boolean;
 }
 function secret(env: NodeJS.ProcessEnv, name: string): string | undefined {
   if (env[name] && env[`${name}_FILE`]) throw new Error(`Specify only ${name} or ${name}_FILE`);
@@ -46,8 +47,11 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     migrationDatabaseUrl: secret(env, 'MIGRATION_DATABASE_URL'), issuer, internalIssuer,
     clientId: env.OIDC_CLIENT_ID || 'avaz-bff', clientSecret: secret(env, 'OIDC_CLIENT_SECRET'),
     encryptionKey, mediaDir: resolve(env.MEDIA_DIR || './.local/media'), insecureLocal,
-    sessionIdleSeconds: 15 * 60, sessionMaxSeconds: 8 * 60 * 60, stepUpSeconds: 5 * 60, snapshotMaxBytes };
+    sessionIdleSeconds: 15 * 60, sessionMaxSeconds: 8 * 60 * 60, stepUpSeconds: 5 * 60, snapshotMaxBytes,
+    adminClientId: env.OIDC_ADMIN_CLIENT_ID, adminClientSecret: secret(env,'OIDC_ADMIN_CLIENT_SECRET'),
+    lifecyclePolicyVerified: env.KEYCLOAK_LIFECYCLE_POLICY_VERIFIED==='true' };
 }
+export function lifecycleConfigured(c: Config): boolean { return identityConfigured(c)&&!!c.adminClientId&&!!c.adminClientSecret&&c.lifecyclePolicyVerified===true; }
 export function identityConfigured(c: Config): boolean {
   return !!(c.databaseUrl && c.issuer && c.internalIssuer && c.clientSecret && c.encryptionKey);
 }

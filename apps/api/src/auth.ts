@@ -1,8 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import type { FastifyInstance, FastifyRequest, FastifyReply } from 'fastify';
-import { type Config, identityConfigured } from './config.js';
-import { Database, audit } from './db.js';
+import { type Config, identityConfigured, lifecycleConfigured } from './config.js';
+import { Database, audit, type Queryable } from './db.js';
 import { ApiError } from './errors.js';
 import { decryptJson, digest, encryptJson, pkceChallenge, randomToken, safeEqual } from './crypto.js';
 import { Oidc, type Tokens } from './oidc.js';
@@ -12,7 +12,7 @@ export interface Session {
   oidc_sid: string | null; csrf_token: string; encrypted_tokens: string; auth_time: string;
   access_expires_at: Date; expires_at: Date; last_seen_at: Date;
 }
-interface LoginData { nonce: string; verifier: string; returnTo: string; initiatedAt: number; accountId?: string; oldSessionHash?: string }
+interface LoginData { nonce: string; verifier: string; returnTo: string; initiatedAt: number; accountId?: string; oldSessionHash?: string; action?: 'add-passkey' }
 export class Auth {
   readonly sessionCookie: string; readonly transactionCookie: string;
   constructor(readonly db: Database, readonly config: Config, readonly oidc: Oidc) {
@@ -23,6 +23,7 @@ export class Auth {
     return { path: '/', httpOnly: true, secure: !this.config.insecureLocal,
       sameSite: transaction ? 'lax' as const : 'strict' as const };
   }
+  clearSession(reply:FastifyReply){reply.clearCookie(this.sessionCookie,this.cookieOptions());}
   private tokenHash(request: FastifyRequest): string | undefined {
     const token = request.cookies[this.sessionCookie];
     return token && /^[\w-]{43}$/.test(token) ? digest(token) : undefined;
@@ -71,6 +72,17 @@ export class Auth {
     if (Date.now() / 1000 - Number(session.auth_time) > this.config.stepUpSeconds)
       throw new ApiError(403, 'step_up_required', { loginUrl: '/auth/login?stepUp=true' });
   }
+  // Call after resource locks: revocation committed while this request waited must win.
+  // The session share lock linearizes subsequent mutation against session deletion.
+  async assertCurrent(tx: Queryable, session: Session, recent = false): Promise<void> {
+    const result = await tx.query(`SELECT s.auth_time FROM sessions s
+      JOIN app_accounts a ON a.id=s.account_id AND a.disabled_at IS NULL AND NOT a.identity_pending
+      WHERE s.token_hash=$1 AND s.account_id=$2 AND s.expires_at>now()
+      AND s.last_seen_at>now()-($3*interval '1 second') FOR SHARE OF s`,
+      [session.token_hash,session.account_id,this.config.sessionIdleSeconds]);
+    if (!result.rowCount) throw new ApiError(401,'authentication_required');
+    if (recent) this.stepUp({...session,auth_time:result.rows[0].auth_time});
+  }
   async actor(request: FastifyRequest, mutation = false, recent = false): Promise<Session> {
     const s = (await this.session(request))!;
     if (mutation) this.csrf(request, s);
@@ -87,13 +99,14 @@ export class Auth {
     });
     app.get('/auth/login', { config: { rateLimit: { max: 20, timeWindow: '1 minute' } } }, async (request, reply) => {
       this.oidc.requireConfigured();
-      const query = z.object({ stepUp: z.enum(['true','false']).optional(), returnTo: z.string().max(1000).optional() }).parse(request.query);
-      const existing = query.stepUp === 'true' ? await this.actor(request) : undefined;
+      const query = z.object({ stepUp: z.enum(['true','false']).optional(), action:z.literal('add-passkey').optional(), returnTo: z.string().max(1000).optional() }).parse(request.query);
+      if(query.action&&!lifecycleConfigured(this.config))throw new ApiError(503,'identity_lifecycle_unavailable');
+      const existing = query.stepUp === 'true'||query.action ? await this.actor(request) : undefined;
       const destination = new URL(query.returnTo || '/', this.config.appOrigin);
       if (destination.origin !== this.config.appOrigin || destination.username || destination.password) throw new ApiError(400, 'invalid_return_url');
       const state = randomToken(), binding = randomToken(), hash = digest(state), verifier = randomToken(), nonce = randomToken();
       const data: LoginData = { nonce, verifier, returnTo: destination.href, initiatedAt: Date.now() / 1000,
-        accountId: existing?.account_id, oldSessionHash: this.tokenHash(request) };
+        accountId: existing?.account_id, oldSessionHash: this.tokenHash(request),action:query.action };
       await this.db.query('DELETE FROM login_transactions WHERE expires_at<now()');
       await this.db.query('INSERT INTO login_transactions(state_hash,binding_hash,encrypted_payload,expires_at) VALUES($1,$2,$3,now()+interval \'5 minutes\')',
         [hash, digest(binding), encryptJson(data, this.config.encryptionKey!, hash)]);
@@ -102,7 +115,7 @@ export class Auth {
       url.search = new URLSearchParams({ client_id: this.config.clientId, response_type: 'code', scope: 'openid profile',
         redirect_uri: `${this.config.appOrigin}/auth/callback`, state, nonce, code_challenge: pkceChallenge(verifier),
         code_challenge_method: 'S256', max_age: existing ? '0' : String(this.config.sessionMaxSeconds),
-        ...(existing ? { prompt: 'login' } : {}) }).toString();
+        ...(existing ? { prompt: 'login' } : {}),...(query.action?{kc_action:'webauthn-register-passwordless'}:{}) }).toString();
       return reply.header('Cache-Control','no-store').redirect(url.href);
     });
     app.get('/auth/callback', async (request, reply) => {
@@ -127,16 +140,19 @@ export class Auth {
       const token = randomToken(), tokenHash = digest(token), csrf = randomToken();
       await this.db.transaction(async tx => {
         const account = await tx.query(`INSERT INTO app_accounts(id,issuer,subject,display_name) VALUES($1,$2,$3,$4)
-          ON CONFLICT(issuer,subject) DO UPDATE SET display_name=EXCLUDED.display_name RETURNING id,disabled_at`,
+          ON CONFLICT(issuer,subject) DO UPDATE SET display_name=EXCLUDED.display_name RETURNING id,disabled_at,identity_pending,login_not_before`,
           [randomUUID(), this.config.issuer, claims.sub, String(claims.name || claims.preferred_username || 'Account').slice(0,120)]);
         const row = account.rows[0];
         if (row.disabled_at || data.accountId && row.id !== data.accountId) throw new ApiError(403, 'account_unavailable');
+        if(row.identity_pending)throw new ApiError(409,'identity_change_pending');
+        const cutoff=new Date(row.login_not_before).getTime()/1000;
+        if(data.initiatedAt<cutoff||Number(claims.auth_time)<Math.floor(cutoff))throw new ApiError(401,'fresh_authentication_required');
         if (data.oldSessionHash) await tx.query('DELETE FROM sessions WHERE token_hash=$1', [data.oldSessionHash]);
         await tx.query(`INSERT INTO sessions(token_hash,account_id,issuer,subject,oidc_sid,csrf_token,encrypted_tokens,auth_time,access_expires_at,expires_at)
           VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`, [tokenHash,row.id,this.config.issuer,claims.sub,
           typeof claims.sid === 'string' ? claims.sid : null,csrf,encryptJson(tokens,this.config.encryptionKey!,tokenHash),claims.auth_time,
           new Date(Date.now()+tokens.expires_in*1000),new Date(Date.now()+this.config.sessionMaxSeconds*1000)]);
-        await audit(tx,row.id,null,data.accountId ? 'session.step_up' : 'session.login');
+        await audit(tx,row.id,null,data.action?'passkey.registration_returned':data.accountId ? 'session.step_up' : 'session.login');
       });
       reply.setCookie(this.sessionCookie,token,{...this.cookieOptions(),maxAge:this.config.sessionMaxSeconds});
       return reply.redirect(data.returnTo);

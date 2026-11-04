@@ -4,6 +4,7 @@ import { repository, importSQLite, parseBackup, type MediaRecord } from '../data
 import { Field, download } from './common';
 import { PhraseLibrary } from './PhraseLibrary';
 import { AvrtImport } from './AvrtImport';
+import { RecoverySnapshots } from './RecoverySnapshots';
 import { planResources, prepareResources } from '../data/resource-import';
 
 type Tab = 'phrases' | 'history' | 'profiles' | 'import' | 'storage';
@@ -142,6 +143,7 @@ export function Library({ board, onSave, onOpenProfile, onNotice, initialTab = '
         {resourcePanel}
         <h3>Back up this profile</h3><p>Downloads vocabulary, raw imported data, settings, phrases, history and locally stored media. Keep personal backups private.</p>
         <button className="primary" disabled={busy} onClick={() => void run(exportCurrent)}>Download complete backup</button>
+        <RecoverySnapshots key={board.id} board={board} busy={busy} run={run} onOpenProfile={onOpenProfile} onNotice={onNotice}/>
         <h3>Share the current folder</h3>
         <p><strong>{board.placements[exportFolderId]?.label || 'Current folder'}</strong>{folderSummary.closure && <> · {folderSummary.closure.cardIds.size.toLocaleString()} placements, including {folderSummary.closure.dependencyCount.toLocaleString()} additional linked-folder or jump dependencies.</>}</p>
         <p>The folder pack includes required linked content and its local pictures and recordings. Unrelated vocabulary, history, phrases, account metadata and profile settings are excluded. Links can include content outside this folder.</p>

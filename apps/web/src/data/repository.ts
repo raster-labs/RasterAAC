@@ -1,5 +1,5 @@
 import { currentMediaReferences } from '../runtime/cloud-media';
-import { type Board, type ProfileSummary, type WebBackup, type BackupMedia, DataValidationError, MAX_MEDIA_BYTES, MEDIA_MIME_TYPES,
+import { type Board, type ProfileSummary, type WebBackup, type BackupMedia, DataValidationError, MAX_MEDIA_BYTES, MAX_BACKUP_BYTES, MEDIA_MIME_TYPES,
   validateBoard, validateBackupMedia, encodeBase64, decodeBase64, exportBackup, sha256, newId, createFolderPack, folderClosure, folderPackEntry, appendFolderPack } from '@avaz/domain';
 import { type ResourceBatch, MAX_RESOURCE_BYTES, MAX_RESOURCE_FILES, normalizeResourcePath, validateResourceBlob } from './resource-import';
 
@@ -12,6 +12,8 @@ export class RevisionConflictError extends Error {
 }
 export interface MediaRecord { id: string; profileId: string; blob: Blob; sha256: string; size: number; mime: string; createdAt: string }
 export interface RepositoryOptions { databaseName?: string; indexedDB?: IDBFactory }
+export interface RecoveryPreview { profileId: string; snapshotRevision: number; currentRevision: number; snapshotHash: string; board: Board; mediaCount: number; mediaBytes: number }
+interface SnapshotGuard { profileId: string; revision: number; snapshotRevision: number; serialized: string }
 export function createRepository(options: RepositoryOptions = {}) {
   let connection: Promise<IDBDatabase> | undefined;
   const factory = () => options.indexedDB ?? globalThis.indexedDB;
@@ -55,7 +57,7 @@ export function createRepository(options: RepositoryOptions = {}) {
       }; request.onerror = () => reject(request.error);
     });
   }
-  async function commit(board: Board, expectedRevision: number, media: MediaRecord[] = [], signal?: AbortSignal): Promise<Board> {
+  async function commit(board: Board, expectedRevision: number, media: MediaRecord[] = [], signal?: AbortSignal, guard?: SnapshotGuard): Promise<Board> {
     if (signal?.aborted) throw new DOMException('Import canceled', 'AbortError');
     validateBoard(board);
     const snapshot = structuredClone(board);
@@ -72,6 +74,7 @@ export function createRepository(options: RepositoryOptions = {}) {
         const current = request.result as Board | undefined;
         const actual = current?.revision ?? 0;
         if (actual !== expectedRevision) { failure = new RevisionConflictError(expectedRevision, actual); transaction.abort(); return; }
+        const write = () => {
         saved = { ...snapshot, revision: actual + 1, updatedAt: new Date().toISOString() };
         profiles.put(saved);
         const previous = transaction.objectStore('snapshots');
@@ -84,6 +87,18 @@ export function createRepository(options: RepositoryOptions = {}) {
           lookup.onsuccess = () => {
             if (lookup.result && lookup.result.sha256 !== item.sha256) { failure = new DataValidationError('A media identifier already contains different bytes. Import this backup as a new profile.'); transaction.abort(); }
             else store.put(item);
+          };
+        }
+        };
+        if (!guard) write();
+        else {
+          const source = profiles.get(guard.profileId), retained = transaction.objectStore('snapshots').get([guard.profileId, guard.snapshotRevision]);
+          retained.onsuccess = () => {
+            try {
+            if (!source.result || source.result.revision !== guard.revision) { failure = new RevisionConflictError(guard.revision, source.result?.revision ?? 0); transaction.abort(); return; }
+            if (!retained.result || JSON.stringify(retained.result.board) !== guard.serialized) { failure = new DataValidationError('This recovery revision changed or is no longer retained. Refresh the recovery list.'); transaction.abort(); return; }
+            write();
+            } catch (error) { failure = error instanceof Error ? error : new Error('Recovery was interrupted.'); transaction.abort(); }
           };
         }
       };
@@ -114,8 +129,63 @@ export function createRepository(options: RepositoryOptions = {}) {
   async function listSnapshots(profileId: string): Promise<Board[]> {
     const db = await open(); return new Promise((resolve, reject) => {
       const request = db.transaction('snapshots', 'readonly').objectStore('snapshots').index('profileId').getAll(profileId);
-      request.onsuccess = () => resolve(request.result.map(row => row.board as Board).sort((a, b) => b.revision - a.revision)); request.onerror = () => reject(request.error);
+      request.onsuccess = () => { try { const boards = request.result.map(row => { validateBoard(row.board); if (row.board.id !== profileId || row.board.revision !== row.revision) throw new DataValidationError('A retained recovery revision has inconsistent identity.'); return row.board as Board; }); resolve(boards.sort((a, b) => b.revision - a.revision)); } catch (error) { reject(error); } }; request.onerror = () => reject(request.error);
     });
+  }
+  async function checkedSnapshot(profileId: string, snapshotRevision: number): Promise<{ board: Board; currentRevision: number; serialized: string; hash: string; media: MediaRecord[]; bytes: number }> {
+    if (typeof profileId !== 'string' || !profileId || profileId.length > 256 || !Number.isSafeInteger(snapshotRevision) || snapshotRevision < 1) throw new DataValidationError('Choose a valid retained recovery revision.');
+    const db = await open();
+    const snapshot = await new Promise<{ board: Board; currentRevision: number; media: MediaRecord[] }>((resolve, reject) => {
+      let board: Board, currentRevision: number, failure: Error | undefined; const media: MediaRecord[] = [];
+      const tx = db.transaction(['profiles', 'snapshots', 'media'], 'readonly');
+      const current = tx.objectStore('profiles').get(profileId), retained = tx.objectStore('snapshots').get([profileId, snapshotRevision]);
+      retained.onsuccess = () => {
+        try {
+          if (!current.result || !retained.result) throw new DataValidationError('This recovery revision is no longer retained. Refresh the recovery list.');
+          board = retained.result.board; validateBoard(board);
+          if (board.id !== profileId || board.revision !== snapshotRevision) throw new DataValidationError('The recovery revision has inconsistent identity.');
+          currentRevision = current.result.revision;
+          const ids = currentMediaReferences(board); if (ids.size > 10000) throw new DataValidationError('This recovery revision contains too many media references.');
+          for (const id of ids) {
+            const lookup = tx.objectStore('media').get([profileId, id]);
+            lookup.onsuccess = () => { if (!lookup.result) { failure = new DataValidationError('A picture or recording needed by this recovery revision is missing. The active profile is unchanged.'); tx.abort(); } else media.push(lookup.result); };
+          }
+        } catch (error) { failure = error instanceof Error ? error : new Error('The recovery revision could not be read.'); tx.abort(); }
+      };
+      tx.oncomplete = () => resolve({ board, currentRevision, media }); tx.onabort = () => reject(failure ?? tx.error); tx.onerror = () => {};
+    });
+    const serialized = JSON.stringify(snapshot.board);
+    if (new TextEncoder().encode(serialized).length > MAX_BACKUP_BYTES) throw new DataValidationError('This recovery revision exceeds the 128 MiB profile limit.');
+    const extension: Record<string,string> = { 'image/png':'png','image/jpeg':'jpg','image/webp':'webp','image/gif':'gif','audio/mpeg':'mp3','audio/wav':'wav','audio/x-wav':'wav','audio/ogg':'ogg','audio/mp4':'m4a','audio/x-m4a':'m4a','audio/webm':'webm','video/webm':'webm' };
+    const canonical = (mime: string) => mime === 'audio/x-wav' ? 'audio/wav' : mime === 'audio/x-m4a' ? 'audio/mp4' : mime === 'video/webm' ? 'audio/webm' : mime;
+    let bytes = 0; const kinds = new Map<string, Set<string>>();
+    const addKind = (value: string | undefined, kind: string) => { if (value?.startsWith('media:')) { const id=value.slice(6), set=kinds.get(id)??new Set<string>();set.add(kind);kinds.set(id,set); } };
+    for (const card of Object.values(snapshot.board.placements)) { addKind(card.image ?? (card.pictureId ? snapshot.board.pictures[card.pictureId]?.image : undefined), 'image'); addKind(card.audio, 'audio'); }
+    const announcement=snapshot.board.settings.mistake_button_audio_data;
+    if (['tts','customAudio'].includes(String(snapshot.board.settings.mistake_button_audio_type)) && typeof announcement==='string') addKind(announcement,'audio');
+    const required = currentMediaReferences(snapshot.board);
+    for (const item of snapshot.media) {
+      if (item.profileId !== profileId || !required.has(item.id) || !MEDIA_MIME_TYPES.has(item.mime) || !(item.blob instanceof Blob) || !Number.isSafeInteger(item.size) || item.size < 1 || item.size > MAX_MEDIA_BYTES || item.blob.size !== item.size || item.blob.type.split(';')[0].toLowerCase() !== item.mime || typeof item.sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(item.sha256)) throw new DataValidationError('A recovery media record has invalid size, identity or type.');
+      bytes += item.size; if (bytes > MAX_BACKUP_BYTES) throw new DataValidationError('Recovery media exceeds the 128 MiB limit.');
+      const checked=await validateResourceBlob(item.blob,`recovery.${extension[item.mime]}`);
+      if (checked.sha256 !== item.sha256 || checked.mime !== canonical(item.mime) || [...kinds.get(item.id)??[]].some(kind=>!checked.mime.startsWith(`${kind}/`))) throw new DataValidationError('A recovery picture or recording failed its integrity or type check. The active profile is unchanged.');
+    }
+    return { ...snapshot, serialized, hash: await sha256(serialized), bytes };
+  }
+  async function previewSnapshot(profileId: string, snapshotRevision: number): Promise<RecoveryPreview> {
+    const value = await checkedSnapshot(profileId, snapshotRevision);
+    return { profileId, snapshotRevision, currentRevision: value.currentRevision, snapshotHash: value.hash, board: value.board, mediaCount: value.media.length, mediaBytes: value.bytes };
+  }
+  async function restoreSnapshotCopy(preview: Pick<RecoveryPreview, 'profileId' | 'snapshotRevision' | 'currentRevision' | 'snapshotHash'>): Promise<Board> {
+    if (!preview || !Number.isSafeInteger(preview.currentRevision) || preview.currentRevision < 1 || typeof preview.snapshotHash !== 'string' || !/^[a-f0-9]{64}$/.test(preview.snapshotHash)) throw new DataValidationError('Preview a valid recovery revision before restoring.');
+    const value = await checkedSnapshot(preview.profileId, preview.snapshotRevision);
+    if (value.currentRevision !== preview.currentRevision) throw new RevisionConflictError(preview.currentRevision, value.currentRevision);
+    if (value.hash !== preview.snapshotHash) throw new DataValidationError('The recovery revision changed after preview. Refresh the recovery list.');
+    const now = new Date().toISOString(), board = structuredClone(value.board); board.id = newId('profile'); board.revision = 0;
+    board.name = `${board.name.slice(0, 160)} · recovered revision ${preview.snapshotRevision}`; board.createdAt = now; board.updatedAt = now;
+    for (const key of Object.keys(board.settings)) if (key.startsWith('web_cloud_')) delete board.settings[key];
+    const media = value.media.map(item => ({ ...item, profileId: board.id, createdAt: now }));
+    return commit(board, 0, media, undefined, { profileId: preview.profileId, revision: preview.currentRevision, snapshotRevision: preview.snapshotRevision, serialized: value.serialized });
   }
   async function listMedia(profileId: string): Promise<MediaRecord[]> {
     const db = await open(); return new Promise((resolve, reject) => {
@@ -255,7 +325,7 @@ export function createRepository(options: RepositoryOptions = {}) {
     return () => { listeners.delete(listener); if (!listeners.size) { channel?.close(); channel = undefined; } };
   }
   async function close(): Promise<void> { if (connection) (await connection).close(); connection = undefined; channel?.close(); channel = undefined; }
-  return { loadProfile, listProfiles, saveProfile, deleteProfile, listSnapshots, listMedia, getMedia, putMedia, removeMedia, restoreBackup, exportProfile, exportFolder, appendFolderBackup, attachResourceBatch, subscribe, close };
+  return { loadProfile, listProfiles, saveProfile, deleteProfile, listSnapshots, previewSnapshot, restoreSnapshotCopy, listMedia, getMedia, putMedia, removeMedia, restoreBackup, exportProfile, exportFolder, appendFolderBackup, attachResourceBatch, subscribe, close };
 }
 export const repository = createRepository();
-export const { loadProfile, listProfiles, saveProfile, deleteProfile, listSnapshots, listMedia, getMedia, putMedia, removeMedia, restoreBackup, exportProfile, exportFolder, appendFolderBackup, attachResourceBatch } = repository;
+export const { loadProfile, listProfiles, saveProfile, deleteProfile, listSnapshots, previewSnapshot, restoreSnapshotCopy, listMedia, getMedia, putMedia, removeMedia, restoreBackup, exportProfile, exportFolder, appendFolderBackup, attachResourceBatch } = repository;

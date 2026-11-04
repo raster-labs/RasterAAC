@@ -1,4 +1,4 @@
-import { type Card, type Board, GRID_PRESETS, effectiveProps } from '@avaz/domain';
+import { type Card, type Board, effectiveProps, frozenGridConfiguration, frozenPanelItems } from '@avaz/domain';
 import { captionCard } from './captions';
 
 export function captionCompare(a: string, b: string): number {
@@ -44,11 +44,13 @@ export function arrangeCards(cards: Card[], columns: number, alphabetical: boole
   return [...folders,...arranged].sort((a,b)=>a.row-b.row||a.col-b.col);
 }
 
-export function folderCards(board:Board,parentId:string,linkedContext?:string,editing=false):Card[] {
-  const base=Object.values(board.placements).filter(card=>card.parentId===parentId&&card.grid===board.grid)
+export function folderCards(board:Board,parentId:string,linkedContext?:string,editing=false,options:{includeFrozen?:boolean}={}):Card[] {
+  const configuration=frozenGridConfiguration(board,parentId);
+  const frozen=new Set(configuration.active&&!options.includeFrozen?frozenPanelItems(board).map(item=>item.cardId):[]);
+  const base=Object.values(board.placements).filter(card=>card.parentId===parentId&&card.grid===board.grid&&!frozen.has(card.id))
     .map(card=>effectiveProps(board,card,linkedContext)).sort((a,b)=>a.row-b.row||a.col-b.col);
   if(editing)return base;
-  const preset=GRID_PRESETS[board.grid];
+  const preset=configuration;
   return arrangeCards(base.map(card=>captionCard(board,card)),preset.columns,board.placements[parentId]?.extra?.folderArrangement==='alphabetical',preset.rows).filter(card=>!card.hidden);
 }
 

@@ -1,0 +1,41 @@
+import { useEffect, useState } from 'react';
+import { api } from '../runtime/api';
+import { Field } from './common';
+
+interface Account { id:string;displayName:string;sharingCode:string;ownedProfiles:number;lifecycleAvailable:boolean }
+interface Passkey { id:string;label:string;createdAt:number|string|null }
+interface Session { id:string;current:boolean;createdAt:string;lastSeenAt:string;expiresAt:string }
+interface Invitation { id:string;profileName:string;role:string;expiresAt:string }
+interface Transfer { id:string;profileId:string;profileName:string;fromName:string;expiresAt:string }
+const pendingKey='aac-pending-invitation';
+/** Remove private invitation tokens from the address bar before later navigation. */
+export function captureInvitation():string|undefined {
+  const url=new URL(location.href),token=url.searchParams.get('invitation');
+  if(token){url.searchParams.delete('invitation');history.replaceState(null,'',url.pathname+url.search+url.hash);if(/^[A-Za-z0-9_-]{32,128}$/.test(token)){try{sessionStorage.setItem(pendingKey,token);}catch{}return token;}}
+  try{return sessionStorage.getItem(pendingKey)??undefined;}catch{return undefined;}
+}
+export function AccountSecurity({busy,run,onChanged,onLoggedOut,status,onAuthNavigate}:{busy:boolean;run:(task:()=>Promise<void>)=>Promise<void>;onChanged:()=>Promise<void>;onLoggedOut:()=>Promise<void>;status:(value:string)=>void;onAuthNavigate?:()=>void}) {
+  const [account,setAccount]=useState<Account>();const [passkeys,setPasskeys]=useState<Passkey[]>([]);const [canRemove,setCanRemove]=useState(false);
+  const [sessions,setSessions]=useState<Session[]>([]);const [invitations,setInvitations]=useState<Invitation[]>([]);const [transfers,setTransfers]=useState<Transfer[]>([]);
+  const [pending,setPending]=useState(captureInvitation);const [confirmDisable,setConfirmDisable]=useState('');
+  async function load(){const a=await api<Account>('/api/account');setAccount(a);const [s,i,t]=await Promise.all([api<{sessions:Session[]}>('/api/account/sessions'),api<{invitations:Invitation[]}>('/api/account/invitations'),api<{transfers:Transfer[]}>('/api/account/transfers')]);setSessions(s.sessions);setInvitations(i.invitations);setTransfers(t.transfers);if(a.lifecycleAvailable){const p=await api<{passkeys:Passkey[];canRemove:boolean}>('/api/account/passkeys');setPasskeys(p.passkeys);setCanRemove(p.canRemove);}}
+  useEffect(()=>{void run(load);},[]);
+  async function accept(token?:string,id?:string){await api(id?`/api/account/invitations/${id}/accept`:'/api/account/invitations/accept',{method:'POST',body:JSON.stringify(token?{token}:{})});if(token){try{sessionStorage.removeItem(pendingKey);}catch{}setPending(undefined);}await load();await onChanged();status('Invitation accepted. Select the shared profile to download a separate local copy.');}
+  return <section aria-label="Account security">
+    <p>Confirm your passkey again before changing account access. Local communication remains available when you sign out.</p>
+    <a className="button" onClick={onAuthNavigate} href="/auth/login?stepUp=true&returnTo=%2F%3Faccount%3Dsecurity">Confirm passkey again</a>
+    <button disabled={busy} onClick={()=>void run(load)}>Refresh account</button>
+    {account&&<><h3>Your sharing code</h3><p>Give this code to a profile owner so they can invite your account. It does not sign anyone in.</p><Field label="Your sharing code"><input readOnly value={account.sharingCode} onFocus={e=>e.target.select()}/></Field>
+      <h3>Profile invitations</h3>{pending&&<div className="notice"><p>An invitation link is ready. Accept while signed in to the intended account.</p><button disabled={busy} onClick={()=>void run(()=>accept(pending))}>Accept invitation link</button><button disabled={busy} onClick={()=>{try{sessionStorage.removeItem(pendingKey);}catch{}setPending(undefined);}}>Dismiss invitation link</button></div>}
+      {invitations.map(item=><div className="list-row" key={item.id}><span>{item.profileName} · {item.role}<small> · expires {new Date(item.expiresAt).toLocaleString()}</small></span><button disabled={busy} onClick={()=>void run(()=>accept(undefined,item.id))}>Accept {item.profileName}</button></div>)}
+      {!invitations.length&&!pending&&<p className="muted">No pending invitations.</p>}
+      <h3>Ownership requests</h3>{transfers.map(item=><div className="list-row" key={item.id}><span>{item.profileName} · from {item.fromName}<small> · expires {new Date(item.expiresAt).toLocaleString()}</small></span><button disabled={busy} onClick={()=>{if(confirm(`Become primary owner of ${item.profileName}? You will be responsible for its access and cloud data.`))void run(async()=>{await api(`/api/account/transfers/${item.id}/accept`,{method:'POST',body:'{}'});await load();await onChanged();status('Ownership transferred. The previous owner now has caregiver access.');});}}>Accept ownership</button></div>)}{!transfers.length&&<p className="muted">No pending ownership requests.</p>}
+      <h3>Passkeys</h3>{account.lifecycleAvailable?<><p>Add a second passkey on another device or security key for recovery. Keep at least one enrolled passkey.</p><button disabled={busy} onClick={()=>void run(async()=>{const result=await api<{url:string}>('/api/account/passkeys/register',{method:'POST',body:'{}'});onAuthNavigate?.();location.assign(result.url);})}>Add a passkey</button>{passkeys.map(key=><div className="list-row" key={key.id}><span>{key.label||'Passkey'}<small> · added {key.createdAt?new Date(key.createdAt).toLocaleDateString():'date unavailable'}</small></span><button disabled={busy||!canRemove} onClick={()=>{if(confirm('Remove this passkey and sign out all sessions? Use a remaining passkey to sign back in.'))void run(async()=>{await api(`/api/account/passkeys/${encodeURIComponent(key.id)}`,{method:'DELETE'});await onLoggedOut();status('Passkey removal requested. Application sessions are signed out. Wait for identity processing, then sign in with a remaining passkey.');});}}>Remove passkey</button></div>)}</>:<p className="notice">Passkey management is awaiting identity-service configuration. Existing sign-in and local communication remain available.</p>}
+      <p className="muted">If every passkey is lost, contact the account operator. There is no automatic email-only reset.</p>
+      <h3>Application sessions</h3><p>Revoking a session immediately removes its application access. Identity-provider sign-out may finish shortly afterward.</p>
+      {sessions.map(item=><div className="list-row" key={item.id}><span>{item.current?'This session':'Other session'}<small> · last used {new Date(item.lastSeenAt).toLocaleString()} · expires {new Date(item.expiresAt).toLocaleString()}</small></span><button disabled={busy} onClick={()=>{if(confirm(item.current?'Sign out this application session?':'Revoke this application session?'))void run(async()=>{await api(`/api/account/sessions/${item.id}`,{method:'DELETE'});if(item.current)await onLoggedOut();else await load();});}}>Revoke session</button></div>)}
+      <div className="button-row"><button disabled={busy} onClick={()=>void run(async()=>{await api('/api/account/sessions/revoke-others',{method:'POST',body:'{}'});await load();status('Other application sessions revoked.');})}>Revoke other sessions</button><button disabled={busy} onClick={()=>{if(confirm('Sign out every application session, including this one?'))void run(async()=>{await api('/api/account/sessions/revoke-all',{method:'POST',body:'{}'});await onLoggedOut();status('All application sessions revoked. Identity-provider sign-out is processing.');});}}>Sign out everywhere</button></div>
+      <h3>Disable account</h3><p>Transfer primary ownership or delete owned cloud profiles before disabling your account. Downloaded local profiles remain on their devices.</p><Field label="Type DISABLE to disable this account"><input value={confirmDisable} onChange={e=>setConfirmDisable(e.target.value)} autoComplete="off"/></Field><button className="danger" disabled={busy||confirmDisable!=='DISABLE'||account.ownedProfiles>0||!account.lifecycleAvailable} onClick={()=>void run(async()=>{await api('/api/account',{method:'DELETE'});await onLoggedOut();status('Account disabled. Identity-provider disablement is processing.');})}>Disable my account</button>
+    </>}
+  </section>;
+}

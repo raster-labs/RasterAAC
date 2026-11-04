@@ -1,6 +1,7 @@
 import { Board, Card, DataValidationError, GridSize, ImportDiagnostic, Picture, RawRow, RawTables, isGridSize, newId } from './types.ts';
 import { asObject, parseAction, parseExtra, sourceId, validateBoard } from './model.ts';
 import { importPhraseFolders, materializePhraseFolders } from './phrases.ts';
+import { importFrozenPanels } from './frozen.ts';
 
 function text(value: unknown): string | undefined { return typeof value === 'string' ? value : undefined; }
 function integer(value: unknown, fallback: number): number {
@@ -99,7 +100,7 @@ export function importAvazTables(tables: RawTables, settingsInput: RawRow = {}, 
   }));
   const board: Board = {
     id: options.id ?? newId('profile'), name: options.name ?? 'Imported vocabulary', language, grid, homeId, homeIds, roots, placements, pictures,
-    settings, phrases, phraseFolders: importPhraseFolders(tables.ZQUICKACCESSFOLDERS ?? []), revision: 0, createdAt: now, updatedAt: now,
+    settings, phrases, phraseFolders: importPhraseFolders(tables.ZQUICKACCESSFOLDERS ?? []), frozenPanels: importFrozenPanels(tables.ZFROZENPAGESET ?? [], placements, diagnostics), revision: 0, createdAt: now, updatedAt: now,
     source: { kind: 'avaz-sqlite', name: options.sourceName, sha256: options.sha256, importedAt: now,
       notice: 'Imported vocabulary references may require media files that are not included in the database.' },
     raw: { tables, settings }, overrides: tables.ZPAGESETOVERRIDES ?? [], diagnostics,

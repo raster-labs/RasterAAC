@@ -1,6 +1,7 @@
 import { type Board, type Card, type RawRow, DataValidationError, GRID_PRESETS, newId } from './types.ts';
 import { asObject, sourceId, validateBoard } from './model.ts';
 import { starterSettings } from './starter.ts';
+import { frozenPanelItems, isFrozenPanelEnabled, materializeFrozenPanels, migrateFrozenPanels } from './frozen.ts';
 
 export interface FolderClosure {
   folderId: string;
@@ -104,7 +105,8 @@ export function createFolderPack(source: Board, folderId: string): Board {
   const pack: Board = {
     id: newId('folder-pack'), name: label, language: source.language, grid: source.grid, homeId: wrapper,
     homeIds: { [source.grid]: wrapper }, roots: { [source.grid]: wrapper }, placements, pictures, overrides,
-    settings: { ...starterSettings(source.grid), app_language: source.language, root_identifier: wrapper,
+    frozenPanels: frozenPanelItems(source).filter(item => closure.cardIds.has(item.cardId)).map(item => structuredClone(item)),
+    settings: { ...starterSettings(source.grid), app_language: source.language, root_identifier: wrapper, frozen_panel: isFrozenPanelEnabled(source),
       web_folder_pack: { version: 1, folderId, dependencyCount: closure.dependencyCount } },
     phrases: [], history: [], revision: 0, createdAt: now, updatedAt: now,
     source: { kind: 'web', notice: 'Folder pack: selected folder with required linked-folder and jump dependencies. Original profile history, settings and unrelated records are excluded.' },
@@ -165,7 +167,14 @@ export function appendFolderPack(target: Board, incoming: Board, targetFolderId:
       rowSpan: originalEntry.rowSpan, colSpan: originalEntry.colSpan, hidden: originalEntry.hidden, pointer: cardIds[entry] };
     for (const row of [...overrides]) if (sourceId(row.ZLINKED_PAGESET_ID) === cardIds[entry]) overrides.push({ ...structuredClone(row), ZLINKED_PAGESET_ID: aliasId });
   }
-  const board: Board = { ...target, placements, pictures, overrides, updatedAt: new Date().toISOString() };
+  const frozenPanels = [...materializeFrozenPanels(target).frozenPanels!];
+  const frozenIds = new Set(frozenPanels.map(item => item.id));
+  for (const item of frozenPanelItems(incoming)) if (cardIds[item.cardId]) {
+    const id = `${namespace}:frozen:${frozenPanels.length}`;
+    if (frozenIds.has(id)) throw new DataValidationError('Frozen-panel import identifier collision.');
+    frozenIds.add(id); frozenPanels.push({ ...structuredClone(item), id, cardId: cardIds[item.cardId] });
+  }
+  const board: Board = migrateFrozenPanels({ ...target, placements, pictures, overrides, frozenPanels, updatedAt: new Date().toISOString() });
   validateBoard(board);
   return { board, rootId: cardIds[entry], cardIds, pictureIds, mediaIds };
 }

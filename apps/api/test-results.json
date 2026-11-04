@@ -1,15 +1,15 @@
 {
-  "date": "2026-11-03",
+  "date": "2026-11-04",
   "result": "passed",
   "scope": "API synthetic security tests plus actual isolated PostgreSQL integration",
-  "tests": 9,
-  "passed": 9,
+  "tests": 10,
+  "passed": 10,
   "failed": 0,
   "skipped": 0,
   "runtime": "Docker node:26.13.0-bookworm-slim",
   "database": "Isolated avaz_test PostgreSQL 18 with separate migration/runtime roles",
-  "sourceSha256": "c1ebd9025d17448e1d9505903dcf16b3febbb4186b5984a10a500bee581b044d",
-  "sourceFiles": 19,
+  "sourceSha256": "5c9c06f6db9b86930175b1808a7280521919b6654daa24b6b496fe35b4c0d55f",
+  "sourceFiles": 23,
   "checks": [
     "AES-GCM ciphertext/key/session-binding tampering",
     "PKCE RFC7636 vector",
@@ -26,7 +26,16 @@
     "Revocation lock-wait race denies stale membership",
     "Communicator snapshot excludes normalized/native history",
     "Account-disable lock-wait race rejects profile creation",
-    "Runtime database role cannot delete audit records"
+    "Runtime database role cannot delete audit records",
+    "Recipient-bound invitation consent, expiry, replay and concurrent acceptance",
+    "Two-party primary ownership transfer and current-owner revalidation",
+    "Session inventory scoping and cross-account revocation denial",
+    "Concurrent passkey deletion leaves one credential and removes BFF sessions before remote work",
+    "Indeterminate remote deletion retries safely without repeating a successful removal",
+    "Post-lock session revocation rejects queued profile deletion",
+    "Lifecycle account locks remain compatible with actor foreign-key inserts during revocation",
+    "Successful global logout clears its barrier despite failed selective-session retries",
+    "Callback cancellation/error uses static no-store HTML without reflecting provider data"
   ],
   "limitations": [
     "Unit/integration OIDC provider is a local signed fixture; separate platform browser evidence verifies actual Keycloak with a virtual authenticator, not production recovery or physical devices",
@@ -36,6 +45,15 @@
     "Distributed rate limits, retention/reconciliation and production restore remain operational gates"
   ],
   "sourceFingerprintMethod": "SHA-256 of sorted package-relative path + NUL + contents + NUL for src/*.ts, test/*.ts, migrations/*.sql, package.json and tsconfig.json",
-  "testedAt": "2026-11-03T15:39:08.530Z",
-  "evidenceFile": ".local/api-postgres-tests.txt"
+  "evidenceFile": ".local/api-lifecycle-validation.json",
+  "recordedAt": "2026-11-04T06:34:01.871749+00:00",
+  "independentReviewerRerun": true,
+  "actualIdentityEvidence": {
+    "file": ".local/auth-lifecycle-e2e-result.json",
+    "result": "passed",
+    "testedAt": "2026-11-04T06:59:16.375Z",
+    "keycloak": "26.8.1",
+    "virtualWebAuthnAssertions": 6,
+    "physicalAuthenticatorQualified": false
+  }
 }

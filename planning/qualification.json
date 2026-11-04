@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "qualifiedAt": "2026-11-03T15:40:59.587Z",
-  "scope": "Local implementation candidate; original parity and production release remain open",
+  "qualifiedAt": "2026-11-04T07:28:57.737Z",
+  "scope": "Local continuation candidate with bounded physical Chrome observations; full original parity, audible/manual touch, physical authentication and LAN release remain open",
   "localUrl": "http://localhost:8089",
   "productionDeployed": false,
   "physicalDeviceQualified": false,
   "source": {
-    "sha256": "048b026956d57313c45d218a4744e28575e52f4c386aa65e9db81288a9d4130d",
-    "files": 126,
-    "method": "SHA-256 of sorted repository-relative path + NUL + bytes + NUL",
+    "sha256": "d07e2f389989baef08a76dcce5a697df80e9011baf35c36932277b44958a4b3c",
+    "files": 178,
+    "method": "SHA-256 of sorted repository-relative path + NUL + bytes + NUL; source/config/tests, excluding Markdown and evidence receipts",
     "paths": [
-      ".dockerignore",
       "apps/api/migrations/001_initial.sql",
       "apps/api/migrations/002_audit_permissions.sql",
+      "apps/api/migrations/003_identity_lifecycle.sql",
       "apps/api/package.json",
       "apps/api/src/app.ts",
       "apps/api/src/auth.ts",
@@ -21,24 +21,37 @@
       "apps/api/src/crypto.ts",
       "apps/api/src/db.ts",
       "apps/api/src/errors.ts",
+      "apps/api/src/identity-admin.ts",
+      "apps/api/src/lifecycle.ts",
       "apps/api/src/media.ts",
       "apps/api/src/migrate.ts",
       "apps/api/src/oidc.ts",
       "apps/api/src/profiles.ts",
       "apps/api/src/server.ts",
+      "apps/api/test/lifecycle.test.ts",
+      "apps/api/test/oidc.test.ts",
+      "apps/api/test/postgres.test.ts",
+      "apps/api/test/security.test.ts",
       "apps/api/tsconfig.json",
+      "apps/web/index.html",
       "apps/web/package.json",
       "apps/web/public/icon.svg",
       "apps/web/public/manifest.webmanifest",
       "apps/web/public/sw.js",
       "apps/web/src/App.tsx",
+      "apps/web/src/components/AccountSecurity.tsx",
+      "apps/web/src/components/AuditLog.tsx",
       "apps/web/src/components/AvrtImport.tsx",
+      "apps/web/src/components/CardButton.tsx",
       "apps/web/src/components/Cloud.tsx",
       "apps/web/src/components/Editor.tsx",
+      "apps/web/src/components/FrozenPanel.tsx",
       "apps/web/src/components/ImageCrop.tsx",
       "apps/web/src/components/Keyboard.tsx",
       "apps/web/src/components/Library.tsx",
       "apps/web/src/components/PhraseLibrary.tsx",
+      "apps/web/src/components/ProfileSharing.tsx",
+      "apps/web/src/components/RecoverySnapshots.tsx",
       "apps/web/src/components/Settings.tsx",
       "apps/web/src/components/common.tsx",
       "apps/web/src/data/assets.d.ts",
@@ -51,6 +64,7 @@
       "apps/web/src/data/image-processing.ts",
       "apps/web/src/data/import-client.ts",
       "apps/web/src/data/index.ts",
+      "apps/web/src/data/recovery.test.ts",
       "apps/web/src/data/repository.test.ts",
       "apps/web/src/data/repository.ts",
       "apps/web/src/data/resource-import.test.ts",
@@ -62,6 +76,8 @@
       "apps/web/src/runtime/api.ts",
       "apps/web/src/runtime/arrangement.test.ts",
       "apps/web/src/runtime/arrangement.ts",
+      "apps/web/src/runtime/auth-ui-intent.test.ts",
+      "apps/web/src/runtime/auth-ui-intent.ts",
       "apps/web/src/runtime/captions.test.ts",
       "apps/web/src/runtime/captions.ts",
       "apps/web/src/runtime/caregiver.test.ts",
@@ -72,6 +88,8 @@
       "apps/web/src/runtime/communication.ts",
       "apps/web/src/runtime/editing.test.ts",
       "apps/web/src/runtime/editing.ts",
+      "apps/web/src/runtime/frozen-navigation.test.ts",
+      "apps/web/src/runtime/frozen-navigation.ts",
       "apps/web/src/runtime/keyboards.test.ts",
       "apps/web/src/runtime/keyboards.ts",
       "apps/web/src/runtime/keyboards/bn_bd.json",
@@ -105,6 +123,7 @@
       "apps/web/src/styles.css",
       "apps/web/tsconfig.json",
       "apps/web/vite.config.ts",
+      "compose.lan.yaml",
       "compose.production.yaml",
       "compose.yaml",
       "infra/api/Dockerfile",
@@ -112,30 +131,63 @@
       "infra/backup/media-stream.mjs",
       "infra/backup/verify.mjs",
       "infra/dev-mail/server.mjs",
+      "infra/dev-mail/test.mjs",
       "infra/edge/Caddyfile",
+      "infra/edge/Caddyfile.lan",
       "infra/edge/Caddyfile.production",
       "infra/edge/Dockerfile",
       "infra/image-lock.json",
       "infra/keycloak/Dockerfile",
       "infra/keycloak/avaz-realm.json",
+      "infra/keycloak/bootstrap-operator.mjs",
+      "infra/keycloak/configure-lifecycle.mjs",
       "infra/keycloak/enroll-synthetic.mjs",
+      "infra/keycloak/enroll.mjs",
+      "infra/keycloak/enrollment-policy.mjs",
       "infra/keycloak/health.sh",
+      "infra/keycloak/lan-operator.mjs",
+      "infra/keycloak/lan-operator.test.mjs",
+      "infra/keycloak/operator-bootstrap-policy.mjs",
+      "infra/keycloak/operator-bootstrap.test.mjs",
+      "infra/keycloak/operator.mjs",
       "infra/keycloak/start.sh",
+      "infra/keycloak/test-fresh-realm.mjs",
+      "infra/keycloak/test-lifecycle.mjs",
       "infra/postgres/10-databases.sh",
       "infra/secrets/spec.mjs",
       "infra/secrets/stage.mjs",
+      "infra/secrets/test-lan.mjs",
       "package-lock.json",
       "package.json",
       "packages/domain/package.json",
       "packages/domain/src/backup.ts",
       "packages/domain/src/folder.ts",
+      "packages/domain/src/frozen.ts",
       "packages/domain/src/import.ts",
       "packages/domain/src/index.ts",
       "packages/domain/src/model.ts",
       "packages/domain/src/phrases.ts",
       "packages/domain/src/starter.ts",
       "packages/domain/src/types.ts",
-      "packages/domain/tsconfig.json"
+      "packages/domain/test/domain.test.ts",
+      "packages/domain/test/fixture.ts",
+      "packages/domain/test/folder.test.ts",
+      "packages/domain/test/frozen.test.ts",
+      "packages/domain/test/phrases.test.ts",
+      "packages/domain/tsconfig.json",
+      "playwright.config.ts",
+      "scripts/backup-local.mjs",
+      "scripts/check-setup.mjs",
+      "scripts/dev-secrets.mjs",
+      "scripts/dev-stack.mjs",
+      "scripts/identity-jobs.mjs",
+      "scripts/lan-stack.mjs",
+      "tests/account-ui.spec.ts",
+      "tests/auth-passkey.mjs",
+      "tests/communication.spec.ts",
+      "tests/frozen-panel.spec.ts",
+      "tests/phrases.spec.ts",
+      "tests/recovery.spec.ts"
     ]
   },
   "runtime": {
@@ -147,34 +199,38 @@
     "typecheck": "passed",
     "productionBuild": "passed",
     "domain": {
-      "passed": 23,
-      "total": 23
+      "passed": 32,
+      "total": 32
     },
     "web": {
-      "passed": 53,
-      "total": 53
+      "passed": 64,
+      "total": 64
     },
     "apiPostgres": {
-      "passed": 9,
-      "total": 9,
-      "sourceSha256": "c1ebd9025d17448e1d9505903dcf16b3febbb4186b5984a10a500bee581b044d",
+      "passed": 10,
+      "total": 10,
+      "skipped": 0,
+      "sourceSha256": "5c9c06f6db9b86930175b1808a7280521919b6654daa24b6b496fe35b4c0d55f",
       "evidence": "apps/api/test-results.json",
-      "note": "Separate real PostgreSQL run; npm test without TEST_DATABASE_URL explicitly skips this one integration group"
+      "note": "Separate real isolated PostgreSQL run, independently repeated; local npm test database skips are not counted"
     },
     "browser": {
-      "passed": 28,
+      "passed": 64,
       "failed": 0,
       "flaky": 0,
       "skipped": 0,
+      "startedAt": "2026-11-04T07:17:25.507Z",
+      "durationMs": 54238.179,
       "projects": [
-        "desktop-chromium 1440x960",
-        "tablet-chromium iPad Pro 11 viewport emulation"
+        "desktop Chromium 1440x960",
+        "tablet Chromium iPad Pro 11 emulation",
+        "explicit short-landscape 961x433 cases in both projects"
       ],
       "evidence": ".local/test-results/browser.json"
     },
     "identity": {
       "result": "passed",
-      "testedAt": "2026-11-03T15:38:58.605Z",
+      "testedAt": "2026-11-04T06:34:28.340Z",
       "baseOrigin": "http://localhost:8089",
       "virtualAuthenticator": true,
       "physicalAuthenticatorQualified": false,
@@ -189,42 +245,52 @@
         "real Keycloak signed backchannel revocation removes BFF session"
       ]
     },
-    "avrt": {
+    "identityLifecycle": {
       "result": "passed",
-      "testedAt": "2026-11-03T15:41:08.545Z",
-      "origin": "http://localhost:8089",
+      "testedAt": "2026-11-04T06:59:16.375Z",
+      "baseOrigin": "http://localhost:8089",
+      "identityVersion": "26.8.1",
       "browser": "Chromium",
-      "browserVersion": "156.0.8078.4",
-      "actualModuleWorker": true,
-      "productionBundle": true,
-      "serviceWorkerControlled": true,
+      "virtualAuthenticator": true,
+      "physicalAuthenticatorQualified": false,
+      "assertionCount": 6,
+      "syntheticIdentityCleaned": true,
       "checks": [
-        "Final Docker shell and assets served with active service-worker control",
-        "Wrong password rejected; password input cleared; active profile unchanged",
-        "Worker cancellation preserves prior active profile and profile count",
-        "Leaving import tab cancels worker and releases parent busy state",
-        "Final bundled module worker and SQLite WASM complete full private AVRT preview under CSP without saving",
-        "Explicit new-profile activation preserves vocabulary, settings, phrase folders and included recording"
+        "general operator invitation enrolls a new resident passkey; BFF sign-in succeeds",
+        "same-account fresh WebAuthn AIA adds a second passkey with account clients disabled",
+        "disabled account clients and removal AIA plus direct account REST cannot remove credentials",
+        "session inventory and selective revocation remove only the intended BFF and provider session",
+        "durable removal revokes sessions, leaves one usable credential, and refuses last-passkey deletion",
+        "revoke-all clears application and identity sessions, with fresh sign-in required",
+        "account disable immediately closes BFF access and completes identity disable"
+      ]
+    },
+    "freshRealm": {
+      "result": "passed",
+      "method": "POST /admin/realms with complete RealmRepresentation",
+      "identityVersion": "26.8.1",
+      "realmTemplateSha256": "381f1a4bb52590c77512552caf5e89b0ec6deb295806b506fa78ab4cb9f29fbc",
+      "templateChanges": [
+        "unique disposable realm name",
+        "ephemeral random BFF and lifecycle secrets",
+        "loopback non-delivery SMTP/backchannel bindings"
       ],
-      "aggregate": {
-        "profiles": 2,
-        "placements": 62504,
-        "pictures": 4502,
-        "phrases": 28,
-        "phraseFolders": 5,
-        "media": 1,
-        "archiveProvenance": true,
-        "activeChanged": true
-      },
-      "networkPostCount": 0,
-      "cspViolationCount": 0,
-      "captures": false,
-      "keyPrinted": false,
-      "privateContextDestroyed": true
+      "freshDatabaseOrDockerStartupTested": false,
+      "noExternalMessages": true,
+      "checks": [
+        "unmodified realm structure imports into a new isolated realm",
+        "fresh realm retains invitation-only, resident UV passkeys and no password browser fallback",
+        "initial enrollment actions enabled and alternate credential actions disabled",
+        "confidential PKCE BFF imports required scopes and disables account self-service clients",
+        "fresh service-account mapping allows own-realm users and denies client management and live-realm access",
+        "fresh host-operator service account has exact realm authority and no master-realm user access"
+      ],
+      "disposableRealmRemoved": true,
+      "testedAt": "2026-11-04T06:56:55.335Z"
     },
     "operationalRestore": {
       "result": "passed",
-      "testedAt": "2026-11-03T15:11:25.808Z",
+      "testedAt": "2026-11-04T06:32:17.235Z",
       "checks": [
         "Database schema/counts and nonempty synthetic media restore verified",
         "Unauthenticated manifest rejected before restore",
@@ -234,59 +300,192 @@
         "Directory outside private backup root rejected",
         "Backup root traversal rejected"
       ],
-      "databases": [
-        {
-          "database": "avaz",
-          "tables": 12,
-          "rowsVerified": true,
-          "schemaVerified": true
+      "restoration": {
+        "result": "passed",
+        "testedAt": "2026-11-04T06:32:16.967Z",
+        "backupId": "backup-20261104T063213034Z-51748010ec2a82cb",
+        "manifestAuthenticated": true,
+        "allComponentsAuthenticatedBeforeRestore": true,
+        "databases": [
+          {
+            "database": "avaz",
+            "tables": 15,
+            "rowsVerified": true,
+            "schemaVerified": true
+          },
+          {
+            "database": "keycloak",
+            "tables": 101,
+            "rowsVerified": true,
+            "schemaVerified": true
+          }
+        ],
+        "media": {
+          "files": 1,
+          "bytes": 131073,
+          "treeSha256": "69718573e3d29fb8ee1d092c52a161a01f4ab8552aebb27e4eb9c483bc6a79c5"
         },
-        {
-          "database": "keycloak",
-          "tables": 101,
-          "rowsVerified": true,
-          "schemaVerified": true
-        }
-      ],
-      "media": {
-        "files": 1,
-        "bytes": 131073
+        "liveDatabasesRestored": false,
+        "disposableCleanup": true,
+        "aclRestorationQualified": false
       },
-      "disposableCleanup": true,
-      "aclRestorationQualified": false
+      "fixtureRemoved": true
     },
-    "npmProductionAudit": {
-      "advisories": 0,
-      "scope": "Point-in-time npm advisory audit; not full security certification"
+    "lanConfiguration": {
+      "evidence": "infra/keycloak/lan-verification.json",
+      "deployed": false,
+      "configurationAssertions": 54,
+      "identityGuardTests": 12,
+      "secretInitializerCases": 12,
+      "smtpCapture": "Default and private-domain isolated non-relay fixtures passed"
     },
-    "sqliteImport": {
+    "identityJobsOperator": {
+      "reviewedAt": "2026-11-04",
+      "source": "scripts/identity-jobs.mjs",
+      "sourceSha256": "27861f0f456accff29e14eebd8bc1c732fb27f6a755dadd5ad44baca6b8604e8",
       "result": "passed",
-      "date": "2026-11-03T15:39:31.754Z",
-      "scope": "Read-only source import into ephemeral Chromium local IndexedDB; no cloud upload",
-      "inspectionMs": 813,
-      "importMs": 1289,
-      "placements": 62504,
-      "pictures": 4502,
-      "grids": 12,
-      "sourceSettingKeys": 41,
-      "revision": 1,
-      "privateContentCaptured": false
+      "productionRetryExecuted": false,
+      "database": "avaz_test",
+      "syntheticFixtures": true,
+      "cleanupVerified": true,
+      "sqlHarness": ".local/independent-identity-jobs-review.mjs",
+      "sqlHarnessAdaptation": "Extract exact embedded program and change only the validated URL destination to avaz_test after its original boundary checks.",
+      "databaseChecks": [
+        "Status lists unfinished jobs and omits account, subject and issuer details.",
+        "Eligible failed-job dry run changes no jobs, audit events or login barrier.",
+        "Completed, active and unknown jobs cannot be retried.",
+        "NOWAIT rejects a locked failed job without changing records.",
+        "Explicit apply changes only failed, attempts and next_attempt_at and creates one expected audit event.",
+        "Identity pending barrier and login cutoff remain unchanged.",
+        "Repeated apply is ineligible and creates no duplicate audit event."
+      ],
+      "cliHarness": ".local/independent-identity-jobs-cli.mjs",
+      "outerCliDockerMocked": true,
+      "outerCliChecks": [
+        "Malformed modes, IDs, flags and extra arguments reject before Docker.",
+        "Remote context and DOCKER_HOST reject before container execution.",
+        "Foreign project, service or working directory and stopped containers reject before execution.",
+        "No arguments select read-only status."
+      ]
+    },
+    "baselineEvidence": {
+      "avrt": {
+        "result": "passed",
+        "testedAt": "2026-11-03T15:41:08.545Z",
+        "origin": "http://localhost:8089",
+        "browser": "Chromium",
+        "browserVersion": "156.0.8078.4",
+        "actualModuleWorker": true,
+        "productionBundle": true,
+        "serviceWorkerControlled": true,
+        "checks": [
+          "Final Docker shell and assets served with active service-worker control",
+          "Wrong password rejected; password input cleared; active profile unchanged",
+          "Worker cancellation preserves prior active profile and profile count",
+          "Leaving import tab cancels worker and releases parent busy state",
+          "Final bundled module worker and SQLite WASM complete full private AVRT preview under CSP without saving",
+          "Explicit new-profile activation preserves vocabulary, settings, phrase folders and included recording"
+        ],
+        "aggregate": {
+          "profiles": 2,
+          "placements": 62504,
+          "pictures": 4502,
+          "phrases": 28,
+          "phraseFolders": 5,
+          "media": 1,
+          "archiveProvenance": true,
+          "activeChanged": true
+        },
+        "networkPostCount": 0,
+        "cspViolationCount": 0,
+        "captures": false,
+        "keyPrinted": false,
+        "privateContextDestroyed": true
+      },
+      "sqliteImport": {
+        "result": "passed",
+        "date": "2026-11-03T15:39:31.754Z",
+        "scope": "Read-only source import into ephemeral Chromium local IndexedDB; no cloud upload",
+        "inspectionMs": 813,
+        "importMs": 1289,
+        "placements": 62504,
+        "pictures": 4502,
+        "grids": 12,
+        "sourceSettingKeys": 41,
+        "revision": 1,
+        "privateContentCaptured": false
+      },
+      "npmProductionAudit": {
+        "advisories": 0,
+        "scope": "Point-in-time npm advisory audit; not full security certification"
+      },
+      "note": "Retained 3 November evidence from the preceding candidate; not a rerun of full AVRT/browser/SQLite workflows on this continuation bundle"
+    },
+    "physicalChrome": {
+      "evidence": ".local/device-2026-11-04/react-device-receipt.json",
+      "scope": "Silent programmatic input on actual tablet; not manual touch, audible playback or physical passkey acceptance",
+      "result": "passed-bounded-silent-check",
+      "device": "Samsung SM-T295",
+      "android": "11 / API30",
+      "chrome": "155.0.8059.39",
+      "viewport": {
+        "width": 961,
+        "height": 433,
+        "dpr": 1.33125
+      },
+      "documentFitsViewport": true,
+      "frozenRowBoundsY": [
+        377.01,
+        429
+      ],
+      "minimumCardHeight": 48.26,
+      "originalDataHashesUnchanged": true,
+      "activeIdRestored": true,
+      "originalDraftsUnchanged": true,
+      "mappingsRemoved": true,
+      "audioTriggered": false,
+      "physicalCredentialUsed": false,
+      "fullDeviceQualified": false
+    },
+    "physicalSpeech": {
+      "evidence": ".local/device-2026-11-04/audio-pass/audio-receipt.json",
+      "scope": "One app Speak action using selected local en_GB voice; no OS volume/settings changes, recordings, credential ceremonies or manual-touch claim",
+      "invokedAt": "2026-11-04T07:26:56.464Z",
+      "voiceLanguage": "en_GB",
+      "localVoice": true,
+      "callbacks": {
+        "calls": 1,
+        "started": true,
+        "ended": true,
+        "error": null,
+        "exactPhrase": true,
+        "voiceLanguage": "en_GB",
+        "startedAt": "2026-11-04T07:26:57.521Z",
+        "endedAt": "2026-11-04T07:27:00.398Z"
+      },
+      "humanAudibleConfirmation": "pending user reply",
+      "originalDataHashesUnchanged": true,
+      "activeIdRestored": true,
+      "originalDraftsUnchanged": true,
+      "mappingsRemoved": true,
+      "nativeAvazForeground": true,
+      "fullSpeechMatrixQualified": false
     }
   },
   "services": [
     {
       "name": "avaz-react-edge-1",
-      "image": "sha256:f2d7bc52587ac0bb2a12c2f5d1dfa696bcd5903924c5033adb57b9aa48cd9060",
+      "image": "sha256:dc30cbfe3c66cbbabaeb7c2b027fff5094731ad8af352cc12392c225bbe97020",
       "health": "healthy"
     },
     {
       "name": "avaz-react-api-1",
-      "image": "sha256:f84c805d4c259b708f55dc101e0599b5fd5a885ed2f369df3f3392fadf841d64",
+      "image": "sha256:874989919868aae8bbd3e127106a58b12dae537f9a3a076310a676f84d97f4ee",
       "health": "healthy"
     },
     {
       "name": "avaz-react-keycloak-1",
-      "image": "sha256:e4a36a0cb2751a285cfffe38c338f31a0e26d5dd230e76ccedc1707a588f9a1a",
+      "image": "sha256:74e9b552f728366159e9913d13df17180d960c3be6328b2724db0c0de7d6ef3e",
       "health": "healthy"
     },
     {
@@ -302,7 +501,7 @@
     "identityConfigured": true
   },
   "distSha256": {
-    "assets/avrt-import.worker-CS5y9fJd.js": "859cf04d62f109c7a156ae5a059f1290ec73a7c1601167386a59e9dd51a04eaf",
+    "assets/avrt-import.worker-De20Js5n.js": "82b53658c225fe00ef7aba9f933e0597d8ac32cfad478aa778b12cf1b3a3f8f5",
     "assets/bn_bd-Cds5tTaQ.js": "fba631ef22eb86e55c96333c7046d33e5aba5d414105875eaf81e29cb40cae43",
     "assets/da_abc-DahjNL_e.js": "659b37ed6aae497151fcf159dfa0c94cb6f9699d23d8d2dc1a2812b62cd4ac62",
     "assets/da_qwe-D4c-0XqM.js": "657d36c317204cd7d156b649819991b157c727bacfa5d8e8e1cdb51c269df14e",
@@ -315,39 +514,40 @@
     "assets/fr_qwe-CoobHek-.js": "f4b9ebd3e6d412530e2aea424c82491401a3188a37e6583d7c0f32bf5600d29c",
     "assets/hi_in-kj2Vxv15.js": "c18f2c783c68f3da80d54a0bacfe4e14b7822ed2b3ea97f1d449cc05693350d4",
     "assets/hu_qwe-c3g_jpRL.js": "daef7280f6540cf306a1f67391c38b4b4255c2133eb84f724ac3d2edaff8b553",
-    "assets/index-Dt5fzDl1.css": "5c86311e8cacd89189f0d3e8133d7846e7de26f2c9e3d12c2d678d4fca04091e",
-    "assets/index-jitwwFzI.js": "2e63e76bdefd19f638fff0ff25255f9eb5280f5f42635a67effde9bf5c73d872",
+    "assets/index-B718x5co.js": "9a25a225b4c01bdcff7047e49143aea7ba228bec30a1fd911d5cf3a1e22bafe0",
+    "assets/index-BwQHPe80.css": "2cde1d78511958729672d4e59c1d5c87c230a6f819ea7eea87db1c811f2b72a6",
     "assets/it_abc-DXvBIfE0.js": "05dd69542b04c6e752e79b629e7ab9940b5f346bcc961fa437daf1d7bbbd37a9",
     "assets/it_qwe-DPvcl_XK.js": "f93fbb7e4bfc42cade7347cfc9ff07c1d2c7f3fe240706b462317d7ad2002454",
     "assets/nl_abc-CkLAy3Bw.js": "3eb22e52f4e3a1f1acb1ca9e65ce6dc8862ac6fb52b0db634c280ba628cae454",
     "assets/nl_qwe-t_0Gle1X.js": "1800a4d27356bcad8f9fba67ee3b3eb8f5a7cb913676e8ddd2cee2b07617dc63",
     "assets/ru_qwe-BBD7G-jc.js": "6ee87f91bd62fa586369518f5e7a0bef27a5e6b316b937447b577e6de7457efd",
     "assets/sql-wasm-B-9ndiyM.wasm": "0dfeecda2070b36da0cd4f6afa250af9453de528a983770f85b13d5d6b667572",
-    "assets/sqlite-import.worker-N3VZwubA.js": "76d6bb1bc3355272e2bd973149555d028479bb18b2dc774ce6f8476e78a4c809",
+    "assets/sqlite-import.worker-C9Z83za4.js": "bc37cfc115f3b16cc49cbf5fa8163d1324dbeab9359dac3f2597ac36fdf25d2f",
     "assets/sv_abc-ZEZh_iCM.js": "0b6a202bff212af5cae4fe375499334ef63019a76bb260702ac461d7c3bc6865",
     "assets/sv_qwe-th5mxuvl.js": "93d93aa99d9e974d6308a75aaee56588f86584badf37e214a4731507bea07c1e",
     "assets/ta_in-DV0cJNYe.js": "a3c0522a43729110a5cf0662f7241023ea90e247e10713615f3688eda9ed7b0a",
     "assets/vi_aaabc-sbBuU6tY.js": "8bb47a9aa1fe038e826114522575ffcd5ed48891c281fc3869b9e8347751c2b1",
     "assets/vi_qwe-ZrIhyI8X.js": "52c864f9026376af083b262434c55e9674618c49eaea2c139c97047bc1bbcb3f",
     "icon.svg": "ae562c0cb22f728e4cdb703a37d00c60ff22e3434b21fa84bce0ea8eeb0b702c",
-    "index.html": "76fe829d22c9f0f507cf8939bb00100280498eeffdd621b44d4a8635debefb3e",
+    "index.html": "45fb4e7c7e91351e5a1e297bc1308b1f9a3efbce628e69c5435f35f493fbe449",
     "manifest.webmanifest": "f40d5a64cb085692b2f7a684a38c4e975debfb930d5ba42aafc48c7bc2c3d606",
-    "sw.js": "6e1b85366ff6e3fdf3e04769dab6937558445d285cf41e7a80bb29c8faed5606"
+    "sw.js": "65eaf13c8a4b406b0c4a69d26c0fb90948b62f7cd5b9c30f16bec99db671b93a"
   },
   "independentReview": "docs/INDEPENDENT-REVIEW.md",
   "remainingGates": [
-    "Original stock symbols/audio and prediction/morphology corpora",
-    "Frozen-panel data migration and all source variants",
-    "Physical tablet audible/touch/switch/passkeys, other browsers and print",
-    "Production origin/RP domains, enrollment/recovery and key custody",
-    "Commercial billing/entitlements, premium voices, remote search/notification providers",
-    "Production capacity, aggregate quotas, retention/reconciliation/erasure",
-    "Staging upgrade/rollback, off-host recovery, role ACL restore, signed promoted images and authorized deployment"
+    "Authorized original stock symbols/audio and prediction/morphology corpora",
+    "Remaining native keyboard, frozen/axis and linked-gender variants; full original parity",
+    "Physical audible/manual-touch/switch/passkey acceptance, additional browsers and print",
+    "Actual Ubuntu LAN IP/private DNS, trusted HTTPS on clients, designated enrollment and total-key-loss recovery operator",
+    "Commercial entitlements, premium voices and optional remote providers if required",
+    "Capacity, aggregate quotas, retention/reconciliation and complete erasure policy",
+    "LAN startup and upgrade/rollback, off-host recovery and ACL restore, promoted signed images and authorized deployment"
   ],
   "hygiene": {
-    "candidateFiles": 228,
+    "candidateFiles": 271,
     "currentGeneratedSecretMatches": 0,
     "forbiddenPrivatePaths": 0,
-    "scope": "Known generated development-secret values and private path classes, not general secret scanning"
-  }
+    "scope": "Known generated development/LAN secret file values and private path classes; not general secret scanning"
+  },
+  "dockerStaticMatchesLocalBuild": true
 }

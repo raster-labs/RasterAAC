@@ -1,4 +1,5 @@
 import { Board, Card, CardAction, DataValidationError, FolderResolution, GRID_PRESETS, GridSize, JsonValue, RawRow, isGridSize } from './types.ts';
+import { importFrozenPanels } from './frozen.ts';
 
 export function asObject(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -177,6 +178,23 @@ export function validateBoard(board: Board): void {
     if (issues.length > 50) break;
   }
   for (const mapping of [board.homeIds, board.roots]) for (const [capacity, id] of Object.entries(mapping)) if (!isGridSize(Number(capacity)) || typeof id !== 'string' || ownCard(id)?.kind !== 'folder' || ownCard(id)?.grid !== Number(capacity)) issues.push('Invalid grid home/root mapping');
+  if (board.settings.frozen_panel !== undefined && typeof board.settings.frozen_panel !== 'boolean') issues.push('Invalid frozen-panel visibility');
+  let frozenRows = board.frozenPanels;
+  if (frozenRows === undefined && Array.isArray(board.raw?.tables?.ZFROZENPAGESET)) {
+    try { frozenRows = importFrozenPanels(board.raw.tables.ZFROZENPAGESET, board.placements); }
+    catch { issues.push('Invalid preserved frozen-panel rows'); }
+  }
+  if (frozenRows !== undefined) {
+    if (!Array.isArray(frozenRows) || frozenRows.length > 250000) issues.push('Invalid frozen-panel collection');
+    else {
+      const ids = new Set<string>();
+      for (const item of frozenRows) {
+        if (!asObject(item) || !string(item.id, 256) || !item.id || ids.has(item.id) || !string(item.cardId, 256) || !item.cardId || !isGridSize(item.grid) || ownCard(item.cardId)?.grid !== item.grid || item.raw !== undefined && !asObject(item.raw)) issues.push('Invalid frozen-panel identity or placement reference');
+        else ids.add(item.id);
+        if (issues.length > 50) break;
+      }
+    }
+  }
   if (board.overrides !== undefined && !Array.isArray(board.overrides)) issues.push('Invalid linked overrides collection');
   else for (const override of board.overrides ?? []) {
     if (!asObject(override)) { issues.push('Invalid linked override'); continue; }

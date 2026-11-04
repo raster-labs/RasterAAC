@@ -7,13 +7,13 @@
   "dependenciesInstalled": true,
   "applicationSourceCreated": true,
   "nextMilestone": "M16",
-  "nextAction": "Continue unresolved original behavior from the implementation register, beginning frozen-panel source migration with a controlled fixture; obtain missing media/corpora and physical-device/provider/release evidence before accepting full parity.",
-  "qualification": "Local candidate passes 23 domain, 53 web/data/runtime, 9 real-PostgreSQL API and 28 browser tests; actual Keycloak virtual-passkey and production AVRT worker flows pass. Full parity/physical-device/production gates remain open.",
-  "planningRevision": "node-docker-passkey-security",
+  "nextAction": "Continue resource-dependent parity and device acceptance; prepare actual private Ubuntu LAN startup once server IP, DNS/trust and operator inputs are provided. Frozen panels, identity lifecycle, invitations, ownership and recovery UI are implemented and locally verified.",
+  "qualification": "32 domain, 64 web/data/runtime, 10 real PostgreSQL API and 64 stable Docker browser checks passed. Actual Keycloak virtual-passkey lifecycle and encrypted restore passed. Bounded physical Chrome observations do not close full device or release gates.",
+  "planningRevision": "frozen-identity-recovery-private-lan",
   "plannedBackend": "Node.js 26 / TypeScript / Fastify 5",
   "plannedDatabase": "PostgreSQL 18",
   "plannedIdentity": "Keycloak with WebAuthn/passkeys and server authorization",
-  "plannedDeployment": "Docker containers",
+  "plannedDeployment": "Docker on private Ubuntu 24.04 LTS (22.04 also targeted), private DNS and trusted HTTPS",
   "executionOrderPrefix": [
     "M01",
     "S01",
@@ -27,5 +27,7 @@
   "localUrl": "http://localhost:8089",
   "productionDeployed": false,
   "qualificationEvidence": "planning/qualification.json",
-  "releasePackage": "Local Docker candidate, operations and user guidance prepared; production promotion/deployment unqualified."
+  "releasePackage": "Local Docker candidate, operations and user guidance prepared; production promotion/deployment unqualified.",
+  "lanDeployed": false,
+  "requiredResources": "docs/REQUIRED-RESOURCES.md"
 }

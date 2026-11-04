@@ -12,6 +12,8 @@ import { registerProfiles } from './profiles.js';
 import { registerMedia, MAX_MEDIA_BYTES } from './media.js';
 import { access } from 'node:fs/promises';
 import { constants } from 'node:fs';
+import {registerLifecycle} from './lifecycle.js';
+import {IdentityAdmin} from './identity-admin.js';
 
 export async function createApp(config: Config, options: { logger?: boolean; db?: Database } = {}) {
   const db=options.db??new Database(config.databaseUrl);
@@ -30,6 +32,15 @@ export async function createApp(config: Config, options: { logger?: boolean; db?
     else if (e.code && /^(08|28|3D|42P01|ECONN|ENOTFOUND)/.test(e.code)) {status=503;code='database_unavailable';}
     // Do not serialize raw exceptions, SQL, request bodies, URL queries or headers.
     request.log.warn({route:request.routeOptions.url,status,errorCode:code},'request rejected');
+    if (request.routeOptions.url==='/auth/callback') {
+      const message=code==='identity_change_pending'
+        ? 'Your account security change is still finishing. Wait a moment before signing in again.'
+        : 'Sign-in could not be completed. You can return to your communication board or start a new sign-in.';
+      // Static markup and allowlisted text only: callback queries and provider errors never enter HTML.
+      void reply.code(status).type('text/html; charset=utf-8').header('Cache-Control','no-store')
+        .header('Referrer-Policy','no-referrer').send('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sign-in incomplete</title><main><h1>Sign-in incomplete</h1><p>'+message+'</p><p>Your local communication board remains on this device.</p><p><a href="/">Return to communication</a></p><p><a href="/auth/login">Try signing in again</a></p></main></html>');
+      return;
+    }
     void reply.code(status).send({error:{code},...details});
   });
   app.get('/api/health/live',async()=>({status:'ok'}));
@@ -49,7 +60,7 @@ export async function createApp(config: Config, options: { logger?: boolean; db?
     limits:{snapshotMaxBytes:config.snapshotMaxBytes,mediaMaxBytes:MAX_MEDIA_BYTES},
     payments:false,remoteSpeech:false,remoteSymbolSearch:false,pushNotifications:false}));
   const oidc=new Oidc(config),auth=new Auth(db,config,oidc);
-  auth.register(app); registerProfiles(app,db,auth,config); registerMedia(app,db,auth,config);
+  auth.register(app); registerProfiles(app,db,auth,config); registerMedia(app,db,auth,config);registerLifecycle(app,db,auth,config,new IdentityAdmin(config));
   app.addHook('onClose',async()=>{await db.close();});
   return app;
 }

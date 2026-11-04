@@ -1,0 +1,46 @@
+{
+  "result": "passed-with-deployment-gates",
+  "recordedAt": "2026-11-04T07:01:50.618703+00:00",
+  "sourceSha256": "b25689386efd53f75c9d125e0c29d059a3a39b09c7eefbed9b6e053e94a77ff2",
+  "sourceFiles": 16,
+  "fingerprintMethod": "SHA256 sorted basename + NUL + contents + NUL for infra/keycloak *.mjs, *.sh, avaz-realm.json and Dockerfile",
+  "lanDeploymentPerformed": false,
+  "realUserEnrollmentPerformed": false,
+  "externalMessagesSent": false,
+  "tests": {
+    "lanGuards": {
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    "bootstrapPolicy": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "freshRealmActualKeycloak": {
+      "passedGroups": 6,
+      "disposableRealmRemoved": true,
+      "evidence": ".local/fresh-realm-validation.json"
+    },
+    "localVirtualPasskeyRegression": {
+      "passedGroups": 7,
+      "assertions": 6,
+      "evidence": ".local/auth-lifecycle-e2e-result.json"
+    }
+  },
+  "limitations": [
+    "LAN IP/DNS and server installation remain operator decisions",
+    "LAN Node container transport has not been exercised on a deployed LAN stack",
+    "Fresh realm tested through supported Admin REST; fresh Docker/startup database migration not repeated",
+    "Real LAN bootstrap retirement is not executed; guard ordering/failure cases use synthetic responses",
+    "Physical authenticators and Ubuntu/browser CA trust require deployment acceptance",
+    "Manual invitation delivery requires an authorized operator and trusted recipient device"
+  ],
+  "independentSourceReview": "passed within source/configuration guard scope",
+  "independentTests": {
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0
+  }
+}

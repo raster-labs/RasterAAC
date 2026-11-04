@@ -58,12 +58,68 @@
   ],
   "requiredActions": [
     {
+      "alias": "VERIFY_EMAIL",
+      "providerId": "VERIFY_EMAIL",
+      "name": "Verify Email",
+      "enabled": true,
+      "defaultAction": false,
+      "priority": 5
+    },
+    {
       "alias": "webauthn-register-passwordless",
       "name": "Register passkey",
       "providerId": "webauthn-register-passwordless",
       "enabled": true,
       "defaultAction": false,
       "priority": 10
+    },
+    {
+      "alias": "delete_credential",
+      "providerId": "delete_credential",
+      "name": "delete_credential",
+      "enabled": false,
+      "defaultAction": false,
+      "priority": 100
+    },
+    {
+      "alias": "delete_account",
+      "providerId": "delete_account",
+      "name": "delete_account",
+      "enabled": false,
+      "defaultAction": false,
+      "priority": 100
+    },
+    {
+      "alias": "UPDATE_PASSWORD",
+      "providerId": "UPDATE_PASSWORD",
+      "name": "UPDATE_PASSWORD",
+      "enabled": false,
+      "defaultAction": false,
+      "priority": 100
+    },
+    {
+      "alias": "CONFIGURE_TOTP",
+      "providerId": "CONFIGURE_TOTP",
+      "name": "CONFIGURE_TOTP",
+      "enabled": false,
+      "defaultAction": false,
+      "priority": 100
+    },
+    {
+      "alias": "webauthn-register",
+      "providerId": "webauthn-register",
+      "name": "webauthn-register",
+      "enabled": false,
+      "defaultAction": false,
+      "priority": 100
+    },
+    {
+      "alias": "CONFIGURE_RECOVERY_AUTHN_CODES",
+      "providerId": "CONFIGURE_RECOVERY_AUTHN_CODES",
+      "name": "CONFIGURE_RECOVERY_AUTHN_CODES",
+      "enabled": false,
+      "defaultAction": false,
+      "priority": 100
     }
   ],
   "clients": [
@@ -101,6 +157,37 @@
         "email"
       ],
       "optionalClientScopes": []
+    },
+    {
+      "clientId": "account",
+      "enabled": false,
+      "protocol": "openid-connect"
+    },
+    {
+      "clientId": "account-console",
+      "enabled": false,
+      "protocol": "openid-connect"
+    },
+    {
+      "clientId": "avaz-lifecycle",
+      "name": "Avaz server identity lifecycle",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${AVAZ_LIFECYCLE_SECRET}",
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "fullScopeAllowed": false,
+      "defaultClientScopes": [
+        "roles"
+      ],
+      "optionalClientScopes": [],
+      "attributes": {
+        "access.token.lifespan": "60"
+      }
     }
   ],
   "smtpServer": {
@@ -110,5 +197,27 @@
     "ssl": "false",
     "starttls": "false",
     "auth": "false"
+  },
+  "users": [
+    {
+      "username": "service-account-avaz-lifecycle",
+      "enabled": true,
+      "serviceAccountClientId": "avaz-lifecycle",
+      "clientRoles": {
+        "realm-management": [
+          "manage-users"
+        ]
+      }
+    }
+  ],
+  "clientScopeMappings": {
+    "realm-management": [
+      {
+        "client": "avaz-lifecycle",
+        "roles": [
+          "manage-users"
+        ]
+      }
+    ]
   }
 }

@@ -1,4 +1,4 @@
-# Implementation register — 3 November 2026
+# Implementation register — 4 November 2026
 
 The user authorized full milestone development after the planning setup. Local application code and the Docker stack now exist. This register distinguishes implemented behavior from unresolved original parity and release gates. None of the remaining requirements is silently removed from scope.
 
@@ -18,22 +18,22 @@ Local edge: http://localhost:8089. Ports 5173 and 8088 were occupied by unrelate
 |---|---|---|
 | M01 / S01 | Evidence, initial English India scope, resource inventory and trust/security boundaries | Full original assets/corpora; production operators and platform decisions |
 | B01 | Node/PG/Docker, role separation, migrations, health, input and resource limits | Production backup/key custody, sizing, patch ownership, off-host recovery |
-| B02 | Real Keycloak resident UV passkey enrollment/login; PKCE BFF, fresh-auth gates, logout/revocation and object grants | Physical authenticators, production enrollment/recovery and operator authentication |
+| B02 | Real Keycloak resident UV passkey enrollment/login; PKCE BFF, fresh-auth gates, passkey/session lifecycle and current object grants | Physical authenticators, production enrollment/recovery and operator authentication |
 | M02 | React shell, overlays, shared composition, drafts across authentication, responsive layout | Full target browser/device matrix |
 | M03 | Actual SQLite joins/import, source IDs, raw data, 41 settings, atomic IDB, validated native backups | Additional source versions and corrupt-input corpus beyond current fixtures |
-| M04 | Twelve coordinate grids, pagination, alias Back context, scoped layout overrides, hidden gaps, spans, jump/automatic-return priorities | Frozen-region semantics and original continuous scroll variants; physical motor planning validation |
+| M04 | Twelve coordinate grids, pagination, alias Back context, scoped layout overrides, hidden gaps, spans, jump/automatic-return priorities and a persistent bottom frozen row | Original continuous-scroll variants, physical frozen-panel/motor-planning comparison and additional source configurations |
 | M05 | Token/text composition, saved forms, TTS selection, audio fallback, stop, protected auto-clear, sharing | Real device audible timing, native/premium voices, expressive tones and pronunciation parity |
 | M06 | 23 recovered keyboard layouts, shift/numeric keys, accessible character alternatives, grapheme-safe caret editing, caret-aware picture/prefix/context predictions and saved forms | Language-specific/Indic composition qualification, phonetic/ranking/delay rules and full morphology |
 | M07 | Search with paths and caption forms, phrase-folder create/rename/duplicate/delete, phrase edit/move/copy, preferred save folder, guarded Undo, local history opt-in and profile isolation | Original specialised quick-access variants and physical acceptance |
-| M08 | Card/folder CRUD, multiselect, bulk add, hide/show, copying, deliberate compaction/alphabetizing, undo, linked override editing and derived alphabetical folder display | Frozen panels and every advanced source edit interaction |
+| M08 | Card/folder CRUD, multiselect, bulk add, hide/show, copying, deliberate compaction/alphabetizing, undo, linked override editing, frozen-card authoring and derived alphabetical folder display | Remaining advanced source edit interactions and physical acceptance |
 | M09 | Display/speech/navigation settings, recovered caption forms and Mistake announcements, raw source preservation, profiles, caregiver convenience lock, hold/repeat/switch input | Unknown source setting behavior, touch release variants, hardware/accessibility and locale-scope acceptance |
 | M10 | Bounded exact-path bulk image/audio import, crop, GIF preservation, recording, custom speech, jump and consented YouTube adapter | Stock asset corpus, remote symbol/GIF/video search, precise GIF timing, physical media permissions/codecs |
-| M11 | Complete profile/media backup, staged restore, password-supplied original AVRT import in a bounded worker, folder transfer, two recovery revisions, storage persistence, offline shell | Additional archive formats/low-memory devices, browser eviction/version-upgrade drills and original backup scheduling semantics |
+| M11 | Complete profile/media backup, staged restore, password-supplied original AVRT import in a bounded worker, folder transfer, two retained recovery revisions with guarded preview/restoration into a separate profile, storage persistence, offline shell | Additional archive formats/low-memory devices, browser eviction/version-upgrade drills and original backup scheduling semantics |
 | M12 | Resilient local starter setup, name/grid choices, profile creation and local pack import | All original onboarding choices, licensed multilingual packs and production account provisioning |
-| M13 | Private account snapshots/media/backups, membership grants, explicit two-device conflict handling, disabled-account API | Billing/entitlements, real invitations/recovery, remote voices/resources/notifications and account provider deletion |
+| M13 | Private snapshots/media/backups, recipient-bound invitations, member role changes, two-party ownership transfer, conflict handling and durable account disablement | Billing/entitlements, production invitation delivery and total-key-loss recovery, remote voices/resources/notifications and retention/erasure policy |
 | M14 | Named book selection, word-list export, print/Save as PDF and offline help | Physical print/PDF matrix, real support destinations and delivery services |
 | M15 | Synthetic data/runtime/API tests, desktop/tablet-sized Chromium workflows, real Keycloak virtual-WebAuthn | Physical tablet, audible/touch checks, other browsers and external penetration review |
-| M16 | Pinned deployment definitions, operator guidance, encrypted backup and successful disposable database/media restore drill | Production staging/restore/upgrade, signing/provenance promotion, RPO/RTO and release authorization |
+| M16 | Pinned deployment definitions, private Ubuntu LAN configuration, operator guidance, encrypted backup and successful disposable database/media restore drill | Production staging/restore/upgrade, signing/provenance promotion, RPO/RTO and release authorization |
 
 The milestone register remains in progress where its complete acceptance contract is unmet. A local implementation does not close the broader milestone simply because its core screen works.
 
@@ -53,7 +53,7 @@ The local HTTP exceptions are restricted to localhost development. Do not expose
 
 ## Open requirements are not accepted scope reductions
 
-The detailed F001–F074 catalog remains the backlog. In particular, frozen panels, all source keyboard/Indic/prediction behavior, specialised quick-access variants, additional encrypted archive formats, commercial licenses, licensed resource delivery, real-user recovery and notification integrations are not complete. They require further implementation, resource/provider selection or device evidence. This build must not be described as a full-parity or production-qualified replacement.
+The detailed F001–F074 catalog remains the backlog. In particular, native-axis/folder-override variants, all source keyboard/Indic/prediction behavior, specialised quick-access variants, additional encrypted archive formats, commercial licenses, licensed resource delivery, real-user recovery and notification integrations are not complete. They require further implementation, resource/provider selection or device evidence. This build must not be described as a full-parity or production-qualified replacement.
 
 ## Additional recovered behavior and explicit adaptations
 
@@ -66,3 +66,15 @@ The Mistake action speaks its original or configured announcement without deleti
 AVRT compatibility supports traditional ZipCrypto and unencrypted ZIP with stored/DEFLATE entries. A known password must be supplied; no extracted application key is bundled. All entries must pass path, bounds and CRC checks before preview; CRC is not author authentication. The original archive was independently imported in Chromium with 62,504 placements, 4,502 pictures, 28 phrases, five phrase folders and one included recording. AES/ZIP64, unsupported attachments and unknown passwords remain outside this adapter. Original private contents remain excluded from distribution.
 
 The phrase library retains empty source folders, original defaults and all 28 phrase rows. Web defaults are explicit and separate from source default flags. Folder deletion lets the caregiver keep, move or deliberately delete its phrases; raw source tables stay archived unchanged.
+
+## Frozen panel implementation
+
+Normalized frozen membership retains each source row and referenced placement. The global `frozen_panel` setting defaults on when absent, but the panel appears only when valid members exist and the current preset has a spare row. Preset 40 displays a 4×8 main page plus an eight-slot bottom row. Hidden pinned cards keep empty slots; ordinary cards retain their saved coordinates and gaps. Paging and folder changes do not move the strip. Frozen words use the common sentence/speech/action pipeline. Frozen categories retain their origin and replace the previous frozen navigation branch; Back returns to that origin.
+
+The editor supports freeze/unfreeze, a manager for all stored pins in the selected preset, hidden-card editing, removal cleanup, and revision-guarded Undo. It limits newly authored pins to the row capacity; imported overflow is retained and can be managed explicitly. Normalized metadata survives profile backup and bounded folder transfer. The domain also exposes explicit cross-preset authoring for unambiguous variants.
+
+Web coordinates are row-major. Enabling the panel reserves a bottom row and repaginates without silently applying the native axis-relative column migration. A different folder grid-size override suppresses the frozen reservation while retaining the board preset geometry; the source override remains archived. These are explicit web adaptations. Native-axis fixture migration is opt-in and is not invoked automatically on import or by the UI. See [source review](FROZEN-SOURCE-REVIEW.md) and [data contract](../packages/domain/FROZEN-PANELS.md).
+
+Required assets, provider decisions and physical/deployment resources are tracked in [REQUIRED-RESOURCES.md](REQUIRED-RESOURCES.md).
+
+The picture-mode compact layout at landscape widths of at least 800 CSS pixels and heights up to 600 pixels keeps sentence controls, paging, navigation and the 40-position frozen grid within the measured 961×433 viewport. Targets retain a 48-pixel minimum, coordinates do not move, and editing keeps its full scrollable toolbar. At heights below 433 pixels, scrolling preserves those target sizes. This is a web adaptation tested separately from original Android geometry.

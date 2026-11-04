@@ -1,76 +1,123 @@
 {
-  "recordedAt": "2026-11-03T15:14:02.570Z",
-  "scope": "Isolated local startup and synthetic integration; not production or physical authenticator qualification",
+  "recordedAt": "2026-11-04T07:28:57.737Z",
+  "scope": "Current isolated development stack and local synthetic identity/restore checks; LAN configuration prepared but not deployed",
   "project": "avaz-react",
   "appOrigin": "http://localhost:8089",
   "identityOrigin": "http://localhost:8180",
-  "portDeviation": "8088 belonged to an unrelated existing service; left untouched; local8089 used instead",
-  "checks": {
-    "composeDevelopmentParsed": true,
-    "composeProductionParsedWithExplicitInputs": true,
-    "productionMissingInputsRejected": true,
-    "productionCaddyValidatedWithoutNetwork": true,
-    "nodeAndShellSyntax": true,
-    "secretGenerationIdempotent": true,
-    "secretSourceFiles0600": true,
-    "keycloakMigrationExited0": true,
-    "applicationMigrationExited0": true,
-    "runtimeDatabaseCrossConnectDenied": true,
-    "runtimeSchemaCreateDenied": true,
-    "rolesNoSuperuserCreateRoleCreateDbBypassRls": true,
-    "keycloakRuntimeValidateOnlyReady": true,
-    "keycloakPublicTables": 101,
-    "appliedApplicationMigrations": [
-      "001_initial.sql",
-      "002_audit_permissions.sql"
-    ],
-    "runtimeAuditAppendOnly": {
-      "select": true,
-      "insert": true,
-      "update": false,
-      "delete": false,
-      "truncate": false
+  "baselineChecks": {
+    "recordedAt": "2026-11-03T15:14:02.570Z",
+    "checks": {
+      "composeDevelopmentParsed": true,
+      "composeProductionParsedWithExplicitInputs": true,
+      "productionMissingInputsRejected": true,
+      "productionCaddyValidatedWithoutNetwork": true,
+      "nodeAndShellSyntax": true,
+      "secretGenerationIdempotent": true,
+      "secretSourceFiles0600": true,
+      "keycloakMigrationExited0": true,
+      "applicationMigrationExited0": true,
+      "runtimeDatabaseCrossConnectDenied": true,
+      "runtimeSchemaCreateDenied": true,
+      "rolesNoSuperuserCreateRoleCreateDbBypassRls": true,
+      "keycloakRuntimeValidateOnlyReady": true,
+      "keycloakPublicTables": 101,
+      "appliedApplicationMigrations": [
+        "001_initial.sql",
+        "002_audit_permissions.sql"
+      ],
+      "runtimeAuditAppendOnly": {
+        "select": true,
+        "insert": true,
+        "update": false,
+        "delete": false,
+        "truncate": false
+      },
+      "mediaVolume": {
+        "uid": 1000,
+        "gid": 1000,
+        "mode": "0700",
+        "apiUserWriteVerified": true,
+        "nocopyConfigured": true
+      },
+      "mediaReadiness": {
+        "testedAt": "2026-11-03T15:14:02.570Z",
+        "readyStatus": 200,
+        "database": true,
+        "mediaWritable": true,
+        "identityConfigured": true,
+        "nonrootUid": 1000,
+        "writeReadRemovePassed": true,
+        "missingMediaReadyStatus": 503,
+        "missingMediaDatabase": true,
+        "missingMediaWritable": false,
+        "liveMediaMountNoCopy": true
+      }
     },
-    "mediaVolume": {
-      "uid": 1000,
-      "gid": 1000,
-      "mode": "0700",
-      "apiUserWriteVerified": true,
-      "nocopyConfigured": true
+    "sourceHashes": {
+      "compose.yaml": "43095722611a1399207a9609b77f0be7a87294e8845a8fd991bf56eb931fdce8",
+      "compose.production.yaml": "64b573d7b74510c4b5c40a336c152ee0c2403babc1840a6f0a3a53f6808f46e7",
+      "infra/keycloak/avaz-realm.json": "3c7193e031f770ce5b6490ee37a3bebf8f453c835d8f884d0fafe1e63bf287b9",
+      "infra/postgres/10-databases.sh": "3e1d3293e933493522cb678d048d682afee0a7791e999449ed815aff5611204f",
+      "tests/auth-passkey.mjs": "43d11c77b815ff40a88819f6422cb54d8dc0fc3577204a1cf11d7192b56a5eb6",
+      "scripts/backup-local.mjs": "daacf06f3c5a9e58fc73a7ea0ac82381a325b1edc882fbd8194f945a99b91efd",
+      "infra/backup/media-stream.mjs": "430429e8fade9d57659779c997a994c18c105662a970f65f5b27f61cf9a58da7",
+      "infra/backup/verify.mjs": "4c7a547fefd5b87393ec4f4fa2e9d66382c2f738f05cfaf34aee591f44289123",
+      "docs/OPERATIONS.md": "64a0dc6af4ea6389e9a372a8910c14022fd958bf73522a7c4ea711095ac9caa6"
     },
-    "mediaReadiness": {
-      "testedAt": "2026-11-03T15:14:02.570Z",
-      "readyStatus": 200,
-      "database": true,
-      "mediaWritable": true,
-      "identityConfigured": true,
-      "nonrootUid": 1000,
-      "writeReadRemovePassed": true,
-      "missingMediaReadyStatus": 503,
-      "missingMediaDatabase": true,
-      "missingMediaWritable": false,
-      "liveMediaMountNoCopy": true
-    }
+    "limits": [
+      "Real physical authenticator and tablet/browser qualification outstanding",
+      "Production domains, TLS issuance, external secret storage and deployment not exercised",
+      "Keycloak recovery and production administrator enrollment are not supplied by the synthetic fixture",
+      "Source/image revisions continue to evolve during implementation; rerun integrated tests on final images",
+      "Local encrypted dump/media drill passed; production ACL restoration, off-host key custody, WAL/PITR and RPO/RTO remain unqualified"
+    ]
   },
   "containers": [
     {
-      "service": "postgres",
+      "service": "edge",
       "running": true,
       "health": "healthy",
-      "imageId": "sha256:5c4783a8cc3f0074912164f94dfa1be4e043438f0f707cf968d7af9a0d31a2c8",
-      "imageReference": "postgres:18.6-bookworm@sha256:5c4783a8cc3f0074912164f94dfa1be4e043438f0f707cf968d7af9a0d31a2c8",
-      "user": "999:999",
+      "imageId": "sha256:dc30cbfe3c66cbbabaeb7c2b027fff5094731ad8af352cc12392c225bbe97020",
+      "imageReference": "avaz-react-edge:local",
+      "user": "1000:1000",
       "readonlyRootfs": true,
       "capDrop": [
         "ALL"
       ],
-      "hostPorts": {}
+      "hostPorts": {
+        "2019/tcp": null,
+        "443/tcp": null,
+        "443/udp": null,
+        "80/tcp": null,
+        "8080/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "8089"
+          }
+        ],
+        "8443/tcp": null
+      }
+    },
+    {
+      "service": "api",
+      "running": true,
+      "health": "healthy",
+      "imageId": "sha256:874989919868aae8bbd3e127106a58b12dae537f9a3a076310a676f84d97f4ee",
+      "imageReference": "avaz-react-api:local",
+      "user": "node",
+      "readonlyRootfs": true,
+      "capDrop": [
+        "ALL"
+      ],
+      "hostPorts": {
+        "3000/tcp": null
+      }
     },
     {
       "service": "keycloak",
       "running": true,
       "health": "healthy",
-      "imageId": "sha256:e4a36a0cb2751a285cfffe38c338f31a0e26d5dd230e76ccedc1707a588f9a1a",
+      "imageId": "sha256:74e9b552f728366159e9913d13df17180d960c3be6328b2724db0c0de7d6ef3e",
       "imageReference": "avaz-react-keycloak:local",
       "user": "1000",
       "readonlyRootfs": true,
@@ -83,59 +130,36 @@
             "HostIp": "127.0.0.1",
             "HostPort": "8180"
           }
-        ]
+        ],
+        "8443/tcp": null,
+        "9000/tcp": null
       }
     },
     {
-      "service": "api",
+      "service": "postgres",
       "running": true,
       "health": "healthy",
-      "imageId": "sha256:f84c805d4c259b708f55dc101e0599b5fd5a885ed2f369df3f3392fadf841d64",
-      "imageReference": "avaz-react-api:local",
-      "user": "node",
-      "readonlyRootfs": true,
-      "capDrop": [
-        "ALL"
-      ],
-      "hostPorts": {}
-    },
-    {
-      "service": "edge",
-      "running": true,
-      "health": "healthy",
-      "imageId": "sha256:d2d449a621f75858e0432336b3501812693b4403382bdc295cc669f9ffe3b58c",
-      "imageReference": "avaz-react-edge:local",
-      "user": "1000:1000",
+      "imageId": "sha256:5c4783a8cc3f0074912164f94dfa1be4e043438f0f707cf968d7af9a0d31a2c8",
+      "imageReference": "postgres:18.6-bookworm@sha256:5c4783a8cc3f0074912164f94dfa1be4e043438f0f707cf968d7af9a0d31a2c8",
+      "user": "999:999",
       "readonlyRootfs": true,
       "capDrop": [
         "ALL"
       ],
       "hostPorts": {
-        "8080/tcp": [
-          {
-            "HostIp": "127.0.0.1",
-            "HostPort": "8089"
-          }
-        ]
+        "5432/tcp": null
       }
-    },
-    {
-      "service": "mail-sink",
-      "running": true,
-      "health": null,
-      "imageId": "sha256:bc0a2afd3b74ce12222fc8bab99271e66257f021078f5f4a5d687a77d280c1d9",
-      "imageReference": "node:26.13.0-bookworm-slim@sha256:bc0a2afd3b74ce12222fc8bab99271e66257f021078f5f4a5d687a77d280c1d9",
-      "user": "1000:1000",
-      "readonlyRootfs": true,
-      "capDrop": [
-        "ALL"
-      ],
-      "hostPorts": {}
     }
   ],
+  "readiness": {
+    "status": "ready",
+    "database": true,
+    "mediaWritable": true,
+    "identityConfigured": true
+  },
   "passkeyIntegration": {
     "result": "passed",
-    "testedAt": "2026-11-03T14:48:27.141Z",
+    "testedAt": "2026-11-04T06:34:28.340Z",
     "baseOrigin": "http://localhost:8089",
     "virtualAuthenticator": true,
     "physicalAuthenticatorQualified": false,
@@ -150,27 +174,52 @@
       "real Keycloak signed backchannel revocation removes BFF session"
     ]
   },
-  "sourceHashes": {
-    "compose.yaml": "43095722611a1399207a9609b77f0be7a87294e8845a8fd991bf56eb931fdce8",
-    "compose.production.yaml": "64b573d7b74510c4b5c40a336c152ee0c2403babc1840a6f0a3a53f6808f46e7",
-    "infra/keycloak/avaz-realm.json": "3c7193e031f770ce5b6490ee37a3bebf8f453c835d8f884d0fafe1e63bf287b9",
-    "infra/postgres/10-databases.sh": "3e1d3293e933493522cb678d048d682afee0a7791e999449ed815aff5611204f",
-    "tests/auth-passkey.mjs": "43d11c77b815ff40a88819f6422cb54d8dc0fc3577204a1cf11d7192b56a5eb6",
-    "scripts/backup-local.mjs": "daacf06f3c5a9e58fc73a7ea0ac82381a325b1edc882fbd8194f945a99b91efd",
-    "infra/backup/media-stream.mjs": "430429e8fade9d57659779c997a994c18c105662a970f65f5b27f61cf9a58da7",
-    "infra/backup/verify.mjs": "4c7a547fefd5b87393ec4f4fa2e9d66382c2f738f05cfaf34aee591f44289123",
-    "docs/OPERATIONS.md": "64a0dc6af4ea6389e9a372a8910c14022fd958bf73522a7c4ea711095ac9caa6"
+  "identityLifecycle": {
+    "result": "passed",
+    "testedAt": "2026-11-04T06:59:16.375Z",
+    "baseOrigin": "http://localhost:8089",
+    "identityVersion": "26.8.1",
+    "browser": "Chromium",
+    "virtualAuthenticator": true,
+    "physicalAuthenticatorQualified": false,
+    "assertionCount": 6,
+    "syntheticIdentityCleaned": true,
+    "checks": [
+      "general operator invitation enrolls a new resident passkey; BFF sign-in succeeds",
+      "same-account fresh WebAuthn AIA adds a second passkey with account clients disabled",
+      "disabled account clients and removal AIA plus direct account REST cannot remove credentials",
+      "session inventory and selective revocation remove only the intended BFF and provider session",
+      "durable removal revokes sessions, leaves one usable credential, and refuses last-passkey deletion",
+      "revoke-all clears application and identity sessions, with fresh sign-in required",
+      "account disable immediately closes BFF access and completes identity disable"
+    ]
   },
-  "limits": [
-    "Real physical authenticator and tablet/browser qualification outstanding",
-    "Production domains, TLS issuance, external secret storage and deployment not exercised",
-    "Keycloak recovery and production administrator enrollment are not supplied by the synthetic fixture",
-    "Source/image revisions continue to evolve during implementation; rerun integrated tests on final images",
-    "Local encrypted dump/media drill passed; production ACL restoration, off-host key custody, WAL/PITR and RPO/RTO remain unqualified"
-  ],
+  "freshRealm": {
+    "result": "passed",
+    "method": "POST /admin/realms with complete RealmRepresentation",
+    "identityVersion": "26.8.1",
+    "realmTemplateSha256": "381f1a4bb52590c77512552caf5e89b0ec6deb295806b506fa78ab4cb9f29fbc",
+    "templateChanges": [
+      "unique disposable realm name",
+      "ephemeral random BFF and lifecycle secrets",
+      "loopback non-delivery SMTP/backchannel bindings"
+    ],
+    "freshDatabaseOrDockerStartupTested": false,
+    "noExternalMessages": true,
+    "checks": [
+      "unmodified realm structure imports into a new isolated realm",
+      "fresh realm retains invitation-only, resident UV passkeys and no password browser fallback",
+      "initial enrollment actions enabled and alternate credential actions disabled",
+      "confidential PKCE BFF imports required scopes and disables account self-service clients",
+      "fresh service-account mapping allows own-realm users and denies client management and live-realm access",
+      "fresh host-operator service account has exact realm authority and no master-realm user access"
+    ],
+    "disposableRealmRemoved": true,
+    "testedAt": "2026-11-04T06:56:55.335Z"
+  },
   "encryptedBackupIntegration": {
     "result": "passed",
-    "testedAt": "2026-11-03T15:11:25.808Z",
+    "testedAt": "2026-11-04T06:32:17.235Z",
     "checks": [
       "Database schema/counts and nonempty synthetic media restore verified",
       "Unauthenticated manifest rejected before restore",
@@ -182,14 +231,14 @@
     ],
     "restoration": {
       "result": "passed",
-      "testedAt": "2026-11-03T15:11:25.526Z",
-      "backupId": "backup-20261103T151120934Z-8a4f2014e01e456d",
+      "testedAt": "2026-11-04T06:32:16.967Z",
+      "backupId": "backup-20261104T063213034Z-51748010ec2a82cb",
       "manifestAuthenticated": true,
       "allComponentsAuthenticatedBeforeRestore": true,
       "databases": [
         {
           "database": "avaz",
-          "tables": 12,
+          "tables": 15,
           "rowsVerified": true,
           "schemaVerified": true
         },
@@ -203,12 +252,71 @@
       "media": {
         "files": 1,
         "bytes": 131073,
-        "treeSha256": "39ed115bfd8a29bb1b7be8b6ec3b059eed15359c2b12efa89b43da8b5081a7c1"
+        "treeSha256": "69718573e3d29fb8ee1d092c52a161a01f4ab8552aebb27e4eb9c483bc6a79c5"
       },
       "liveDatabasesRestored": false,
       "disposableCleanup": true,
       "aclRestorationQualified": false
     },
     "fixtureRemoved": true
-  }
+  },
+  "lanConfigurationEvidence": "infra/keycloak/lan-verification.json",
+  "dockerStaticMatchesLocalBuild": true,
+  "sourceHashes": {
+    "compose.lan.yaml": "a6b75a85daf7080fa0f2683a20ee8387af272c99fb0476a9ad91a7091dc3856b",
+    "compose.production.yaml": "2345c32e20de0f01795ab9f33160801f26fea9d748ebca20efc0c6e30fbfe08e",
+    "compose.yaml": "cc807089f7b02ef2441353876a7939b2a2a8e9bf4702642934018391032fcda2",
+    "infra/api/Dockerfile": "cbbc56df2842fdef892ba18d4ca2867794cffd0ac91d6159902087a459ff10c8",
+    "infra/api/test-entry.mjs": "60d0ec08e8c97048ea4909f0a7afac21a140550438d03b567e8d037c64b78718",
+    "infra/backup/media-stream.mjs": "430429e8fade9d57659779c997a994c18c105662a970f65f5b27f61cf9a58da7",
+    "infra/backup/verify.mjs": "4c7a547fefd5b87393ec4f4fa2e9d66382c2f738f05cfaf34aee591f44289123",
+    "infra/dev-mail/server.mjs": "ff070ae2fc7528e415cc7ffd2efd1593a2d20a8f5ba67a402c80f558354e55ef",
+    "infra/dev-mail/test.mjs": "9da13d9e3dad96b0ff8ec6f1d15144cec2835a8a32703e6471dbac80ec4d18e7",
+    "infra/edge/Caddyfile": "6b9d05a376d11b381658e96050c028c4e426c94b7c1ec4815834ef879d4132f3",
+    "infra/edge/Caddyfile.lan": "acbaba2c6b372b9bd22764cdda73a4f1d9750a22940cf0620e65e0bb046d08d5",
+    "infra/edge/Caddyfile.production": "05bc8a402bcb41bd7c3d3cfcd3a942d767f593ca86203780065ed0d240b8fdc8",
+    "infra/edge/Dockerfile": "e4faeaf983f478b21af0401b2c66253a010b94b6677039914a10fad219723c07",
+    "infra/image-lock.json": "79bfc6adf46e8a86b6759f2c1a94708f143b89e2607d68e61ba539920194ab1a",
+    "infra/keycloak/Dockerfile": "4b1753df008b080295ab90d079cdc34305452fdd3d9a1b024e3b33825020e7eb",
+    "infra/keycloak/avaz-realm.json": "381f1a4bb52590c77512552caf5e89b0ec6deb295806b506fa78ab4cb9f29fbc",
+    "infra/keycloak/bootstrap-operator.mjs": "40a22cf9bcd73b09870b97ec8be847faeb87ed4034e9fc9c748bedb9aaac5a4c",
+    "infra/keycloak/configure-lifecycle.mjs": "7a90ce79b84a99fe73bd5d9b9e085c766aa7fe0e38a6f96160d207922905a771",
+    "infra/keycloak/enroll-synthetic.mjs": "614d4607e87c77cca788fd6d7962ebe860d87d34c6258982143db9087a6bbe35",
+    "infra/keycloak/enroll.mjs": "1d35106e90cea726c04bcc68fb71112df38f4c08ab09fc170bc4f2a384ad7269",
+    "infra/keycloak/enrollment-policy.mjs": "85dda9d071e47e7294d1f96075ca24bcf369e70439f5c07d2613c41cb76fc62b",
+    "infra/keycloak/health.sh": "9b79674edd9a263c9efbbd93470b829851348ee392222d7a76fc12d666f1c46d",
+    "infra/keycloak/lan-operator.mjs": "336d2a3d46dd62b44c901898be9d652bc75733bb0479a79df9d8eba03b993cbd",
+    "infra/keycloak/lan-operator.test.mjs": "c94a01335d7401246874bf67497596b96a4b2bce2f491e0257dc805fa0ae0f71",
+    "infra/keycloak/operator-bootstrap-policy.mjs": "d71be6e01017d61ef4ec2355b1e6841e0a8c3ae20fa2f5eef9826ad4c70e8769",
+    "infra/keycloak/operator-bootstrap.test.mjs": "5efef327b081a2916b9920f5f5c590cb1a47e47d03c5bc9ad619ede11fdb7a9b",
+    "infra/keycloak/operator.mjs": "e691be1680b4004b0fabe020062056a6c01e28f950d9c6af2ebfcc02ace9a1a4",
+    "infra/keycloak/start.sh": "ba0c0907a95ced93a6aeceb05233b3c20bb3dc932337443d55aedf60744dab5d",
+    "infra/keycloak/test-fresh-realm.mjs": "80b26085a5e20d460e60987ac0cb28c29cbcb997ebf058ba2535bf6d02010ceb",
+    "infra/keycloak/test-lifecycle.mjs": "1bf184a38579c48c0e91b77e428e869b1ee924500afa58226fa384dcbe8ecf1a",
+    "infra/postgres/10-databases.sh": "3e1d3293e933493522cb678d048d682afee0a7791e999449ed815aff5611204f",
+    "infra/secrets/spec.mjs": "ceb020b7771b919c226a983f062c375ffe06e5c728b60fab7963e74340587b88",
+    "infra/secrets/stage.mjs": "755e54957b1fd3e2b6419b9549384a8a9d99c81f0008a171869acafb6e1ae4be",
+    "infra/secrets/test-lan.mjs": "18d870e980502f069bfd0be327645e931dbd53ceaa3f5d1ab593314650678902",
+    "scripts/dev-stack.mjs": "226c3a9f8b4fb35d07d42edc6301459630c251907662622d284acba7780bacda",
+    "scripts/lan-stack.mjs": "a8396f32e5facb919ccd6c45b30d51d16f8f2454c99bfcd7c705fc79c1a1683a"
+  },
+  "currentChecks": {
+    "appliedApplicationMigrations": [
+      "001_initial.sql",
+      "002_audit_permissions.sql",
+      "003_identity_lifecycle.sql"
+    ],
+    "appMigrationEvidence": "Real PostgreSQL integration and 15-table encrypted restore receipt",
+    "liveLifecyclePolicyVerified": true,
+    "localStartup": "dev-stack up on retained isolated volumes; fresh database/Docker bootstrap not repeated"
+  },
+  "limits": [
+    "Authorized original stock symbols/audio and prediction/morphology corpora",
+    "Remaining native keyboard, frozen/axis and linked-gender variants; full original parity",
+    "Physical audible/manual-touch/switch/passkey acceptance, additional browsers and print",
+    "Actual Ubuntu LAN IP/private DNS, trusted HTTPS on clients, designated enrollment and total-key-loss recovery operator",
+    "Commercial entitlements, premium voices and optional remote providers if required",
+    "Capacity, aggregate quotas, retention/reconciliation and complete erasure policy",
+    "LAN startup and upgrade/rollback, off-host recovery and ACL restore, promoted signed images and authorized deployment"
+  ]
 }

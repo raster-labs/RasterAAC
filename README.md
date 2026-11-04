@@ -16,13 +16,14 @@ For frontend-only development, use `npm run dev -- --port 5188`. Online identity
 
 ## Application
 
-- Picture boards with twelve capacities, stable slots, linked folders, configured Home, Back, pagination and search.
+- Picture boards with twelve capacities, stable slots, frozen rows, linked folders, configured Home, Back, pagination and search.
 - Sentence building, shared picture/keyboard composition, available browser voices, custom speech text and local recordings.
 - Vocabulary editing, linked-view layout overrides, bulk operations, undo, settings, touch accommodations and switch scanning.
 - Original English starter pack, decoded SQLite/settings import, private local profiles and verified backups with media.
 - Photo cropping, animated image import, audio recording, jump actions, optional YouTube playback, phrase/history library and communication books.
-- Explicit cloud snapshots, conflict protection, role-based sharing, private media, passkey authentication and opaque BFF sessions.
-- Offline static shell, IndexedDB recovery snapshots, downloaded backups and Docker deployment definitions.
+- Explicit cloud snapshots, conflict protection, recipient-bound sharing invitations, ownership transfer and role-restricted activity records.
+- Invitation-only passkey accounts, credential/session management, account disabling and opaque BFF sessions with server authorization.
+- Offline static shell, retained revision preview/restoration into a separate profile, downloaded backups and Docker deployment definitions.
 
 The web prediction engine uses local vocabulary and phrases. It does not reproduce the unavailable proprietary prediction corpus. Browser speech/emoji are explicit replacements; they do not establish original asset or voice parity.
 
@@ -35,6 +36,7 @@ npm run build
 npm test
 npm run test:e2e
 node tests/auth-passkey.mjs
+node infra/keycloak/test-lifecycle.mjs
 ```
 
 `npm test` runs local unit/data/API tests. Actual PostgreSQL integration additionally requires the isolated test database described in [API documentation](apps/api/README.md); it is not established by skipped local database tests. The passkey suite uses a synthetic local-only account and a virtual authenticator. It sends no external email.
@@ -48,3 +50,5 @@ React/IndexedDB owns local communication. Node validates online access using cur
 [Architecture](docs/ARCHITECTURE.md) · [security design](docs/SECURITY.md) · [identity](docs/IDENTITY.md) · [deployment](docs/DEPLOYMENT.md) · [agents and skills](docs/WORKING-SETUP.md) · [evidence](reference/README.md).
 
 Eight project agent roles and seven project skills are configured. The current user instruction authorizes the full local milestone implementation sequence. No production deployment or real-user enrollment has occurred.
+
+For the planned private Ubuntu server, use the separate [LAN deployment guide](docs/LAN-DEPLOYMENT.md). It prepares private HTTPS hostnames, isolated Docker data and operator-controlled invitation delivery without public hosting or external email. The server IP, local DNS and device certificate trust remain to be configured. [Required resources](docs/REQUIRED-RESOURCES.md) lists the remaining content, operator and device inputs.

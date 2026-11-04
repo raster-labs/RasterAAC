@@ -50,6 +50,9 @@ test('PostgreSQL: tenant isolation, CSRF, optimistic concurrency, idempotency, g
         VALUES($1,$2,$3,$7,$4,$5,$6,now()+interval '1 hour',now()+interval '1 hour')`,
         [digest(s.token),s.id,config.issuer,s.csrf,encryptJson({access_token:'fixture',token_type:'Bearer',expires_in:3600},config.encryptionKey!,digest(s.token)),Math.floor(Date.now()/1000),s.id]);
     }
+    const invalidPage=await app.inject('/auth/callback?state=synthetic-invalid&error=%3Cscript%3E');
+    assert.equal(invalidPage.statusCode,400);assert.match(invalidPage.headers['content-type']!,/text\/html/);
+    assert.ok(invalidPage.body.includes('Return to communication'));assert.ok(!invalidPage.body.includes('<script>'));assert.equal(invalidPage.headers['cache-control'],'no-store');
     const login=await app.inject('/auth/login');assert.equal(login.statusCode,302);
     const authorization=new URL(login.headers.location!);
     assert.equal(authorization.searchParams.get('code_challenge_method'),'S256');
@@ -89,6 +92,9 @@ test('PostgreSQL: tenant isolation, CSRF, optimistic concurrency, idempotency, g
       assert.ok([409,429].includes(simultaneous[i]!.statusCode));
       if(simultaneous[i]!.statusCode===429) assert.equal((await app.inject({method:'PUT',url:snapshotUrl,headers:headers(),payload:concurrentBodies[i]})).statusCode,409);
     }
+    const unsolicited=await app.inject({method:'POST',url:`/api/profiles/${profileId}/members`,headers:headers(),payload:{accountId:accountB,role:'communicator'}});assert.equal(unsolicited.statusCode,409);
+    // Existing grant fixture: invitation acceptance is exercised by the separate lifecycle integration suite.
+    await db.query("INSERT INTO memberships(profile_id,account_id,role) VALUES($1,$2,'caregiver')",[profileId,accountB]);
     const add=await app.inject({method:'POST',url:`/api/profiles/${profileId}/members`,headers:headers(),payload:{accountId:accountB,role:'communicator'}});assert.equal(add.statusCode,200);
     const communicatorRead=await app.inject({url:snapshotUrl,headers:headers(tokenB,csrfB)});
     assert.equal(communicatorRead.statusCode,200);assert.equal(communicatorRead.json().snapshot.history,undefined);

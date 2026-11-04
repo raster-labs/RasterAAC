@@ -1,6 +1,6 @@
 # Feature coverage and reconstruction boundary
 
-Status: local implementation and integrated qualification, 3 November 2026. See [implementation register](IMPLEMENTATION.md) and [qualification](QUALIFICATION.md). Source confidence describes original evidence; neither source confidence nor code presence establishes full parity.
+Status: local implementation and integrated qualification, 4 November 2026. See [implementation register](IMPLEMENTATION.md) and [qualification](QUALIFICATION.md). Source confidence describes original evidence; neither source confidence nor code presence establishes full parity.
 
 This catalog assigns every currently identified user-facing capability to a future milestone. It does not claim that every original Avaz feature or conditional variant is known. Discoveries must be added to this catalog and the milestone plan before their coverage is claimed. A feature cannot disappear from scope merely because its source behavior is difficult to recover.
 
@@ -68,7 +68,7 @@ Rows retain their complete acceptance scope. Implementation and open requirement
 | F008 | Folder hierarchy, breadcrumb, Back and configured Home | M04 | DB, AOT, Runtime | M03 | A04: configured home remains distinct from structural root |
 | F009 | Linked folders, alias path context and field-specific overrides | M04 | DB, AOT; Runtime linked screen | M03 | A04: linked COLORS returns through DRESS; override rules are field-specific |
 | F010 | Scroll/pagination, swipe, previous/next controls and viewport position | M04 | DB, AOT, Runtime | Grid resolver and input layer | A04: multi-viewport folders are complete; disabled controls reflect boundaries |
-| F011 | Hidden/disabled items, gaps, spans and frozen panels | M04, M08 | DB schema, AOT, Static only; limited Runtime | Grid resolver, editor policies | A04, A08: coordinate preservation and intentional compaction are independently tested; unsampled behavior is qualified |
+| F011 | Hidden/disabled items, gaps, spans and frozen panels | M04, M08 | DB schema, recovered AOT transitions; Design row-major adaptation; Chromium checks | Grid resolver, editor policies | A04, A08: coordinate preservation and intentional compaction are independently tested; unsampled behavior is qualified |
 | F012 | Sidebar position, Home/Back/core/favorite/search/page/alert/mistake controls | M04, M07, M09 | DB settings, AOT, Runtime | Navigation and scoped settings | A04, A07, A09: visibility, action and target are separate settings |
 | F013 | Auto Home, folder Auto Back and explicit-jump precedence | M04, M10 | AOT; Runtime settings only | Navigation state machine | A04, A10: explicit actions precede automatic return; invalid-target policy is documented |
 | F014 | Sentence tokens, display pictures, caption/spoken-text distinction | M05 | AOT, Runtime | M03, M04 | A05: folders do not append through the ordinary add handler; repeated words remain valid |
@@ -161,7 +161,7 @@ These are requested web-product requirements, classified **Design**. They do not
 2. **A backup is one snapshot.** The ZIP timestamp is `2026-11-03 13:49:50` without a timezone. Its 41 settings keys precede the later tablet inspection. Voice configuration and touch values are absent, even though AOT recovers their preference schemas.
 3. **Provider availability is separate from code presence.** Android voice providers, authentication, billing, cloud services, image/GIF search and YouTube must use approved project-owned integrations. Their original registration or screen names do not qualify a web replacement.
 4. **Conditional access needs a product/platform decision.** Eye gaze is disabled in the inspected India configuration. Switch/scanning and touch timing lack physical runtime qualification. Keep their requirements visible and resolve support in M01/M09 rather than silently shipping inert controls.
-5. **Some source behavior remains incomplete.** Prediction merge/ranking, delay units, some morphology/search/media-animation variants, frozen panels, full override semantics, protection and all first-run/account workflows remain incompletely recovered. Use explicit Design decisions and parity exceptions where further evidence is unavailable.
+5. **Some source behavior remains incomplete.** Prediction merge/ranking, delay units, some morphology/search/media-animation variants, native-axis frozen migration variants, full override semantics, protection and all first-run/account workflows remain incompletely recovered. Use explicit Design decisions and parity exceptions where further evidence is unavailable.
 
 ## Source set and maintenance
 
@@ -170,3 +170,9 @@ Use `reference/decoded/populated-model-findings.md` and the companion `native-ao
 Runtime screenshots and interaction records remain under `/Users/pushparaj/projects/avaz_decompiled/outputs/tablet-inspection-2026-11-03/`. Original static reports remain under its `outputs/avaz-react-blueprint-2026-11-03/`. The decoded handoff is under its `outputs/backup-decoding-2026-11-03/`.
 
 At each milestone review, update feature status, evidence, implementation location, test result and any accepted difference. A source-confidence upgrade is not an implementation-status upgrade. A feature is complete only when its concrete acceptance evidence passes on the supported platform set.
+
+## 4 November continuation
+
+F011 now has normalized frozen membership, validated imports, a fixed bottom row, blank hidden slots, scoped folder navigation, caregiver authoring, removal cleanup, backup/transfer retention and source-specific browser regressions. Source behavior and deliberate row-major differences are recorded in [FROZEN-SOURCE-REVIEW.md](FROZEN-SOURCE-REVIEW.md) and [FROZEN-PANELS.md](../packages/domain/FROZEN-PANELS.md). Physical acceptance remains open.
+
+F055/F056/F068–F070 now include invitation-only operator enrollment tooling, recipient-bound expiring profile invitations, sharing codes, two-party primary ownership transfer, credential/session controls, last-passkey protection, durable identity revocation/disable jobs and current-role enforcement. Online role checks do not restrict already-downloaded local copies. Complete loss of every credential requires the deployment's approved recovery authority; automatic email-only reset is disabled. See [identity lifecycle operations](../infra/keycloak/LIFECYCLE.md).

@@ -1,8 +1,8 @@
 # Identity, passkeys and application access
 
-**Identity design and acceptance baseline — 3 November 2026.** Local real Keycloak/virtual-WebAuthn flows are tested. See [implementation](IMPLEMENTATION.md); physical devices and production enrollment/recovery remain open. The selected architecture is Node.js 26 / TypeScript / Fastify 5 BFF and API, PostgreSQL 18, and a separate Keycloak service in Docker. Keycloak is the default mature identity provider; domain permissions remain application-owned. This document complements [SECURITY.md](SECURITY.md) and [DEPLOYMENT.md](DEPLOYMENT.md).
+**Identity design and acceptance baseline — 4 November 2026.** Local real Keycloak/virtual-WebAuthn flows are tested. See [implementation](IMPLEMENTATION.md); physical devices and production enrollment/recovery remain open. The selected architecture is Node.js 26 / TypeScript / Fastify 5 BFF and API, PostgreSQL 18, and a separate Keycloak service in Docker. Keycloak is the default mature identity provider; domain permissions remain application-owned. This document complements [SECURITY.md](SECURITY.md) and [DEPLOYMENT.md](DEPLOYMENT.md).
 
-Execution follows **M01 → S01 security design → B01 backend/Docker/PostgreSQL → B02 identity/passkeys/authorization → M02 React → M03–M16**. M13 integrates cloud and commercial behavior. The compatible Keycloak release/image is selected and pinned at B01; OIDC/session-library integration, realm/passkey settings and identity qualification belong to B02. No provisioning, credentials, enrollment or application code is authorized here.
+Execution follows **M01 → S01 security design → B01 backend/Docker/PostgreSQL → B02 identity/passkeys/authorization → M02 React → M03–M16**. M13 integrates cloud and commercial behavior. The compatible Keycloak release/image is selected and pinned at B01; OIDC/session-library integration, realm/passkey settings and identity qualification belong to B02. The later user instruction authorizes local implementation and synthetic enrollment qualification. Production enrollment and external sends remain separate operator actions.
 
 ## Authority and account boundaries
 
@@ -38,7 +38,7 @@ Keycloak recovery codes normally supplement second-factor authentication; enabli
 
 ## Profile permission matrix
 
-These are **proposed application roles**, not automatic Keycloak realm roles. Grants are profile-scoped except platform administration. Final operation-level permissions are frozen in S01.
+These are implemented application roles, separate from Keycloak realm roles. Grants are profile-scoped; platform identity administration is a separate operator boundary.
 
 | Role | Default permission | Excluded unless separately granted |
 |---|---|---|
@@ -59,3 +59,11 @@ First online enrollment/login needs identity connectivity. Installed local AAC r
 On reconnect, bind each outbox item to its originating account/profile and recheck current grants before upload or execution. Retain rejected local changes for recovery; never upload them into a newly signed-in account. Distinguish sign-out from deleting local data. Remote revocation cannot immediately erase or lock disconnected copies; resolve local retention, shared-tablet unlock and offline entitlement policy in S01/M13.
 
 B02 requires real OIDC/passkey, replay/CSRF, recovery, revocation and cross-profile denial evidence. M02/M03 qualify browser storage/session separation; M13 adds queued-job/sync authorization tests; M15 tests physical devices and uninterrupted offline communication. Record actual version/configuration, synthetic fixtures and independent review. Unresolved RP domain, recovery assurance and device support remain visible gates; this plan makes no production-security claim.
+
+## Implemented lifecycle
+
+The user confirmed invitation-only caregiver accounts. Initial enrollment is an operator-created, expiring invitation for a new identity. Profile invitations are a separate, recipient-bound, single-use grant accepted by the intended authenticated account. Existing members can have their role changed; the old member endpoint cannot bypass invitation acceptance to create a new member. Primary ownership transfers require an enabled existing member, an expiring offer and fresh authentication by both parties.
+
+Account controls list application sessions and passkeys, add passkeys through Keycloak's supported required action, retain a final passkey, revoke sessions and disable resolved accounts. Credential deletion and global identity revocation use durable jobs: application sessions end before remote mutation, new logins are blocked while processing, and old in-flight logins cannot reopen access. Provider failures remain pending for operator handling. Total loss of all passkeys remains fail-closed pending a separately approved recovery authority.
+
+The isolated identity realm disables ordinary account-console/API credential-management paths and alternate credential-deletion actions. The BFF holds a dedicated server-side `manage-users` service credential for this realm. That is broad user-lifecycle authority, not a per-user grant; it must be protected as a backend secret. Trusted identity administrators remain able to override credential policy. Details, source references and supported operator commands are in [LIFECYCLE.md](../infra/keycloak/LIFECYCLE.md).

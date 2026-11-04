@@ -1,0 +1,11 @@
+import {useEffect,useRef,useState,type CSSProperties} from 'react';
+import {ChevronRight} from 'lucide-react';
+import {type Card} from '@avaz/domain';
+import {CardArt} from './common';
+
+export function CardButton({card,style,hold,repeat,onActivate,onSelect,onOpen,editing,selected,scanning,feedback}:{card:Card;style:CSSProperties;hold:number;repeat:number;onActivate:()=>void;onSelect:()=>void;onOpen:()=>void;editing:boolean;selected:boolean;scanning:boolean;feedback:boolean}){
+ const timer=useRef<ReturnType<typeof setTimeout> | undefined>(undefined);const accepted=useRef(false);const last=useRef(0);const origin=useRef<{x:number;y:number} | undefined>(undefined);const [holding,setHolding]=useState(false);
+ const cancel=()=>{clearTimeout(timer.current);setHolding(false);};useEffect(()=>()=>clearTimeout(timer.current),[]);
+ const activate=()=>{const now=Date.now();if(now-last.current<repeat)return;last.current=now;onActivate();};
+ return <div className={`card-cell ${selected?'selected':''} ${scanning?'scanning':''} ${feedback?'feedback':''} ${card.hidden?'hidden-card':''}`} style={style}>{editing&&<input className="card-select" type="checkbox" aria-label={`Select ${card.label}`} checked={selected} onChange={onSelect}/>}<button className={`communication-card ${card.kind} ${holding?'holding':''}`} aria-label={`${card.label}${card.kind==='folder'?', folder':''}`} onDoubleClick={editing?onOpen:undefined} onPointerDown={e=>{origin.current={x:e.clientX,y:e.clientY};accepted.current=false;if(hold>0&&!editing){setHolding(true);timer.current=setTimeout(()=>{accepted.current=true;activate();setHolding(false);},hold);}}} onPointerMove={e=>{if(origin.current&&Math.hypot(e.clientX-origin.current.x,e.clientY-origin.current.y)>15)cancel();}} onPointerCancel={cancel} onPointerLeave={cancel} onPointerUp={()=>{cancel();}} onClick={e=>{if(e.detail===0||hold<=0||editing){if(origin.current&&e.detail>0&&Math.hypot(e.clientX-origin.current.x,e.clientY-origin.current.y)>30)return;activate();}accepted.current=false;}}><span className="card-caption">{card.label}</span><CardArt card={card}/>{card.kind==='folder'&&<span className="folder-corner"><ChevronRight size={12}/></span>}</button></div>;
+}

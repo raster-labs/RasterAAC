@@ -18,7 +18,7 @@ PostgreSQL initialization creates avaz and keycloak databases and separate migra
 
 ## Local synthetic passkey enrollment
 
-The avaz realm has no public registration, password login, direct grant, implicit flow or service-account grant. Its browser flow accepts an existing cookie or a passwordless WebAuthn authenticator, with required user verification and resident credentials. The confidential avaz-bff client requires PKCE S256 and exact callback/logout URLs. No synthetic user or passkey is pre-created.
+The avaz realm has no public registration, password login, direct user grant or implicit flow. The BFF cannot use a service-account grant; a separate confidential lifecycle client has realm-scoped user-management authority for server operations. Its browser flow accepts an existing cookie or a passwordless WebAuthn authenticator, with required user verification and resident credentials. The confidential avaz-bff client requires PKCE S256 and exact callback/logout URLs. No synthetic user or passkey is pre-created.
 
 The development-only master realm bootstrap administrator is **local-admin**. Its generated password is in .local/dev-secrets/keycloak_admin_password; use it only locally and never paste it into logs or shared reports. The master realm is an operator bootstrap boundary, not a password fallback for avaz users. Production does not bootstrap this administrator and exposes no administrative route.
 
@@ -45,6 +45,12 @@ docker compose --file compose.production.yaml config --quiet
 This validates structure only. No production stack has been deployed. Its initial identity administrator must be established through Keycloak's supported temporary bootstrap-admin procedure on the protected operator path and replaced with the approved administrator/recovery controls; no permanent bootstrap password is supplied by this definition.
 
 Named volumes are persistence, not backups or HA. Before release, establish encrypted off-host database/WAL and media backups, independent key custody, retention, restore drills and measured RPO/RTO. A database restore alone does not restore media. Never run down --volumes as a routine stop. Do not use floating image tags: infra/image-lock.json records the verified multi-platform index digests. Recheck security updates, schema migration compatibility and actual restore behavior before changing them.
+
+## Private server and identity lifecycle
+
+The planned private Ubuntu host uses the separate [LAN deployment guide](../docs/LAN-DEPLOYMENT.md), including private DNS, trusted HTTPS, independent volumes and operator-controlled enrollment. Its SMTP capture can accept explicitly configured local domains without relaying messages externally. No LAN stack has been deployed.
+
+For credential/session management, durable lifecycle jobs, operator enrollment and policy verification, see [identity lifecycle operations](keycloak/LIFECYCLE.md). Development startup initially disables privileged lifecycle operations and enables them only after the live Keycloak policy verifies. Realm import alone does not update an existing realm. Run `node infra/keycloak/test-lifecycle.mjs` for the synthetic actual-provider lifecycle checks.
 
 ## Verification boundary
 

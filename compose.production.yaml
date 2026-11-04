@@ -15,6 +15,9 @@ x-api-environment: &api-environment
   OIDC_INTERNAL_URL: http://keycloak:8080/realms/avaz
   OIDC_CLIENT_ID: avaz-bff
   OIDC_CLIENT_SECRET_FILE: /run/secrets/oidc_client_secret
+  OIDC_ADMIN_CLIENT_ID: avaz-lifecycle
+  OIDC_ADMIN_CLIENT_SECRET_FILE: /run/secrets/identity_lifecycle_client_secret
+  KEYCLOAK_LIFECYCLE_POLICY_VERIFIED: ${KEYCLOAK_LIFECYCLE_POLICY_VERIFIED:-false}
   SESSION_ENCRYPTION_KEY_FILE: /run/secrets/session_encryption_key
   DATABASE_URL_FILE: /run/secrets/app_database_url
   MEDIA_DIR: /data/media
