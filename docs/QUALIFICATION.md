@@ -1,6 +1,6 @@
 # Local qualification record
 
-**Later PIXIE deployment:** the current frontend is branded PIXIE and served through the [IP-only Mac deployment](IP-ACCESS.md), with 32 domain, 68 web/data/runtime and 66 stable browser checks. [Current deployment evidence](../planning/ip-access.json) records that later build. The detailed record below retains the preceding frozen/identity candidate and its original dates; passkeys are deferred for the IP deployment.
+**Current Raster Voice deployment:** the frontend is branded **Raster Voice** (AAC · Speech & Communication, by Raster; formerly PIXIE) and served through both the [IP-only Mac deployment](IP-ACCESS.md) and the local full stack (`http://localhost:8089`). [Current deployment evidence](../planning/ip-access.json) records the earlier PIXIE IP build. The detailed record below retains the preceding frozen/identity candidate and its original dates; passkeys remain deferred for the IP deployment.
 
 Updated 4 November 2026 for the isolated Docker application at **http://localhost:8089**. This record distinguishes implemented behavior, executed local tests and remaining device/deployment acceptance. Full original-app parity and production release are not claimed.
 

@@ -1,12 +1,12 @@
-# PIXIE — Speech & Communication: network access
+# Raster Voice — AAC · Speech & Communication: network access
 
-Deployed on the user's Mac on 4 November 2026, following the explicit choice to use **only an IP address**, with passkeys deferred. The endpoint was subsequently updated to the user-assigned static Ethernet address **172.17.2.146** on the same day; see the [address-change receipt](../planning/ip-address-change.json).
+Deployed on the user's Mac on 4 November 2026 (originally under the PIXIE name and rebranded to **Raster Voice** by Raster), following the explicit choice to use **only an IP address**, with passkeys deferred. The endpoint was subsequently updated to the user-assigned static Ethernet address **172.17.2.146** on the same day; see the [address-change receipt](../planning/ip-address-change.json).
 
 - **Application:** https://172.17.2.146:9443/
 - **First-time device setup:** http://172.17.2.146:9089/
-- **Public certificate:** http://172.17.2.146:9089/pixie-root.crt
+- **Public certificate:** http://172.17.2.146:9089/raster-voice-root.crt (legacy alias `/pixie-root.crt` serves the same retained CA certificate)
 
-The user reports a certificate warning and has accepted proceeding with initial testing. **Browser certificate trust remains unqualified and is an open go-live item.** Each client should trust the dedicated PIXIE CA for warning-free access and dependable browser capability tests. Open the setup page, download the public certificate, verify the fingerprint below through this trusted handoff, and install it as a trusted CA through the device's settings. Use trusted-certificate access for release acceptance; a warning bypass is not evidence that browser trust is configured. No DNS entry, public hosting or external email is needed for this mode.
+The user reports a certificate warning and has accepted proceeding with initial testing. **Browser certificate trust remains unqualified and is an open go-live item.** Each client should trust the dedicated private CA for warning-free access and dependable offline/Service Worker capability tests. Open the setup page, download the public certificate, verify the fingerprint below through this trusted handoff, and install it as a trusted CA through the device's settings (including iPadOS/iOS Certificate Trust Settings). Use trusted-certificate access for release acceptance; a warning bypass is not evidence that browser trust is configured and disables Service Worker offline caching. No DNS entry, public hosting or external email is needed for this mode.
 
 SHA-256 fingerprint:
 
@@ -22,7 +22,7 @@ Picture boards, frozen panels, keyboard/text communication, browser speech, edit
 
 Online accounts, passkeys, shared server profiles and cloud synchronization are deferred. This instance has no route to the existing API or identity service. `/auth/session` returns an anonymous unavailable session; all other account/API/administration paths return an unavailable response, and non-GET/HEAD methods are rejected. A UI notice explains local storage and backups. Existing backend code and development data are retained for later use.
 
-Visible branding, install metadata, icon labels, help, import descriptions and export filenames use PIXIE. Internal compatibility identifiers and original imported metadata remain unchanged so existing profiles and backups continue to work. No communication vocabulary or saved card positions were renamed.
+Visible branding, install metadata, icon labels, help, import descriptions and export filenames use **Raster Voice** (by Raster). Internal compatibility identifiers, the retained CA volume (`pixie-ip_ip_tls_data`), LaunchAgent label (`com.pixie.aac.ip-access`), and original imported metadata remain unchanged so existing profiles, backups and installed certificates continue to work. No communication vocabulary or saved card positions were renamed.
 
 ## Keep it available
 
@@ -30,12 +30,12 @@ Keep this Mac awake, logged in and connected through its current wired interface
 
 The user LaunchAgent `com.pixie.aac.ip-access` runs the Node TCP bridge at login and restarts it after failure. The Docker edge has `restart: unless-stopped`. If Colima is not running after reboot, start it and then run the PIXIE start command. The helper does not reconfigure the shared Colima VM, router, firewall or system certificate store.
 
-From the repository:
+From the repository (using Node 26, e.g. `/opt/homebrew/bin/node`):
 
 ```sh
-node scripts/ip-access.mjs status
-node scripts/ip-access.mjs stop
-node scripts/ip-access.mjs start
+/opt/homebrew/bin/node scripts/ip-access.mjs status
+/opt/homebrew/bin/node scripts/ip-access.mjs stop
+/opt/homebrew/bin/node scripts/ip-access.mjs start
 ```
 
 The user also selected the routed client network `172.16.0.0/21` (mask `255.255.248.0`, addresses `172.16.0.0–172.16.7.255`). It is an additional permitted client subnet; the server address remains `172.17.2.146`. The following command saves an explicitly selected subnet in the private configuration, and `start` applies it:
@@ -61,7 +61,7 @@ IT must provide routing in both directions between the client subnet and the Mac
 
 | Source | Destination | TCP port | Purpose |
 |---|---|---|---|
-| `172.16.0.0/21` | `172.17.2.146` | `9443` | PIXIE HTTPS application |
+| `172.16.0.0/21` | `172.17.2.146` | `9443` | Raster Voice HTTPS application |
 | `172.16.0.0/21` | `172.17.2.146` | `9089` | Public certificate setup only |
 
 The application change does not modify router/VLAN/firewall policy. It assumes the Mac sees client source addresses in the allowed ranges; if a router translates them to a different address, IT must identify that translated source before any further allowlist change. End-to-end access must be checked from a device on `172.16.0.0/21`; host-side checks do not establish that network path. See the [subnet access receipt](../planning/ip-subnet-access.json).

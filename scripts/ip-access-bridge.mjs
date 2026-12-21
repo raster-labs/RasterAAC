@@ -75,6 +75,7 @@ export function startBridge(){
     if(!['GET','HEAD'].includes(req.method)){res.writeHead(405,headers);res.end();return;}
     let body,type;
     if(req.url==='/'){body=html;type='text/html; charset=utf-8';}
+    else if(req.url==='/raster-voice-root.crt'){body=cert;type='application/x-x509-ca-cert';headers['Content-Disposition']='attachment; filename="raster-voice-root.crt"';}
     else if(req.url==='/pixie-root.crt'){body=cert;type='application/x-x509-ca-cert';headers['Content-Disposition']='attachment; filename="pixie-root.crt"';}
     else if(req.url==='/healthz'){body=Buffer.from('ok');type='text/plain';}
     else {res.writeHead(404,headers);res.end();return;}
@@ -84,9 +85,9 @@ export function startBridge(){
   setup.headersTimeout=5000;setup.requestTimeout=10000;setup.keepAliveTimeout=2000;setup.maxRequestsPerSocket=20;
   const stop=(code=0)=>{if(stopping)return;stopping=true;clearInterval(watch);tls.close();setup.close();for(const s of sockets)s.destroy();setTimeout(()=>process.exit(code),100).unref();};
   const watch=setInterval(()=>{if(!live())stop(1);},10000);watch.unref();
-  for(const server of [tls,setup]){server.maxConnections=128;server.on('error',error=>{console.error(`PIXIE listener failed: ${error.code??'network_error'}`);stop(1);});}
+  for(const server of [tls,setup]){server.maxConnections=128;server.on('error',error=>{console.error(`Raster Voice listener failed: ${error.code??'network_error'}`);stop(1);});}
   process.on('SIGTERM',()=>stop());process.on('SIGINT',()=>stop());
   tls.listen(c.httpsPort,c.bindIP);setup.listen(c.setupPort,c.bindIP);
-  console.log(`PIXIE HTTPS ${c.bindIP}:${c.httpsPort}; certificate setup ${c.bindIP}:${c.setupPort}; interface mask ${adapter.netmask}; additional client subnets ${(c.allowedClientSubnets??[]).join(', ')||'none'}`);
+  console.log(`Raster Voice HTTPS ${c.bindIP}:${c.httpsPort}; certificate setup ${c.bindIP}:${c.setupPort}; interface mask ${adapter.netmask}; additional client subnets ${(c.allowedClientSubnets??[]).join(', ')||'none'}`);
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))try{startBridge();}catch(error){console.error(error.message);process.exitCode=1;}

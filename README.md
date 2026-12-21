@@ -1,6 +1,6 @@
-# PIXIE — Speech & Communication
+# Raster Voice — AAC · Speech & Communication
 
-A working React AAC application with a Node.js/Fastify backend, PostgreSQL 18, Keycloak passkeys and an isolated Docker stack. The original Android workspaces remain unchanged evidence. This is an independent reconstruction; original vocabulary media and premium services are not bundled.
+A working React AAC (Augmentative and Alternative Communication) application by **Raster**, with a Node.js/Fastify backend, PostgreSQL 18, Keycloak passkeys and an isolated Docker stack. The original Android workspaces remain unchanged evidence. This is an independent reconstruction; original vocabulary media and premium services are not bundled.
 
 The network application is **https://172.17.2.146:9443/**. Complete the one-time certificate setup at **http://172.17.2.146:9089/** on each device. This IP-only instance stores vocabulary in the browser; accounts/passkeys are deferred. See [IP access and operations](docs/IP-ACCESS.md).
 

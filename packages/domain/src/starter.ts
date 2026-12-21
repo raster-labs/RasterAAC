@@ -1,3 +1,4 @@
+import { BRAND } from './brand.ts';
 import { Board, Card, GRID_PRESETS, GRID_SIZES, GridSize, RawRow, newId } from './types.ts';
 
 /** Original demonstration vocabulary; emoji are not proprietary Avaz symbols. */
@@ -56,5 +57,5 @@ export function createStarterProfile(name = 'My communication', options: { id?: 
   return { id: options.id ?? newId('profile'), name, language: 'en-IN', grid, homeId: homeIds[grid]!, homeIds, roots, placements, pictures,
     settings, phrases: [{ id: 'starter-phrase-help', text: 'Please help me.' }, { id: 'starter-phrase-break', text: 'I need a break.' }], history: [],
     revision: 0, createdAt: now, updatedAt: now,
-    source: { kind: 'starter', notice: 'PIXIE starter pack: original example vocabulary using emoji. Commercial symbols and recordings are not included.' } };
+    source: { kind: 'starter', notice: BRAND.starterNotice } };
 }

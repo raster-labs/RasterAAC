@@ -1,6 +1,6 @@
 # Security review — local implementation
 
-**Updated: 2026-11-04. Status: local verification passed; production release remains unqualified.** This review covers the Node BFF/API, PostgreSQL permissions, Keycloak realm, private media delivery and Docker/edge definitions. It supplements [SECURITY.md](SECURITY.md), [IDENTITY.md](IDENTITY.md) and [DEPLOYMENT.md); it does not establish ASVS compliance or complete product security.
+**Updated: 2026-11-04. Status: local verification passed; production release remains unqualified.** This review covers the Node BFF/API, PostgreSQL permissions, Keycloak realm, private media delivery and Docker/edge definitions. It supplements [SECURITY.md](SECURITY.md), [IDENTITY.md](IDENTITY.md) and [DEPLOYMENT.md](DEPLOYMENT.md); it does not establish ASVS compliance or complete product security.
 
 The reviewer also implemented the API. API findings below are therefore **implementation self-review**, requiring independent acceptance by the integration owner. Infrastructure and the real Keycloak browser checks were implemented/executed by a separate platform agent. No production service, real identity, personal communication database or recording was used in these checks. A passing virtual authenticator is not physical-device qualification.
 

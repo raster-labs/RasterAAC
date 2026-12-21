@@ -1,10 +1,10 @@
-# PIXIE — Speech & Communication
+# Raster Voice — AAC · Speech & Communication
 
-Open **http://localhost:8089** on this computer. Use the same browser and origin each time: browser profiles and different hostnames have separate local vocabularies. The application works locally without signing in. An account is needed only for online sharing and cloud storage.
+Open **https://172.17.2.146:9443/** on the local network (browser-local AAC; complete one-time certificate setup at **http://172.17.2.146:9089/**) or **http://localhost:8089** on the hosting computer (local full stack with optional passkey accounts). Use the same browser and origin each time: browser profiles and different hostnames have separate local vocabularies. The application works locally without signing in. An account is needed only for online sharing and cloud storage.
 
 ## Start and communicate
 
-PIXIE supports everyday communication and speech therapy practice. Create a named profile and choose a grid size. The English starter uses original example vocabulary and emoji. Select a folder to find words, then tap words to build a message. **Speak** plays the sentence; **Stop** interrupts playback. Home, Back and switching between Pictures and Keyboard retain the message. The separate undo-word and clear controls change the sentence.
+Raster Voice by Raster supports everyday augmentative and alternative communication (AAC) and speech therapy practice. Create a named profile and choose a grid size. The English starter uses original example vocabulary and emoji. Select a folder to find words, then tap words to build a message. **Speak** plays the sentence; **Stop** interrupts playback. Home, Back and switching between Pictures and Keyboard retain the message. The separate undo-word and clear controls change the sentence.
 
 Choose a device voice in **Settings → Speech**. Browser and device support determine the available voices and whether they work offline. A missing imported recording produces a notice and speaks its caption. The **Mistake** button announces a correction without removing the sentence.
 

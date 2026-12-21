@@ -11,6 +11,7 @@
 	}
 	pki {
 		ca local {
+			# Existing persisted CA volume retained so clients do not require trust rotation.
 			name "PIXIE Private Network CA"
 		}
 	}
@@ -29,7 +30,7 @@ https://{$PIXIE_BIND_IP} {
 	}
 	route {
 		@write not method GET HEAD
-		respond @write "This PIXIE deployment stores communication data in your browser. Online accounts are deferred." 405
+		respond @write "This Raster Voice deployment stores communication data in your browser. Online accounts are deferred." 405
 		handle /auth/session {
 			header Content-Type application/json
 			header Cache-Control no-store
@@ -38,7 +39,7 @@ https://{$PIXIE_BIND_IP} {
 		handle /deployment.json {
 			header Content-Type application/json
 			header Cache-Control no-store
-			respond `{"mode":"ip-local","brand":"PIXIE","accountAccess":false}` 200
+			respond `{"mode":"ip-local","brand":"Raster Voice","accountAccess":false}` 200
 		}
 		@private path /api /api/* /auth /auth/* /admin /admin/* /realms/* /resources/* /metrics
 		handle @private {
@@ -51,7 +52,8 @@ https://{$PIXIE_BIND_IP} {
 		handle {
 			root * /srv
 			try_files {path} /index.html
-			header /index.html Cache-Control no-cache
+			@revalidate path / /index.html /sw.js /manifest.webmanifest
+			header @revalidate Cache-Control no-cache
 			file_server
 		}
 	}

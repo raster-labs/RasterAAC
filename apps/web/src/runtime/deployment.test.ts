@@ -2,12 +2,22 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parseDeployment, readDeployment } from './deployment';
 
-const descriptor = { mode: 'ip-local', brand: 'PIXIE', accountAccess: false };
+const descriptor = { mode: 'ip-local', brand: 'Raster Voice', accountAccess: false };
 const json = (body: string, headers: Record<string, string> = {}) => new Response(body, { headers: { 'content-type': 'application/json', ...headers } });
 const from = (response: Response) => (async () => response) as typeof fetch;
 
+function memoryStorage() {
+  const store = new Map<string, string>();
+  return {
+    getItem: (k: string) => store.get(k) ?? null,
+    setItem: (k: string, v: string) => { store.set(k, String(v)); },
+    removeItem: (k: string) => { store.delete(k); },
+  };
+}
+
 test('deployment metadata selects only the known local mode and never carries supplied links or markup', () => {
   assert.deepEqual(parseDeployment({ ...descriptor, appOrigin: 'javascript:alert(1)', setupUrl: 'https://untrusted.invalid', message: '<script>' }), descriptor);
+  assert.deepEqual(parseDeployment({ mode: 'ip-local', brand: 'PIXIE', accountAccess: false }), descriptor);
   for (const value of [null, [], 'ip-local', {}, { ...descriptor, mode: 'other' }, { ...descriptor, brand: '<img>' }, { ...descriptor, accountAccess: 'false' }, { ...descriptor, accountAccess: true }]) assert.equal(parseDeployment(value), undefined);
 });
 
@@ -34,6 +44,19 @@ test('missing, offline, HTML fallback, malformed and oversized metadata never bl
   ];
   for (const response of responses) assert.equal(await readDeployment(from(response)), undefined);
   assert.equal(await readDeployment((async () => { throw new TypeError('offline'); }) as typeof fetch), undefined);
+});
+
+test('verified ip-local mode persists across offline launch and clears on non-local response', async () => {
+  const original = globalThis.localStorage;
+  Object.defineProperty(globalThis, 'localStorage', { value: memoryStorage(), configurable: true, writable: true });
+  try {
+    assert.deepEqual(await readDeployment(from(json(JSON.stringify(descriptor)))), descriptor);
+    assert.deepEqual(await readDeployment((async () => { throw new TypeError('offline'); }) as typeof fetch), descriptor);
+    assert.equal(await readDeployment(from(new Response(null, { status: 404 }))), undefined);
+    assert.equal(await readDeployment((async () => { throw new TypeError('offline'); }) as typeof fetch), undefined);
+  } finally {
+    Object.defineProperty(globalThis, 'localStorage', { value: original, configurable: true, writable: true });
+  }
 });
 
 test('streamed metadata is cancelled when the byte bound is crossed even without Content-Length', async () => {

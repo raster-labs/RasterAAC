@@ -1,7 +1,7 @@
 {
   "realm": "avaz",
   "enabled": true,
-  "displayName": "Avaz Web",
+  "displayName": "Raster Voice",
   "sslRequired": "${AVAZ_REALM_SSL_REQUIRED}",
   "registrationAllowed": false,
   "resetPasswordAllowed": false,
@@ -20,7 +20,7 @@
   "actionTokenGeneratedByAdminLifespan": 300,
   "revokeRefreshToken": true,
   "refreshTokenMaxReuse": 0,
-  "webAuthnPolicyPasswordlessRpEntityName": "Avaz Web",
+  "webAuthnPolicyPasswordlessRpEntityName": "Raster Voice",
   "webAuthnPolicyPasswordlessRpId": "${AVAZ_RP_ID}",
   "webAuthnPolicyPasswordlessSignatureAlgorithms": [
     "ES256",

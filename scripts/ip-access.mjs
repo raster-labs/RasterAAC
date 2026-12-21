@@ -30,18 +30,29 @@ function privateDirectory(dir){
 function environment(c){return{...process.env,PIXIE_BIND_IP:c.bindIP};}
 function docker(c,args,options={}){assertLocalDocker();return run('docker',[...compose,...args],{...options,env:environment(c)});}
 function config(){const c=readConfiguration();if(!assignedInterface(c.bindIP))throw Error('Configured LAN IP is not assigned to this Mac');return c;}
+function resolvedNodePath(){return fs.realpathSync(process.execPath);}
 function ownedAgent(){
   if(!fs.existsSync(agentFile))return false;
   const stat=fs.lstatSync(agentFile);if(!stat.isFile()||stat.isSymbolicLink()||stat.nlink!==1||stat.uid!==process.getuid()||stat.size>16384)throw Error('Unexpected LaunchAgent file');
   const value=JSON.parse(run('plutil',['-convert','json','-o','-',agentFile],{capture:true}));
-  if(value.Label!==label||value.Program!==undefined||value.ProgramArguments?.length!==2||value.ProgramArguments[0]!==process.execPath||value.ProgramArguments[1]!==path.join(root,'scripts/ip-access-bridge.mjs')||value.WorkingDirectory!==root)throw Error('LaunchAgent label belongs to a different application');
+  let agentNode='';try{agentNode=value.ProgramArguments?.[0]?fs.realpathSync(value.ProgramArguments[0]):'';}catch{}
+  if(value.Label!==label||value.Program!==undefined||value.ProgramArguments?.length!==2||agentNode!==resolvedNodePath()||value.ProgramArguments[1]!==path.join(root,'scripts/ip-access-bridge.mjs')||value.WorkingDirectory!==root)throw Error('LaunchAgent label belongs to a different application');
   return true;
 }
 function stopAgent(remove=false){if(ownedAgent()){if(run('launchctl',['print',`${domain}/${label}`],{capture:true,allowFailure:true})!==null)run('launchctl',['bootout',`${domain}/${label}`],{capture:true});if(remove)fs.unlinkSync(agentFile);}}
 function installAgent(){
   ownedAgent();fs.mkdirSync(path.dirname(agentFile),{recursive:true});
-  const log=path.join(directory,'bridge.log');generatedFile(log,16*1024*1024);fs.closeSync(fs.openSync(log,'a',0o600));fs.chmodSync(log,0o600);
-  const args=[process.execPath,path.join(root,'scripts/ip-access-bridge.mjs')];
+  const log=path.join(directory,'bridge.log');
+  if(fs.existsSync(log)){
+    const st=fs.lstatSync(log);
+    if(st.isFile()&&!st.isSymbolicLink()&&st.nlink===1&&st.uid===process.getuid()&&st.size>8*1024*1024){
+      const rotated=path.join(directory,'bridge.log.1');
+      generatedFile(rotated,32*1024*1024);
+      fs.renameSync(log,rotated);
+    }
+  }
+  generatedFile(log,16*1024*1024);fs.closeSync(fs.openSync(log,'a',0o600));fs.chmodSync(log,0o600);
+  const args=[resolvedNodePath(),path.join(root,'scripts/ip-access-bridge.mjs')];
   const plist=`<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0"><dict><key>Label</key><string>${label}</string><key>ProgramArguments</key><array>${args.map(a=>`<string>${xml(a)}</string>`).join('')}</array><key>EnvironmentVariables</key><dict><key>NODE_OPTIONS</key><string>--max-old-space-size=96</string></dict><key>WorkingDirectory</key><string>${xml(root)}</string><key>RunAtLoad</key><true/><key>KeepAlive</key><true/><key>ThrottleInterval</key><integer>30</integer><key>StandardOutPath</key><string>${xml(log)}</string><key>StandardErrorPath</key><string>${xml(log)}</string></dict></plist>\n`;
   const loaded=run('launchctl',['print',`${domain}/${label}`],{capture:true,allowFailure:true})!==null;
   if(loaded){
@@ -63,7 +74,7 @@ function exportPublicCertificate(c){
   if(fs.existsSync(file)){const stat=fs.lstatSync(file);if(!stat.isFile()||stat.isSymbolicLink()||fs.readFileSync(file,'utf8')!==pem)throw Error('Existing root differs: deliberate trust rotation is required');}
   else fs.writeFileSync(file,pem,{flag:'wx',mode:0o644});
   const app=`https://${c.bindIP}:${c.httpsPort}`,fingerprint=cert.fingerprint256;
-  fs.writeFileSync(path.join(publicDir,'index.html'),`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PIXIE — Device setup</title><style>body{font:17px/1.6 system-ui,sans-serif;background:#f6f7f3;color:#233c3b;margin:0;padding:24px}main{max-width:720px;margin:32px auto;background:white;border:1px solid #dce3dc;border-radius:20px;padding:28px}h1{color:#174b43;font-size:40px;margin:0}h2{font-size:22px}a{color:#174b43}.button{display:inline-block;background:#174b43;color:white;text-decoration:none;padding:12px 20px;border-radius:10px;margin:8px 8px 8px 0}code{overflow-wrap:anywhere;font-size:13px}li{margin:10px 0}.note{background:#edf3e8;padding:16px;border-radius:10px}</style></head><body><main><h1>PIXIE</h1><p>Speech &amp; Communication</p><h2>Connect this device</h2><p>PIXIE runs on your local network. Complete this certificate setup once on each device, then bookmark the secure application link.</p><ol><li>Download the public PIXIE certificate. Verify its SHA-256 fingerprint against the one supplied by the server owner before trusting it.</li><li>Install it as a trusted CA certificate using your device settings. On Android, search Settings for <strong>Install a certificate</strong> and choose <strong>CA certificate</strong>. On a Mac, import it in Keychain Access and explicitly trust this certificate for SSL. Device administrator approval may be required.</li><li>Open PIXIE using the button below. The browser should show no certificate warning; do not bypass a warning.</li></ol><a class="button" href="/pixie-root.crt">Download public certificate</a><a class="button" href="${app}/">Open PIXIE</a><p><strong>Certificate SHA-256</strong><br><code>${fingerprint}</code></p><div class="note">Communication boards are saved in this browser. Export backups before clearing browser data or changing devices. Online accounts and passkeys are deferred.</div><p>Application: <a href="${app}/">${app}/</a><br>Keep the hosting Mac awake and connected to this network.</p></main></body></html>`,{mode:0o644});
+  fs.writeFileSync(path.join(publicDir,'index.html'),`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Raster Voice — Device setup</title><style>body{font:17px/1.6 system-ui,sans-serif;background:#f6f7f3;color:#233c3b;margin:0;padding:24px}main{max-width:720px;margin:32px auto;background:white;border:1px solid #dce3dc;border-radius:20px;padding:28px}h1{color:#174b43;font-size:38px;margin:0;letter-spacing:-.8px}h2{font-size:22px}a{color:#174b43}.eyebrow{font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#5d756f;margin:4px 0 18px}.button{display:inline-block;background:#174b43;color:white;text-decoration:none;padding:12px 20px;border-radius:10px;margin:8px 8px 8px 0}code{overflow-wrap:anywhere;font-size:13px}li{margin:10px 0}.note{background:#edf3e8;padding:16px;border-radius:10px}</style></head><body><main><h1>Raster Voice</h1><p class="eyebrow">AAC · Speech &amp; Communication · by Raster</p><h2>Connect this device</h2><p>Raster Voice runs on your local network. Complete this certificate setup once on each device, then bookmark or install the secure application link for offline access.</p><ol><li>Download the public Raster Voice CA certificate. Verify its SHA-256 fingerprint against the one supplied by the server owner before trusting it.</li><li>Install it as a trusted CA certificate in your device settings:<ul><li><strong>iPadOS / iOS:</strong> Open the downloaded profile in Settings → General → <strong>VPN &amp; Device Management</strong> and tap <strong>Install</strong>, then open Settings → General → About → <strong>Certificate Trust Settings</strong> and enable full trust for the root certificate.</li><li><strong>Android:</strong> Search Settings for <strong>Install a certificate</strong> and choose <strong>CA certificate</strong>.</li><li><strong>macOS:</strong> Import it into Keychain Access and set SSL trust to <strong>Always Trust</strong>.</li></ul></li><li>Open Raster Voice using the button below. The browser should show no certificate warning; do not bypass a warning (bypassed certificates disable offline caching).</li></ol><a class="button" href="/raster-voice-root.crt">Download public certificate</a><a class="button" href="${app}/">Open Raster Voice</a><p><strong>Certificate SHA-256</strong><br><code>${fingerprint}</code></p><div class="note">Communication boards are saved in this browser. Export backups before clearing browser data or changing devices. Online accounts and passkeys are deferred.</div><p>Application: <a href="${app}/">${app}/</a><br>Keep the hosting Mac awake and connected to this network.</p></main></body></html>`,{mode:0o644});
   return fingerprint;
 }
 function verifyTLS(c){
@@ -74,6 +85,8 @@ function verifyTLS(c){
   });
 }
 async function main(){
+  const major=Number(process.versions.node.split('.')[0]);
+  if(major!==26)throw Error(`Raster Voice IP access requires Node 26 (current: ${process.version}). Invoke with /opt/homebrew/bin/node.`);
   const usage='Use init PRIVATE_IP, allow-subnet PRIVATE_CIDR, build, start, status, stop or export-root';
   const [command,arg,...extra]=process.argv.slice(2);if(extra.length||arg&&!['init','allow-subnet'].includes(command))throw Error(usage);
   if(process.platform!=='darwin')throw Error('This helper targets the current macOS/Colima host');
@@ -83,7 +96,7 @@ async function main(){
     const c={version:1,bindIP:arg,httpsPort:9443,setupPort:9089,targetPort:19443};
     if(fs.existsSync(configFile)){const existing=readConfiguration();if(Object.entries(c).some(([key,value])=>existing[key]!==value))throw Error('Existing deployment IP differs; stop and deliberately reconfigure first');}
     else fs.writeFileSync(configFile,JSON.stringify(c,null,2)+'\n',{flag:'wx',mode:0o600});
-    console.log('PIXIE IP-only configuration prepared. No services started.');return;
+    console.log('Raster Voice IP-only configuration prepared. No services started.');return;
   }
   const c=command==='stop'?readConfiguration():config();
   if(command==='allow-subnet'){
@@ -108,7 +121,7 @@ async function main(){
   }
   if(command==='export-root'){console.log('Public certificate SHA256: '+exportPublicCertificate(c));return;}
   if(command==='status'){docker(c,['ps']);console.log(JSON.stringify({application:`https://${c.bindIP}:${c.httpsPort}/`,deviceSetup:`http://${c.bindIP}:${c.setupPort}/`,allowedClientSubnets:c.allowedClientSubnets??[],agentLoaded:run('launchctl',['print',`${domain}/${label}`],{capture:true,allowFailure:true})!==null},null,2));return;}
-  if(command==='stop'){stopAgent(true);docker(c,['stop']);console.log('PIXIE IP access stopped; data and certificates retained.');return;}
+  if(command==='stop'){stopAgent(true);docker(c,['stop']);console.log('Raster Voice IP access stopped; data and certificates retained.');return;}
   throw Error(usage);
 }
 main().catch(error=>{console.error(error.message);process.exitCode=1;});

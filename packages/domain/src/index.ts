@@ -1,3 +1,4 @@
+export * from './brand.ts';
 export * from './types.ts';
 export * from './model.ts';
 export * from './import.ts';

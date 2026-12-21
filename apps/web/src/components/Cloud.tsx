@@ -4,7 +4,7 @@ import { ProfileSharing } from './ProfileSharing';
 import { AuditLog } from './AuditLog';
 import { useEffect, useRef, useState } from 'react';
 import { CloudUpload, CloudDownload, Fingerprint, LogOut, RefreshCw } from 'lucide-react';
-import { type Board, type BackupMedia, type JsonValue, newId, validateBoard, encodeBase64, sha256 } from '@avaz/domain';
+import { BRAND, type Board, type BackupMedia, type JsonValue, newId, validateBoard, encodeBase64, sha256 } from '@avaz/domain';
 import { repository } from '../data/repository';
 import { api, getSession, signOut, type Session } from '../runtime/api';
 import { Field } from './common';
@@ -215,7 +215,7 @@ export function Cloud({ board, onOpenProfile }: { board: Board; onOpenProfile: (
     await load(); setStatus('Cloud vocabulary and private media saved.');
   }
 
-  return <><div className="account-intro"><Fingerprint size={44} /><div><h3>{localDeployment ? 'Your communication, on this browser' : 'Your communication, across devices'}</h3><p>{localDeployment ? 'PIXIE is running in local mode. Your vocabulary and communication tools work without an online account.' : 'Local communication works without an account. Sign in with a passkey to save private snapshots and manage shared access.'}</p></div></div>
+  return <><div className="account-intro"><Fingerprint size={44} /><div><h3>{localDeployment ? 'Your communication, on this browser' : 'Your communication, across devices'}</h3><p>{localDeployment ? `${BRAND.name} is running in local mode. Your vocabulary and communication tools work without an online account.` : 'Local communication works without an account. Sign in with a passkey to save private snapshots and manage shared access.'}</p></div></div>
     {!session ? <p>Checking sign-in availability…</p> : !session.authenticated ? <>
       {!localDeployment && session.available !== false && <a className="button primary" href="/auth/login?returnTo=%2F%3Faccount%3Dsecurity">Sign in with a passkey</a>}
       {(localDeployment || session.available === false) && <p className="notice">{localDeployment ? 'Online accounts and cloud sharing are not enabled on this IP-only site. Use your library to export or import local backups.' : 'Sign-in is currently unavailable. You can continue communicating locally.'}</p>}

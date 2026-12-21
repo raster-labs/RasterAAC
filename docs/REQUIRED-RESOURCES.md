@@ -1,6 +1,6 @@
 # Resources and decisions for completion
 
-**Current choice:** PIXIE is hosted from this Mac at `https://172.17.2.146:9443/`, using only IP access and browser-local storage. Passkeys and online accounts are deferred at the user’s request; DNS is not needed for this deployment. Client certificate installation remains a one-time step through [device setup](http://172.17.2.146:9089/). The Ubuntu, DNS and identity-operator items below are future full-identity deployment requirements, not blockers for the current IP mode.
+**Current choice:** **Raster Voice** (by Raster) is hosted from this Mac at `https://172.17.2.146:9443/`, using only IP access and browser-local storage (with the separate local full dev stack at `http://localhost:8089`). Passkeys and online accounts are deferred on the IP-only endpoint at the user’s request; DNS is not needed for this deployment. Client certificate installation remains a one-time step through [device setup](http://172.17.2.146:9089/). The Ubuntu, DNS and identity-operator items below are future full-identity deployment requirements, not blockers for the current IP mode.
 
 Updated 4 November 2026. Invitation-only caregiver accounts and private local-server hosting are confirmed. Ubuntu **24.04 LTS** is the preferred host; Ubuntu **22.04 LTS** is also supported by the documented Docker installation path. Public hosting, public DNS and an external email service are not assumed. The [LAN setup](LAN-DEPLOYMENT.md) is implemented and validated within its documented scope, but has not been deployed to a LAN server.
 

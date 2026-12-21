@@ -65,33 +65,38 @@ async function saveSettings(page: Page) {
 const frozenRegion = (page: Page) => page.getByRole('region', { name: 'Frozen communication cards', exact: true });
 const mainGrid = (page: Page) => page.locator('.communication-grid');
 
-test('PIXIE branding covers onboarding, install metadata, help and import without rewriting legacy starter data', async ({ page }) => {
+test('Raster Voice branding covers onboarding, install metadata, help and import without rewriting legacy starter data', async ({ page }) => {
   await page.goto('/');
-  await expect(page).toHaveTitle('PIXIE — Speech & Communication');
+  await expect(page).toHaveTitle('Raster Voice — AAC · Speech & Communication');
   await expect(page.locator('body')).toContainText('speech therapy practice');
-  await expect(page.locator('body')).not.toContainText(/avaz/i);
+  await expect(page.locator('body')).toContainText('Raster');
+  await expect(page.locator('body')).not.toContainText(/avaz|pixie/i);
   const manifest = await (await page.request.get('/manifest.webmanifest')).json();
-  expect(manifest.name).toBe('PIXIE — Speech & Communication'); expect(manifest.short_name).toBe('PIXIE');
-  expect(await (await page.request.get('/icon.svg')).text()).toContain('PIXIE — Speech &amp; Communication');
+  expect(manifest.name).toBe('Raster Voice — AAC · Speech & Communication'); expect(manifest.short_name).toBe('Raster Voice');
+  expect(manifest.icons.some((icon: { src: string; sizes: string }) => icon.src === '/icon-192.png' && icon.sizes === '192x192')).toBe(true);
+  expect(manifest.icons.some((icon: { src: string; sizes: string }) => icon.src === '/icon-512.png' && icon.sizes === '512x512')).toBe(true);
+  expect(await (await page.request.get('/icon.svg')).text()).toContain('Raster Voice — AAC · Speech &amp; Communication');
+  expect((await page.request.get('/icon-192.png')).status()).toBe(200);
+  expect((await page.request.get('/apple-touch-icon.png')).status()).toBe(200);
   const legacy = createStarterProfile('Existing starter profile');
   legacy.source!.notice = 'Starter pack: original example vocabulary using emoji. This is not Avaz vocabulary or its proprietary symbol library.';
   await importFixture(page, legacy);
-  await expect(page.getByRole('link', { name: 'PIXIE — Speech & Communication', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Raster Voice — AAC · Speech & Communication', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'More tools and help', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'About PIXIE', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'About Raster Voice', exact: true })).toBeVisible();
   await expect(page.getByRole('dialog')).toContainText('speech therapy practice');
-  await expect(page.locator('body')).not.toContainText(/avaz/i);
+  await expect(page.locator('body')).not.toContainText(/avaz|pixie/i);
   await page.getByRole('button', { name: 'Close dialog', exact: true }).click();
   await page.getByRole('button', { name: 'Open library', exact: true }).click();
   await page.getByRole('tab', { name: 'Import & backup', exact: true }).click();
   await expect(page.getByLabel('Android AAC backup (.avrt)', { exact: true })).toBeVisible();
   await expect(page.getByLabel('Optional Android AAC settings (.json)', { exact: true })).toBeVisible();
-  await expect(page.locator('body')).not.toContainText(/avaz/i);
+  await expect(page.locator('body')).not.toContainText(/avaz|pixie/i);
   const downloaded = page.waitForEvent('download'); await page.getByRole('button', { name: 'Download complete backup', exact: true }).click();
-  expect((await downloaded).suggestedFilename()).toMatch(/^pixie-.*\.aac\.json$/);
+  expect((await downloaded).suggestedFilename()).toMatch(/^raster-voice-.*\.aac\.json$/);
   await page.getByRole('tab', { name: 'Storage', exact: true }).click();
-  await expect(page.getByRole('dialog')).toContainText('PIXIE starter pack');
-  await expect(page.locator('body')).not.toContainText(/avaz/i);
+  await expect(page.getByRole('dialog')).toContainText('Raster Voice starter pack');
+  await expect(page.locator('body')).not.toContainText(/avaz|pixie/i);
   const storedNotice = await page.evaluate(() => new Promise<string | undefined>((resolve, reject) => {
     const request = indexedDB.open('aac-local-v1'); request.onerror = () => reject(request.error);
     request.onsuccess = () => { const db = request.result, tx = db.transaction('profiles', 'readonly'), all = tx.objectStore('profiles').getAll(); tx.oncomplete = () => { db.close(); resolve(all.result.find(board => board.name === 'Existing starter profile')?.source?.notice); }; tx.onabort = () => reject(tx.error); };
@@ -272,8 +277,8 @@ test.describe('short landscape communication', () => {
     const board = frozenFixture(); board.settings.mistake_on = true; board.settings.alert_on = true;
     board.placements['bottom-right'] = { id: 'bottom-right', label: 'Bottom right', kind: 'word', parentId: board.homeId, grid: 40, row: 3, col: 7, symbol: '⭐' };
     await importFixture(page, board);
-    await expect(page.getByRole('link', { name: 'PIXIE — Speech & Communication', exact: true })).toBeVisible();
-    await expect(page).toHaveTitle('PIXIE — Speech & Communication');
+    await expect(page.getByRole('link', { name: 'Raster Voice — AAC · Speech & Communication', exact: true })).toBeVisible();
+    await expect(page).toHaveTitle('Raster Voice — AAC · Speech & Communication');
     if (await page.getByRole('button', { name: 'Dismiss notification' }).count()) await page.getByRole('button', { name: 'Dismiss notification' }).click();
     const sentence = page.getByRole('region', { name: 'Sentence strip', exact: true });
     const frozen = frozenRegion(page);

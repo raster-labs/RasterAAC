@@ -29,7 +29,8 @@ https://{$APP_HOST:aac.home.arpa} {
 	handle {
 		root * /srv
 		try_files {path} /index.html
-		header /index.html Cache-Control "no-cache"
+		@revalidate path / /index.html /sw.js /manifest.webmanifest
+		header @revalidate Cache-Control "no-cache"
 		file_server
 	}
 }

@@ -54,5 +54,7 @@ test('unconfigured API stays live, fails closed for cloud data, and exposes no f
     const capability=(await app.inject('/api/capabilities')).json();assert.equal(capability.payments,false);assert.equal(capability.profiles,false);
     const bad=await app.inject({method:'POST',url:'/api/profiles',payload:{name:'Synthetic'}});
     assert.equal(bad.statusCode,503);assert.deepEqual(bad.json(),{error:{code:'identity_unavailable'}});
+    const delNoCt=await app.inject({method:'DELETE',url:'/api/profiles/00000000-0000-4000-8000-000000000001'});
+    assert.notEqual(delNoCt.statusCode,400);assert.equal(delNoCt.statusCode,503);
   } finally {await app.close();}
 });
