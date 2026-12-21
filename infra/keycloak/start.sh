@@ -3,6 +3,7 @@ set -euo pipefail
 umask 077
 export AVAZ_CLIENT_SECRET="$(cat /run/secrets/oidc_client_secret)"
 export AVAZ_LIFECYCLE_SECRET="$(cat /run/secrets/identity_lifecycle_client_secret)"
+export AVAZ_SMTP_FROM="${AVAZ_SMTP_FROM:-no-reply@example.invalid}"
 if [[ "${AVAZ_MIGRATION_ONLY:-false}" == true ]]; then
   export KCRAW_DB_PASSWORD="$(cat /run/secrets/keycloak_migration_password)"
   if [[ "${AVAZ_BOOTSTRAP_LOCAL_ADMIN:-false}" == true ]]; then

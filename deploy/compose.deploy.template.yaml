@@ -64,7 +64,7 @@ x-keycloak-environment: &keycloak-environment
   AVAZ_RP_ID: ${LOGIN_HOST:?Set LOGIN_HOST in .env}
   AVAZ_REALM_SSL_REQUIRED: external
   AVAZ_SMTP_HOST: ${AVAZ_SMTP_HOST:-}
-  AVAZ_SMTP_FROM: ${AVAZ_SMTP_FROM:-}
+  AVAZ_SMTP_FROM: ${AVAZ_SMTP_FROM:-no-reply@example.invalid}
   AVAZ_BACKCHANNEL_URL: http://api:3000/auth/backchannel-logout
 
 services:
