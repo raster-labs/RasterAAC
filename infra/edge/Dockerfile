@@ -8,8 +8,8 @@ RUN npm ci
 COPY packages ./packages
 COPY apps/web ./apps/web
 RUN npm run build -w @avaz/web
-FROM caddy:2.11.7-alpine@sha256:e70b164da81ef698b3ad19af799ea6086ce6d9e48ed4079eb9fe26f6fbf14ee5
-RUN setcap -r /usr/bin/caddy
+FROM caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+RUN apk upgrade --no-cache && setcap -r /usr/bin/caddy
 COPY --from=web /app/apps/web/dist /srv
 COPY infra/edge/Caddyfile /etc/caddy/Caddyfile
 COPY infra/edge/Caddyfile.acme /etc/caddy/Caddyfile.acme
