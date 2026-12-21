@@ -12,7 +12,7 @@ The working root is `/Users/pushparaj/projects/avaz-react`. The evidence workspa
 
 ## Evidence and architectural boundaries
 
-Use the [populated model findings](/Users/pushparaj/projects/avaz_decompiled/outputs/backup-decoding-2026-11-03/populated-model-findings.md), [aggregate audit](/Users/pushparaj/projects/avaz_decompiled/outputs/backup-decoding-2026-11-03/populated-model-audit.json) and [AOT mapping supplement](/Users/pushparaj/projects/avaz_decompiled/outputs/backup-decoding-2026-11-03/native-aot/aot-mapping-findings.md) as the evidence baseline. The supplied Java largely exposes a Flutter host and adapters; subsequent database and compiled-Dart analysis supplies stronger evidence for selected models and flows.
+Use the [populated model findings](../reference/decoded/populated-model-findings.md), [aggregate audit](../reference/decoded/populated-model-audit.json) and [AOT mapping supplement](../reference/decoded/native-aot/aot-mapping-findings.md) as the evidence baseline. The supplied Java largely exposes a Flutter host and adapters; subsequent database and compiled-Dart analysis supplies stronger evidence for selected models and flows.
 
 Every behavior must retain its evidence classification: observed on the tablet, observed in data, recovered from compiled control flow, or proposed. One backup's counts and shapes are fixture expectations, not universal constraints. Full original Dart source, complete language resources and complete timing behavior remain unavailable.
 

@@ -1,12 +1,12 @@
 # Backend contract and integration plan
 
-> **Architecture contract.** Node.js 26/Fastify 5, PostgreSQL 18, Docker and Keycloak now run locally. Actual endpoint contracts and test instructions are in [apps/api/README.md](../apps/api/README.md). Commercial/provider contracts and production deployment remain open. [Deployment plan](/Users/pushparaj/projects/avaz-react/docs/DEPLOYMENT.md) owns operational boundaries.
+> **Architecture contract.** Node.js 26/Fastify 5, PostgreSQL 18, Docker and Keycloak now run locally. Actual endpoint contracts and test instructions are in [apps/api/README.md](../apps/api/README.md). Commercial/provider contracts and production deployment remain open. [Deployment plan](DEPLOYMENT.md) owns operational boundaries.
 
 The sequence is **M01 → S01 security design → B01 backend foundation → B02 identity/access → M02 React foundation → M03–M16**. M13 integrates accounts, synchronization, cloud backup and entitlements with the existing foundation. These resources/endpoints describe the proposed product, not recovered Avaz APIs.
 
 ## Evidence and responsibilities
 
-Use [curated decoded references](/Users/pushparaj/projects/avaz-react/reference/decoded) and the [source/domain contract](/Users/pushparaj/projects/avaz_decompiled/outputs/backup-decoding-2026-11-03/proposed-react-data-contract.ts). The source has 62,504 placements, 4,502 picture records, 12 presets and 66 linked-folder pointers. Preserve logical `ZID` separately from `Z_PK`, coordinates beyond the viewport, per-preset records, placement captions and linked context. Empty prediction/morphology tables and missing stock assets remain explicit gaps; a backend does not supply missing corpora or prove parity.
+Use [curated decoded references](../reference/decoded) and the [implemented domain contract](../packages/domain/src/index.ts) (derived from the sibling workspace's `proposed-react-data-contract.ts`). The source has 62,504 placements, 4,502 picture records, 12 presets and 66 linked-folder pointers. Preserve logical `ZID` separately from `Z_PK`, coordinates beyond the viewport, per-preset records, placement captions and linked context. Empty prediction/morphology tables and missing stock assets remain explicit gaps; a backend does not supply missing corpora or prove parity.
 
 | Responsibility | Planned owner |
 |---|---|
