@@ -214,8 +214,7 @@ jobs:
           LOCAL_IMG: avaz-release-staging/api:${{ needs.verify.outputs.version }}
         run: |
           TMP_STAGE="$(mktemp -d)"
-          mkdir -p "$TMP_STAGE/source" "$TMP_STAGE/certs" "$TMP_STAGE/staged" \
-                   "$TMP_STAGE/media" "$TMP_STAGE/caddy-data" "$TMP_STAGE/caddy-config"
+          mkdir -p "$TMP_STAGE/source" "$TMP_STAGE/certs"
           cat > "$TMP_STAGE/.env" <<EOF
           SECRETS_DIR=$TMP_STAGE/source
           CERTS_DIR=$TMP_STAGE/certs
@@ -238,10 +237,7 @@ jobs:
             -e EDGE_IMAGE="ghcr.io/example/repo/edge:v1.0.0@sha256:${DIGEST}" \
             -v "$TMP_STAGE/source:/source:ro" \
             -v "$TMP_STAGE/certs:/certs-source:ro" \
-            -v "$TMP_STAGE/staged:/staged" \
-            -v "$TMP_STAGE/media:/media" \
-            -v "$TMP_STAGE/caddy-data:/caddy-data" \
-            -v "$TMP_STAGE/caddy-config:/caddy-config" \
+            --tmpfs /staged --tmpfs /media --tmpfs /caddy-data --tmpfs /caddy-config \
             "$LOCAL_IMG" node /app/infra/secrets/stage.mjs
           rm -rf "$TMP_STAGE"
 
