@@ -246,7 +246,7 @@ jobs:
           rm -rf "$TMP_STAGE"
 
       - name: Generate Trivy SARIF report
-        uses: aquasecurity/trivy-action@0.30.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: avaz-release-staging/${{ matrix.service }}:${{ needs.verify.outputs.version }}
           format: sarif
@@ -255,14 +255,14 @@ jobs:
           exit-code: '0'
 
       - name: Upload Trivy SARIF to GitHub Security (best-effort on private Free repos)
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         continue-on-error: true
         with:
           sarif_file: trivy-${{ matrix.service }}.sarif
           category: trivy-${{ matrix.service }}
 
       - name: Gate release on fixable CRITICAL vulnerabilities
-        uses: aquasecurity/trivy-action@0.30.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: avaz-release-staging/${{ matrix.service }}:${{ needs.verify.outputs.version }}
           format: table

@@ -204,7 +204,7 @@ jobs:
           rm -rf "$TMP_STAGE"
 
       - name: Scan built images with Trivy (fail on fixable CRITICAL)
-        uses: aquasecurity/trivy-action@0.30.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: avaz-ci/api:test
           format: table
@@ -213,7 +213,7 @@ jobs:
           severity: CRITICAL
 
       - name: Scan Edge image with Trivy (fail on fixable CRITICAL)
-        uses: aquasecurity/trivy-action@0.30.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: avaz-ci/edge:test
           format: table
@@ -222,7 +222,7 @@ jobs:
           severity: CRITICAL
 
       - name: Scan Keycloak image with Trivy (fail on fixable CRITICAL)
-        uses: aquasecurity/trivy-action@0.30.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: avaz-ci/keycloak:test
           format: table
