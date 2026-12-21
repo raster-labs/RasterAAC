@@ -1,8 +1,10 @@
 # Private evidence, generated credentials and local outputs must never enter images.
 .git
+.github
 .local
 .agents
 .codex
+deploy
 .env
 .env.*
 secrets
@@ -12,6 +14,7 @@ reference
 planning
 docs
 **/node_modules
+**/dist
 **/coverage
 **/test-results
 **/playwright-report

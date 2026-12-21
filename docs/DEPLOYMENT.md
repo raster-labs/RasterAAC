@@ -1,6 +1,6 @@
 # Deployment and operations plan
 
-> **Deployment design baseline — 3 November 2026.** The isolated local stack is implemented. Executable definitions and local verification are in [infra](../infra/README.md), and recovery instructions in [operations](OPERATIONS.md). Production provisioning/deployment has not occurred.
+> **Deployment design baseline — 3 November 2026.** The isolated local stack is implemented. Executable definitions and local verification are in [infra](../infra/README.md), recovery instructions in [operations](OPERATIONS.md), and GitHub Actions release/external-PostgreSQL deployment in [release management](RELEASE-MANAGEMENT.md). Production provisioning/deployment has not occurred.
 
 ## Version baseline and sequence
 

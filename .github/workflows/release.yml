@@ -1,0 +1,471 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+      - 'v[0-9]+.[0-9]+.[0-9]+-*'
+  workflow_call:
+    inputs:
+      tag:
+        description: 'Annotated SemVer release tag to build and publish (e.g. v1.0.0 or v1.0.0-rc.1)'
+        required: true
+        type: string
+
+concurrency:
+  group: release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify Release Tag, Branch Lineage & Tests
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      commit: ${{ steps.meta.outputs.commit }}
+      short_sha: ${{ steps.meta.outputs.short_sha }}
+      prerelease: ${{ steps.meta.outputs.prerelease }}
+      repo_lower: ${{ steps.meta.outputs.repo_lower }}
+    services:
+      postgres:
+        image: postgres:18.6-bookworm@sha256:5c4783a8cc3f0074912164f94dfa1be4e043438f0f707cf968d7af9a0d31a2c8
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci-ephemeral-postgres-password-0123456789
+          POSTGRES_DB: postgres
+          POSTGRES_INITDB_ARGS: '--auth-host=scram-sha-256 --auth-local=trust'
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres -d postgres"
+          --health-interval=5s
+          --health-timeout=3s
+          --health-retries=20
+    steps:
+      - name: Checkout repository with full branch/tag history
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+          fetch-depth: 0
+
+      - name: Validate SemVer tag and release/vX.Y branch lineage
+        id: meta
+        env:
+          RAW_TAG: ${{ inputs.tag || github.ref_name }}
+          GITHUB_REPO: ${{ github.repository }}
+        run: |
+          if [[ ! "$RAW_TAG" =~ ^v([0-9]+)\.([0-9]+)\.([0-9]+)(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "Invalid SemVer release tag: $RAW_TAG (expected vX.Y.Z or vX.Y.Z-rc.N)" >&2
+            exit 1
+          fi
+          MAJOR="${BASH_REMATCH[1]}"
+          MINOR="${BASH_REMATCH[2]}"
+          PRERELEASE_SUFFIX="${BASH_REMATCH[4]}"
+          RELEASE_BRANCH="release/v${MAJOR}.${MINOR}"
+
+          TAG_COMMIT="$(git rev-parse "refs/tags/${RAW_TAG}^{commit}")"
+          SHORT_SHA="$(git rev-parse --short=12 "$TAG_COMMIT")"
+
+          git fetch --no-tags origin "refs/heads/${RELEASE_BRANCH}:refs/remotes/origin/${RELEASE_BRANCH}" || {
+            echo "Required release branch '${RELEASE_BRANCH}' does not exist on origin." >&2
+            echo "Create '${RELEASE_BRANCH}' before tagging ${RAW_TAG}." >&2
+            exit 1
+          }
+
+          if ! git merge-base --is-ancestor "$TAG_COMMIT" "origin/${RELEASE_BRANCH}"; then
+            echo "Tagged commit ${TAG_COMMIT} is not on ${RELEASE_BRANCH}." >&2
+            exit 1
+          fi
+
+          REPO_LOWER="$(printf '%s' "$GITHUB_REPO" | tr '[:upper:]' '[:lower:]')"
+          PRERELEASE="false"
+          [[ -n "$PRERELEASE_SUFFIX" ]] && PRERELEASE="true"
+
+          {
+            echo "version=${RAW_TAG}"
+            echo "commit=${TAG_COMMIT}"
+            echo "short_sha=${SHORT_SHA}"
+            echo "prerelease=${PRERELEASE}"
+            echo "repo_lower=${REPO_LOWER}"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Setup Node.js 26
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies and verify build
+        run: |
+          npm ci
+          npm run setup:check
+          npm run typecheck
+          npm run build
+
+      - name: Initialize CI PostgreSQL 18 and run full test suites
+        env:
+          PGHOST: 127.0.0.1
+          PGPORT: '5432'
+          PGUSER: postgres
+          PGPASSWORD: ci-ephemeral-postgres-password-0123456789
+        run: |
+          if ! command -v psql >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+          fi
+          TMP_SECRETS="$(mktemp -d)"
+          chmod 700 "$TMP_SECRETS"
+          APP_PW="$(openssl rand -hex 24)"
+          MIG_PW="$(openssl rand -hex 24)"
+          KC_PW="$(openssl rand -hex 24)"
+          KCM_PW="$(openssl rand -hex 24)"
+          printf '%s\n' "$APP_PW" > "$TMP_SECRETS/app_password"
+          printf '%s\n' "$MIG_PW" > "$TMP_SECRETS/app_migration_password"
+          printf '%s\n' "$KC_PW" > "$TMP_SECRETS/keycloak_password"
+          printf '%s\n' "$KCM_PW" > "$TMP_SECRETS/keycloak_migration_password"
+          chmod 600 "$TMP_SECRETS"/*
+          bash deploy/init-external-postgres.sh --secrets-dir "$TMP_SECRETS"
+          echo "::add-mask::$APP_PW"
+          echo "::add-mask::$MIG_PW"
+          export TEST_DATABASE_URL="postgresql://avaz_app:${APP_PW}@127.0.0.1:5432/avaz"
+          export TEST_MIGRATION_DATABASE_URL="postgresql://avaz_migrator:${MIG_PW}@127.0.0.1:5432/avaz"
+          npm test
+          node --test scripts/release.test.mjs
+          rm -rf "$TMP_SECRETS"
+
+  publish-images:
+    name: Build, Scan & Publish ${{ matrix.service }} (linux/amd64)
+    runs-on: ubuntu-latest
+    needs: verify
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+      attestations: write
+      security-events: write
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - service: api
+            dockerfile: infra/api/Dockerfile
+          - service: edge
+            dockerfile: infra/edge/Dockerfile
+          - service: keycloak
+            dockerfile: infra/keycloak/Dockerfile
+    steps:
+      - name: Checkout tagged release commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.verify.outputs.commit }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build local image for pre-publish validation and Trivy scan
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ${{ matrix.dockerfile }}
+          platforms: linux/amd64
+          load: true
+          tags: avaz-release-staging/${{ matrix.service }}:${{ needs.verify.outputs.version }}
+          cache-from: type=gha,scope=${{ matrix.service }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.service }}
+
+      - name: Validate Edge Caddy TLS modes before publish
+        if: matrix.service == 'edge'
+        env:
+          LOCAL_IMG: avaz-release-staging/edge:${{ needs.verify.outputs.version }}
+        run: |
+          TMP_CERTS="$(mktemp -d)"
+          chmod 755 "$TMP_CERTS"
+          openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes \
+            -keyout "$TMP_CERTS/server.key" -out "$TMP_CERTS/server.crt" -days 2 \
+            -subj "/CN=aac.example.com" \
+            -addext "subjectAltName=DNS:aac.example.com,DNS:login.aac.example.com"
+          chmod 644 "$TMP_CERTS/server.crt" "$TMP_CERTS/server.key"
+
+          for mode in default acme internal proxy; do
+            cfg="/etc/caddy/Caddyfile"
+            [ "$mode" != "default" ] && cfg="/etc/caddy/Caddyfile.${mode}"
+            docker run --rm --network none --read-only --user 1000:1000 \
+              --cap-drop ALL --security-opt no-new-privileges:true \
+              --tmpfs /tmp:uid=1000,gid=1000 --tmpfs /data:uid=1000,gid=1000 --tmpfs /config:uid=1000,gid=1000 \
+              -e APP_HOST=aac.example.com -e LOGIN_HOST=login.aac.example.com \
+              -e ACME_EMAIL=ops@example.com -e LAN_BIND_IP=192.168.50.10 -e LAN_IP_REDIRECT=false \
+              "$LOCAL_IMG" caddy validate --config "$cfg" --adapter caddyfile
+          done
+
+          docker run --rm --network none --read-only --user 1000:1000 \
+            --cap-drop ALL --security-opt no-new-privileges:true \
+            --tmpfs /tmp:uid=1000,gid=1000 --tmpfs /data:uid=1000,gid=1000 --tmpfs /config:uid=1000,gid=1000 \
+            -v "$TMP_CERTS:/run/certs:ro" \
+            -e APP_HOST=aac.example.com -e LOGIN_HOST=login.aac.example.com \
+            -e LAN_BIND_IP=192.168.50.10 -e LAN_IP_REDIRECT=false \
+            "$LOCAL_IMG" caddy validate --config /etc/caddy/Caddyfile.provided --adapter caddyfile
+          rm -rf "$TMP_CERTS"
+
+      - name: Validate API external-Postgres secrets-init staging before publish
+        if: matrix.service == 'api'
+        env:
+          LOCAL_IMG: avaz-release-staging/api:${{ needs.verify.outputs.version }}
+        run: |
+          TMP_STAGE="$(mktemp -d)"
+          mkdir -p "$TMP_STAGE/source" "$TMP_STAGE/certs" "$TMP_STAGE/staged" \
+                   "$TMP_STAGE/media" "$TMP_STAGE/caddy-data" "$TMP_STAGE/caddy-config"
+          cat > "$TMP_STAGE/.env" <<EOF
+          SECRETS_DIR=$TMP_STAGE/source
+          CERTS_DIR=$TMP_STAGE/certs
+          DB_HOST=host.docker.internal
+          DB_PORT=5432
+          APP_DB_NAME=avaz
+          DB_SSLMODE=require
+          EOF
+          bash deploy/bootstrap-secrets.sh --env-file "$TMP_STAGE/.env"
+          DIGEST="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          docker run --rm --network none --read-only --user 0:0 \
+            --cap-drop ALL --cap-add CHOWN --cap-add DAC_OVERRIDE --cap-add FOWNER \
+            --security-opt no-new-privileges:true \
+            -e AVAZ_PRODUCTION=true -e AVAZ_EXTERNAL_POSTGRES=true \
+            -e APP_HOST=aac.example.com -e LOGIN_HOST=login.aac.example.com \
+            -e EDGE_TLS_MODE=acme -e ACME_EMAIL=ops@example.com \
+            -e DB_HOST=host.docker.internal -e DB_PORT=5432 -e DB_SSLMODE=require \
+            -e API_IMAGE="ghcr.io/example/repo/api:v1.0.0@sha256:${DIGEST}" \
+            -e KEYCLOAK_IMAGE="ghcr.io/example/repo/keycloak:v1.0.0@sha256:${DIGEST}" \
+            -e EDGE_IMAGE="ghcr.io/example/repo/edge:v1.0.0@sha256:${DIGEST}" \
+            -v "$TMP_STAGE/source:/source:ro" \
+            -v "$TMP_STAGE/certs:/certs-source:ro" \
+            -v "$TMP_STAGE/staged:/staged" \
+            -v "$TMP_STAGE/media:/media" \
+            -v "$TMP_STAGE/caddy-data:/caddy-data" \
+            -v "$TMP_STAGE/caddy-config:/caddy-config" \
+            "$LOCAL_IMG" node /app/infra/secrets/stage.mjs
+          rm -rf "$TMP_STAGE"
+
+      - name: Generate Trivy SARIF report
+        uses: aquasecurity/trivy-action@0.30.0
+        with:
+          image-ref: avaz-release-staging/${{ matrix.service }}:${{ needs.verify.outputs.version }}
+          format: sarif
+          output: trivy-${{ matrix.service }}.sarif
+          severity: HIGH,CRITICAL
+          exit-code: '0'
+
+      - name: Upload Trivy SARIF to GitHub Security (best-effort on private Free repos)
+        uses: github/codeql-action/upload-sarif@v3
+        continue-on-error: true
+        with:
+          sarif_file: trivy-${{ matrix.service }}.sarif
+          category: trivy-${{ matrix.service }}
+
+      - name: Gate release on fixable CRITICAL vulnerabilities
+        uses: aquasecurity/trivy-action@0.30.0
+        with:
+          image-ref: avaz-release-staging/${{ matrix.service }}:${{ needs.verify.outputs.version }}
+          format: table
+          exit-code: '1'
+          ignore-unfixed: true
+          severity: CRITICAL
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push versioned immutable image to GHCR (no :latest tag)
+        id: push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ${{ matrix.dockerfile }}
+          platforms: linux/amd64
+          push: true
+          cache-from: type=gha,scope=${{ matrix.service }}
+          tags: |
+            ghcr.io/${{ needs.verify.outputs.repo_lower }}/${{ matrix.service }}:${{ needs.verify.outputs.version }}
+            ghcr.io/${{ needs.verify.outputs.repo_lower }}/${{ matrix.service }}:sha-${{ needs.verify.outputs.short_sha }}
+          labels: |
+            org.opencontainers.image.title=${{ github.repository }}/${{ matrix.service }}
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.version=${{ needs.verify.outputs.version }}
+            org.opencontainers.image.revision=${{ needs.verify.outputs.commit }}
+
+      - name: Attest image build provenance
+        if: vars.ENABLE_ATTESTATIONS != 'false'
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-name: ghcr.io/${{ needs.verify.outputs.repo_lower }}/${{ matrix.service }}
+          subject-digest: ${{ steps.push.outputs.digest }}
+          push-to-registry: true
+
+      - name: Record pinned tag+digest reference
+        env:
+          IMAGE_NAME: ghcr.io/${{ needs.verify.outputs.repo_lower }}/${{ matrix.service }}
+          VERSION: ${{ needs.verify.outputs.version }}
+          DIGEST: ${{ steps.push.outputs.digest }}
+        run: |
+          mkdir -p digests
+          printf '%s:%s@%s\n' "$IMAGE_NAME" "$VERSION" "$DIGEST" > "digests/${{ matrix.service }}.txt"
+
+      - name: Upload pinned digest artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: digest-${{ matrix.service }}
+          path: digests/${{ matrix.service }}.txt
+          retention-days: 7
+
+  assemble-release:
+    name: Assemble Release Compose & Publish GitHub Release
+    runs-on: ubuntu-latest
+    needs:
+      - verify
+      - publish-images
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - name: Checkout tagged release commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.verify.outputs.commit }}
+
+      - name: Setup Node.js 26
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Download published image digests
+        uses: actions/download-artifact@v4
+        with:
+          pattern: digest-*
+          merge-multiple: true
+          path: digests
+
+      - name: Render release-stamped compose.deploy.yaml and manifest
+        env:
+          RELEASE_VERSION: ${{ needs.verify.outputs.version }}
+          RELEASE_COMMIT: ${{ needs.verify.outputs.commit }}
+        run: |
+          API_IMAGE="$(tr -d '\r\n' < digests/api.txt)"
+          KEYCLOAK_IMAGE="$(tr -d '\r\n' < digests/keycloak.txt)"
+          EDGE_IMAGE="$(tr -d '\r\n' < digests/edge.txt)"
+
+          mkdir -p dist-release
+          node scripts/render-release-compose.mjs \
+            --version "$RELEASE_VERSION" \
+            --commit "$RELEASE_COMMIT" \
+            --api-image "$API_IMAGE" \
+            --keycloak-image "$KEYCLOAK_IMAGE" \
+            --edge-image "$EDGE_IMAGE" \
+            --output dist-release/compose.deploy.yaml \
+            --manifest dist-release/release-manifest.json
+
+          cp deploy/.env.deploy.example dist-release/.env.deploy.example
+          cp deploy/bootstrap-secrets.sh dist-release/bootstrap-secrets.sh
+          cp deploy/init-external-postgres.sh dist-release/init-external-postgres.sh
+          chmod 755 dist-release/bootstrap-secrets.sh dist-release/init-external-postgres.sh
+
+          # Structural validation of the stamped deployment file
+          TMP_ENV="$(mktemp)"
+          cat > "$TMP_ENV" <<'EOF'
+          APP_HOST=aac.example.com
+          LOGIN_HOST=login.aac.example.com
+          EDGE_TLS_MODE=acme
+          ACME_EMAIL=ops@example.com
+          DB_HOST=host.docker.internal
+          SECRETS_DIR=/tmp/example-secrets
+          CERTS_DIR=/tmp/example-certs
+          EOF
+          docker compose --file dist-release/compose.deploy.yaml --env-file "$TMP_ENV" config --quiet
+          rm -f "$TMP_ENV"
+
+          (
+            cd dist-release
+            sha256sum compose.deploy.yaml .env.deploy.example bootstrap-secrets.sh init-external-postgres.sh release-manifest.json > SHA256SUMS.txt
+          )
+
+          {
+            echo "API_IMAGE=${API_IMAGE}"
+            echo "KEYCLOAK_IMAGE=${KEYCLOAK_IMAGE}"
+            echo "EDGE_IMAGE=${EDGE_IMAGE}"
+          } >> "$GITHUB_ENV"
+
+      - name: Attest release deployment artifacts
+        if: vars.ENABLE_ATTESTATIONS != 'false'
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            dist-release/compose.deploy.yaml
+            dist-release/release-manifest.json
+            dist-release/SHA256SUMS.txt
+
+      - name: Publish GitHub Release with server deployment artifacts
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_VERSION: ${{ needs.verify.outputs.version }}
+          RELEASE_COMMIT: ${{ needs.verify.outputs.commit }}
+          IS_PRERELEASE: ${{ needs.verify.outputs.prerelease }}
+        run: |
+          NOTES_FILE="$(mktemp)"
+          cat > "$NOTES_FILE" <<EOF
+          ## Release ${RELEASE_VERSION}
+
+          - **Source commit:** \`${RELEASE_COMMIT}\`
+          - **Architecture:** \`linux/amd64\`
+          - **Database topology:** External PostgreSQL 18 (outside Docker)
+
+          ### Pinned GHCR Images
+
+          - **Edge (Frontend + Caddy):** \`${EDGE_IMAGE}\`
+          - **API (Node 26 + Fastify 5 + DB Migrator):** \`${API_IMAGE}\`
+          - **Keycloak (Passkey Identity + Realm Migrator):** \`${KEYCLOAK_IMAGE}\`
+
+          ### Quick Server Upgrade
+
+          1. Back up your external PostgreSQL databases (\`avaz\` & \`keycloak\`) and Docker \`media\` volume.
+          2. Download \`compose.deploy.yaml\` and \`SHA256SUMS.txt\` from this release and verify:
+             \`\`\`sh
+             sha256sum --ignore-missing -c SHA256SUMS.txt
+             \`\`\`
+          3. Pull and apply (migrations run automatically before app containers start):
+             \`\`\`sh
+             docker compose -f compose.deploy.yaml --env-file .env pull
+             docker compose -f compose.deploy.yaml --env-file .env up -d
+             \`\`\`
+
+          For first-time server setup, external PostgreSQL initialization, and TLS modes, see \`docs/RELEASE-MANAGEMENT.md\`.
+          EOF
+
+          EXTRA_FLAGS=()
+          if [[ "$IS_PRERELEASE" == "true" ]]; then
+            EXTRA_FLAGS+=(--prerelease)
+          fi
+
+          if gh release view "$RELEASE_VERSION" >/dev/null 2>&1; then
+            gh release edit "$RELEASE_VERSION" --notes-file "$NOTES_FILE" "${EXTRA_FLAGS[@]}"
+            gh release upload "$RELEASE_VERSION" --clobber \
+              dist-release/compose.deploy.yaml \
+              dist-release/.env.deploy.example \
+              dist-release/bootstrap-secrets.sh \
+              dist-release/init-external-postgres.sh \
+              dist-release/release-manifest.json \
+              dist-release/SHA256SUMS.txt
+          else
+            gh release create "$RELEASE_VERSION" \
+              --title "Release ${RELEASE_VERSION}" \
+              --notes-file "$NOTES_FILE" \
+              "${EXTRA_FLAGS[@]}" \
+              dist-release/compose.deploy.yaml \
+              dist-release/.env.deploy.example \
+              dist-release/bootstrap-secrets.sh \
+              dist-release/init-external-postgres.sh \
+              dist-release/release-manifest.json \
+              dist-release/SHA256SUMS.txt
+          fi
+          rm -f "$NOTES_FILE"

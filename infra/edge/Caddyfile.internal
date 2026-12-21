@@ -1,0 +1,69 @@
+{
+	admin off
+	http_port 8080
+	https_port 8443
+	auto_https disable_redirects
+	local_certs
+	skip_install_trust
+}
+
+https://{$APP_HOST} {
+	tls internal
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		X-Frame-Options DENY
+		Permissions-Policy "camera=(self), microphone=(self), geolocation=()"
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+		-Server
+	}
+	@backend path /api/* /auth/*
+	handle @backend {
+		reverse_proxy api:3000
+	}
+	handle /healthz {
+		respond "ok" 200
+	}
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		@revalidate path / /index.html /sw.js /manifest.webmanifest
+		header @revalidate Cache-Control "no-cache"
+		file_server
+	}
+}
+
+https://{$LOGIN_HOST} {
+	tls internal
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		Referrer-Policy no-referrer
+		-Server
+	}
+	@protocol path /realms/avaz/* /resources/*
+	handle @protocol {
+		reverse_proxy keycloak:8080
+	}
+	handle {
+		respond "Not found" 404
+	}
+}
+
+:8080 {
+	@app host {$APP_HOST}
+	redir @app https://{$APP_HOST}{uri} 308
+	@login host {$LOGIN_HOST}
+	redir @login https://{$LOGIN_HOST}{uri} 308
+	@ip {
+		host {$LAN_BIND_IP:127.0.0.1}
+		expression `"{$LAN_IP_REDIRECT:false}" == "true"`
+	}
+	redir @ip https://{$APP_HOST}/ 308
+	respond "Use the configured HTTPS hostname." 404
+}
+
+:8081 {
+	respond /healthz "ok" 200
+}

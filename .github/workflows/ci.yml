@@ -1,0 +1,231 @@
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - main
+      - 'release/v*'
+  push:
+    branches:
+      - main
+      - 'release/v*'
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Typecheck, Unit & PostgreSQL 18 Integration Tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18.6-bookworm@sha256:5c4783a8cc3f0074912164f94dfa1be4e043438f0f707cf968d7af9a0d31a2c8
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci-ephemeral-postgres-password-0123456789
+          POSTGRES_DB: postgres
+          POSTGRES_INITDB_ARGS: '--auth-host=scram-sha-256 --auth-local=trust'
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres -d postgres"
+          --health-interval=5s
+          --health-timeout=3s
+          --health-retries=20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 26
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify workspace setup metadata
+        run: npm run setup:check
+
+      - name: Typecheck and build workspaces
+        run: |
+          npm run typecheck
+          npm run build
+
+      - name: Initialize least-privilege roles in CI PostgreSQL 18
+        env:
+          PGHOST: 127.0.0.1
+          PGPORT: '5432'
+          PGUSER: postgres
+          PGPASSWORD: ci-ephemeral-postgres-password-0123456789
+        run: |
+          if ! command -v psql >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+          fi
+          TMP_SECRETS="$(mktemp -d)"
+          chmod 700 "$TMP_SECRETS"
+          APP_PW="$(openssl rand -hex 24)"
+          MIG_PW="$(openssl rand -hex 24)"
+          KC_PW="$(openssl rand -hex 24)"
+          KCM_PW="$(openssl rand -hex 24)"
+          printf '%s\n' "$APP_PW" > "$TMP_SECRETS/app_password"
+          printf '%s\n' "$MIG_PW" > "$TMP_SECRETS/app_migration_password"
+          printf '%s\n' "$KC_PW" > "$TMP_SECRETS/keycloak_password"
+          printf '%s\n' "$KCM_PW" > "$TMP_SECRETS/keycloak_migration_password"
+          chmod 600 "$TMP_SECRETS"/*
+          bash deploy/init-external-postgres.sh --secrets-dir "$TMP_SECRETS"
+          echo "::add-mask::$APP_PW"
+          echo "::add-mask::$MIG_PW"
+          echo "TEST_DATABASE_URL=postgresql://avaz_app:${APP_PW}@127.0.0.1:5432/avaz" >> "$GITHUB_ENV"
+          echo "TEST_MIGRATION_DATABASE_URL=postgresql://avaz_migrator:${MIG_PW}@127.0.0.1:5432/avaz" >> "$GITHUB_ENV"
+          rm -rf "$TMP_SECRETS"
+
+      - name: Run domain, web, API (PostgreSQL 18), and release tests
+        run: |
+          npm test
+          node --test scripts/release.test.mjs
+
+  docker-validate:
+    name: Build & Security-Validate Docker Images (linux/amd64)
+    runs-on: ubuntu-latest
+    needs: verify
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 26
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build API image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: infra/api/Dockerfile
+          platforms: linux/amd64
+          load: true
+          tags: avaz-ci/api:test
+          cache-from: type=gha,scope=api
+          cache-to: type=gha,mode=max,scope=api
+
+      - name: Build Edge (frontend + Caddy) image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: infra/edge/Dockerfile
+          platforms: linux/amd64
+          load: true
+          tags: avaz-ci/edge:test
+          cache-from: type=gha,scope=edge
+          cache-to: type=gha,mode=max,scope=edge
+
+      - name: Build Keycloak image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: infra/keycloak/Dockerfile
+          platforms: linux/amd64
+          load: true
+          tags: avaz-ci/keycloak:test
+          cache-from: type=gha,scope=keycloak
+          cache-to: type=gha,mode=max,scope=keycloak
+
+      - name: Validate all baked Caddy TLS modes inside Edge image
+        run: |
+          TMP_CERTS="$(mktemp -d)"
+          chmod 755 "$TMP_CERTS"
+          openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes \
+            -keyout "$TMP_CERTS/server.key" -out "$TMP_CERTS/server.crt" -days 2 \
+            -subj "/CN=aac.example.com" \
+            -addext "subjectAltName=DNS:aac.example.com,DNS:login.aac.example.com"
+          chmod 644 "$TMP_CERTS/server.crt" "$TMP_CERTS/server.key"
+
+          for mode in default acme internal proxy; do
+            cfg="/etc/caddy/Caddyfile"
+            [ "$mode" != "default" ] && cfg="/etc/caddy/Caddyfile.${mode}"
+            docker run --rm --network none --read-only --user 1000:1000 \
+              --cap-drop ALL --security-opt no-new-privileges:true \
+              --tmpfs /tmp:uid=1000,gid=1000 --tmpfs /data:uid=1000,gid=1000 --tmpfs /config:uid=1000,gid=1000 \
+              -e APP_HOST=aac.example.com -e LOGIN_HOST=login.aac.example.com \
+              -e ACME_EMAIL=ops@example.com -e LAN_BIND_IP=192.168.50.10 -e LAN_IP_REDIRECT=false \
+              avaz-ci/edge:test caddy validate --config "$cfg" --adapter caddyfile
+          done
+
+          docker run --rm --network none --read-only --user 1000:1000 \
+            --cap-drop ALL --security-opt no-new-privileges:true \
+            --tmpfs /tmp:uid=1000,gid=1000 --tmpfs /data:uid=1000,gid=1000 --tmpfs /config:uid=1000,gid=1000 \
+            -v "$TMP_CERTS:/run/certs:ro" \
+            -e APP_HOST=aac.example.com -e LOGIN_HOST=login.aac.example.com \
+            -e LAN_BIND_IP=192.168.50.10 -e LAN_IP_REDIRECT=false \
+            avaz-ci/edge:test caddy validate --config /etc/caddy/Caddyfile.provided --adapter caddyfile
+          rm -rf "$TMP_CERTS"
+
+      - name: Validate secrets-init external-Postgres staging inside API image
+        run: |
+          TMP_STAGE="$(mktemp -d)"
+          mkdir -p "$TMP_STAGE/source" "$TMP_STAGE/certs" "$TMP_STAGE/staged" \
+                   "$TMP_STAGE/media" "$TMP_STAGE/caddy-data" "$TMP_STAGE/caddy-config"
+          cat > "$TMP_STAGE/.env" <<EOF
+          SECRETS_DIR=$TMP_STAGE/source
+          CERTS_DIR=$TMP_STAGE/certs
+          DB_HOST=host.docker.internal
+          DB_PORT=5432
+          APP_DB_NAME=avaz
+          DB_SSLMODE=require
+          EOF
+          bash deploy/bootstrap-secrets.sh --env-file "$TMP_STAGE/.env"
+          DIGEST="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          docker run --rm --network none --read-only --user 0:0 \
+            --cap-drop ALL --cap-add CHOWN --cap-add DAC_OVERRIDE --cap-add FOWNER \
+            --security-opt no-new-privileges:true \
+            -e AVAZ_PRODUCTION=true -e AVAZ_EXTERNAL_POSTGRES=true \
+            -e APP_HOST=aac.example.com -e LOGIN_HOST=login.aac.example.com \
+            -e EDGE_TLS_MODE=acme -e ACME_EMAIL=ops@example.com \
+            -e DB_HOST=host.docker.internal -e DB_PORT=5432 -e DB_SSLMODE=require \
+            -e API_IMAGE="ghcr.io/example/repo/api:v1.0.0@sha256:${DIGEST}" \
+            -e KEYCLOAK_IMAGE="ghcr.io/example/repo/keycloak:v1.0.0@sha256:${DIGEST}" \
+            -e EDGE_IMAGE="ghcr.io/example/repo/edge:v1.0.0@sha256:${DIGEST}" \
+            -v "$TMP_STAGE/source:/source:ro" \
+            -v "$TMP_STAGE/certs:/certs-source:ro" \
+            -v "$TMP_STAGE/staged:/staged" \
+            -v "$TMP_STAGE/media:/media" \
+            -v "$TMP_STAGE/caddy-data:/caddy-data" \
+            -v "$TMP_STAGE/caddy-config:/caddy-config" \
+            avaz-ci/api:test node /app/infra/secrets/stage.mjs
+          rm -rf "$TMP_STAGE"
+
+      - name: Scan built images with Trivy (fail on fixable CRITICAL)
+        uses: aquasecurity/trivy-action@0.30.0
+        with:
+          image-ref: avaz-ci/api:test
+          format: table
+          exit-code: '1'
+          ignore-unfixed: true
+          severity: CRITICAL
+
+      - name: Scan Edge image with Trivy (fail on fixable CRITICAL)
+        uses: aquasecurity/trivy-action@0.30.0
+        with:
+          image-ref: avaz-ci/edge:test
+          format: table
+          exit-code: '1'
+          ignore-unfixed: true
+          severity: CRITICAL
+
+      - name: Scan Keycloak image with Trivy (fail on fixable CRITICAL)
+        uses: aquasecurity/trivy-action@0.30.0
+        with:
+          image-ref: avaz-ci/keycloak:test
+          format: table
+          exit-code: '1'
+          ignore-unfixed: true
+          severity: CRITICAL

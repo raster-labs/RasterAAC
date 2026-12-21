@@ -18,6 +18,7 @@ evidence/private/
 .env
 .env.*
 !.env.example
+!deploy/.env.deploy.example
 # Build/test artifacts, when implementation begins
 node_modules/
 dist/

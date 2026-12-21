@@ -20,6 +20,8 @@ COPY --from=build --chown=node:node /app/node_modules ./node_modules
 COPY --from=build --chown=node:node /app/apps/api/package.json ./apps/api/package.json
 COPY --from=build --chown=node:node /app/apps/api/dist ./apps/api/dist
 COPY --from=build --chown=node:node /app/apps/api/migrations ./apps/api/migrations
+COPY --chown=node:node infra/secrets/spec.mjs ./infra/secrets/spec.mjs
+COPY --chown=node:node infra/secrets/stage.mjs ./infra/secrets/stage.mjs
 USER node
 EXPOSE 3000
 CMD ["node", "apps/api/dist/server.js"]

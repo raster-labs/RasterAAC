@@ -1,0 +1,115 @@
+name: Cut Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'Release action to perform'
+        required: true
+        type: choice
+        options:
+          - create-branch
+          - create-tag
+      version:
+        description: 'For create-branch: X.Y (e.g. 1.0 -> release/v1.0). For create-tag: X.Y.Z or X.Y.Z-rc.1 (creates vX.Y.Z on release/vX.Y)'
+        required: true
+        type: string
+      source_ref:
+        description: 'Source branch or SHA for create-branch (ignored for create-tag)'
+        required: false
+        default: main
+        type: string
+      publish_now:
+        description: 'For create-tag: immediately run the Release workflow to build, scan, and publish GHCR images + GitHub Release'
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  cut:
+    name: Create Release Branch or Tag
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.git_op.outputs.tag }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Create release branch or annotated SemVer tag
+        id: git_op
+        env:
+          ACTION: ${{ inputs.action }}
+          VERSION_INPUT: ${{ inputs.version }}
+          SOURCE_REF: ${{ inputs.source_ref }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          git config user.name "${ACTOR}"
+          git config user.email "${ACTOR}@users.noreply.github.com"
+
+          if [[ "$ACTION" == "create-branch" ]]; then
+            if [[ ! "$VERSION_INPUT" =~ ^[0-9]+\.[0-9]+$ ]]; then
+              echo "For create-branch, version must match X.Y (e.g. 1.0), got: ${VERSION_INPUT}" >&2
+              exit 1
+            fi
+            BRANCH="release/v${VERSION_INPUT}"
+            if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
+              echo "Release branch ${BRANCH} already exists." >&2
+              exit 1
+            fi
+            git fetch --no-tags origin "$SOURCE_REF"
+            git checkout -b "$BRANCH" FETCH_HEAD
+            git push origin "refs/heads/${BRANCH}"
+            echo "Created release branch ${BRANCH} from ${SOURCE_REF}."
+            echo "tag=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if [[ "$ACTION" == "create-tag" ]]; then
+            if [[ ! "$VERSION_INPUT" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)(-[0-9A-Za-z.-]+)?$ ]]; then
+              echo "For create-tag, version must match X.Y.Z or X.Y.Z-rc.1, got: ${VERSION_INPUT}" >&2
+              exit 1
+            fi
+            MAJOR="${BASH_REMATCH[1]}"
+            MINOR="${BASH_REMATCH[2]}"
+            BRANCH="release/v${MAJOR}.${MINOR}"
+            TAG="v${VERSION_INPUT}"
+
+            if ! git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
+              echo "Release branch ${BRANCH} does not exist yet. Run create-branch with version ${MAJOR}.${MINOR} first." >&2
+              exit 1
+            fi
+            if git ls-remote --exit-code --tags origin "refs/tags/${TAG}" >/dev/null 2>&1; then
+              echo "Tag ${TAG} already exists." >&2
+              exit 1
+            fi
+
+            git fetch --no-tags origin "refs/heads/${BRANCH}:refs/remotes/origin/${BRANCH}"
+            git tag -a "$TAG" "origin/${BRANCH}" -m "Release ${TAG} from ${BRANCH}"
+            git push origin "refs/tags/${TAG}"
+            echo "Created and pushed annotated tag ${TAG} on ${BRANCH}."
+            echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          echo "Unsupported action: ${ACTION}" >&2
+          exit 1
+
+  publish:
+    name: Publish Release Images & GitHub Release
+    needs: cut
+    if: inputs.action == 'create-tag' && inputs.publish_now == true && needs.cut.outputs.tag != ''
+    permissions:
+      contents: write
+      packages: write
+      id-token: write
+      attestations: write
+      security-events: write
+    uses: ./.github/workflows/release.yml
+    with:
+      tag: ${{ needs.cut.outputs.tag }}
+    secrets: inherit
