@@ -5,7 +5,7 @@
 #
 # First-time setup:
 #   1. docker login ghcr.io
-#   2. Copy .env.deploy.example to .env and configure hosts, EDGE_TLS_MODE, and external PostgreSQL.
+#   2. Copy env.deploy.example to .env and configure hosts, EDGE_TLS_MODE, and external PostgreSQL.
 #   3. Run ./bootstrap-secrets.sh and ./init-external-postgres.sh once.
 #   4. docker compose -f compose.deploy.yaml --env-file .env up -d
 #

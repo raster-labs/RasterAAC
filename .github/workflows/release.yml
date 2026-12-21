@@ -316,13 +316,14 @@ jobs:
           retention-days: 7
 
   assemble-release:
-    name: Assemble Release Compose & Publish GitHub Release
+    name: Assemble, Live-Test & Publish GitHub Release
     runs-on: ubuntu-latest
     needs:
       - verify
       - publish-images
     permissions:
       contents: write
+      packages: read
       id-token: write
       attestations: write
     steps:
@@ -362,7 +363,7 @@ jobs:
             --output dist-release/compose.deploy.yaml \
             --manifest dist-release/release-manifest.json
 
-          cp deploy/.env.deploy.example dist-release/.env.deploy.example
+          cp deploy/env.deploy.example dist-release/env.deploy.example
           cp deploy/bootstrap-secrets.sh dist-release/bootstrap-secrets.sh
           cp deploy/init-external-postgres.sh dist-release/init-external-postgres.sh
           chmod 755 dist-release/bootstrap-secrets.sh dist-release/init-external-postgres.sh
@@ -383,7 +384,7 @@ jobs:
 
           (
             cd dist-release
-            sha256sum compose.deploy.yaml .env.deploy.example bootstrap-secrets.sh init-external-postgres.sh release-manifest.json > SHA256SUMS.txt
+            sha256sum compose.deploy.yaml env.deploy.example bootstrap-secrets.sh init-external-postgres.sh release-manifest.json > SHA256SUMS.txt
           )
 
           {
@@ -391,6 +392,136 @@ jobs:
             echo "KEYCLOAK_IMAGE=${KEYCLOAK_IMAGE}"
             echo "EDGE_IMAGE=${EDGE_IMAGE}"
           } >> "$GITHUB_ENV"
+
+      - name: Log in to GHCR for live deployment smoke test
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Live end-to-end deployment smoke test against external TLS PostgreSQL 18
+        run: |
+          set -euo pipefail
+          if ! command -v psql >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+          fi
+
+          SMOKE_DIR="$(mktemp -d)"
+          PG_SSL_DIR="$(mktemp -d)"
+          chmod 755 "$PG_SSL_DIR"
+          PG_ADMIN_PASS="$(openssl rand -hex 24)"
+          PG_CID="ext-pg-smoke-${GITHUB_RUN_ID}"
+
+          cleanup() {
+            local rc=$?
+            if [[ $rc -ne 0 && -f "$SMOKE_DIR/compose.deploy.yaml" ]]; then
+              echo "=== Smoke deployment failure diagnostics ==="
+              docker compose -f "$SMOKE_DIR/compose.deploy.yaml" --env-file "$SMOKE_DIR/.env" ps -a || true
+              docker compose -f "$SMOKE_DIR/compose.deploy.yaml" --env-file "$SMOKE_DIR/.env" logs --tail 60 || true
+            fi
+            docker compose -f "$SMOKE_DIR/compose.deploy.yaml" --env-file "$SMOKE_DIR/.env" down -v >/dev/null 2>&1 || true
+            docker rm -f "$PG_CID" >/dev/null 2>&1 || true
+            sudo rm -rf "$SMOKE_DIR" "$PG_SSL_DIR"
+            exit $rc
+          }
+          trap cleanup EXIT
+
+          # Copy ONLY the server release artifacts (proving zero git-repo dependency)
+          cp dist-release/compose.deploy.yaml dist-release/env.deploy.example \
+             dist-release/bootstrap-secrets.sh dist-release/init-external-postgres.sh \
+             dist-release/SHA256SUMS.txt "$SMOKE_DIR/"
+          (cd "$SMOKE_DIR" && sha256sum --ignore-missing -c SHA256SUMS.txt)
+
+          # Generate private CA + external PostgreSQL server certificate covering host.docker.internal
+          openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes \
+            -keyout "$PG_SSL_DIR/ca.key" -out "$PG_SSL_DIR/postgres-ca.crt" -days 2 \
+            -subj "/CN=Smoke External Postgres CA" -addext "basicConstraints=critical,CA:TRUE"
+          openssl req -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes \
+            -keyout "$PG_SSL_DIR/server.key" -out "$PG_SSL_DIR/server.csr" \
+            -subj "/CN=host.docker.internal" \
+            -addext "subjectAltName=DNS:host.docker.internal,IP:127.0.0.1,IP:172.17.0.1"
+          openssl x509 -req -in "$PG_SSL_DIR/server.csr" \
+            -CA "$PG_SSL_DIR/postgres-ca.crt" -CAkey "$PG_SSL_DIR/ca.key" -CAcreateserial \
+            -out "$PG_SSL_DIR/server.crt" -days 2 -copy_extensions copy
+          sudo chown 999:999 "$PG_SSL_DIR/server.crt" "$PG_SSL_DIR/server.key"
+          sudo chmod 600 "$PG_SSL_DIR/server.key"
+          sudo chmod 644 "$PG_SSL_DIR/server.crt" "$PG_SSL_DIR/postgres-ca.crt"
+
+          # Start standalone external PostgreSQL 18.6 with TLS + scram-sha-256 outside Compose
+          docker run -d --name "$PG_CID" \
+            -p 0.0.0.0:15432:5432 \
+            -e POSTGRES_USER=postgres \
+            -e "POSTGRES_PASSWORD=${PG_ADMIN_PASS}" \
+            -e POSTGRES_DB=postgres \
+            -e POSTGRES_INITDB_ARGS='--auth-host=scram-sha-256 --auth-local=trust' \
+            -v "$PG_SSL_DIR:/etc/pg-ssl:ro" \
+            postgres:18.6-bookworm@sha256:5c4783a8cc3f0074912164f94dfa1be4e043438f0f707cf968d7af9a0d31a2c8 \
+            postgres -c ssl=on -c ssl_cert_file=/etc/pg-ssl/server.crt -c ssl_key_file=/etc/pg-ssl/server.key -c password_encryption=scram-sha-256
+
+          for i in $(seq 1 30); do
+            if docker exec "$PG_CID" pg_isready -U postgres -d postgres >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+
+          cat > "$SMOKE_DIR/.env" <<EOF
+          COMPOSE_PROJECT_NAME=avaz-smoke
+          APP_HOST=aac.smoke.example
+          LOGIN_HOST=login.aac.smoke.example
+          EDGE_TLS_MODE=internal
+          EDGE_BIND_IP=127.0.0.1
+          EDGE_HTTP_PORT=18080
+          EDGE_HTTPS_PORT=18443
+          DB_HOST=host.docker.internal
+          DB_PORT=15432
+          APP_DB_NAME=avaz
+          KEYCLOAK_DB_NAME=keycloak
+          DB_SSLMODE=verify-full
+          DB_JDBC_SSL_PARAMS=&sslrootcert=/run/certs/postgres-ca.crt
+          SECRETS_DIR=$SMOKE_DIR/secrets
+          CERTS_DIR=$SMOKE_DIR/certs
+          EOF
+
+          bash "$SMOKE_DIR/bootstrap-secrets.sh" --env-file "$SMOKE_DIR/.env"
+          cp "$PG_SSL_DIR/postgres-ca.crt" "$SMOKE_DIR/certs/postgres-ca.crt"
+          chmod 644 "$SMOKE_DIR/certs/postgres-ca.crt"
+
+          PGHOST=127.0.0.1 PGPORT=15432 PGUSER=postgres PGPASSWORD="$PG_ADMIN_PASS" \
+          PGSSLMODE=verify-full PGSSLROOTCERT="$PG_SSL_DIR/postgres-ca.crt" \
+            bash "$SMOKE_DIR/init-external-postgres.sh" --secrets-dir "$SMOKE_DIR/secrets"
+
+          # Pull and start the full published GHCR stack
+          docker compose -f "$SMOKE_DIR/compose.deploy.yaml" --env-file "$SMOKE_DIR/.env" pull
+          docker compose -f "$SMOKE_DIR/compose.deploy.yaml" --env-file "$SMOKE_DIR/.env" up -d --wait --wait-timeout 240
+          docker compose -f "$SMOKE_DIR/compose.deploy.yaml" --env-file "$SMOKE_DIR/.env" ps
+
+          # Export Caddy internal CA root and verify live HTTPS endpoints
+          CADDY_ROOT="$SMOKE_DIR/caddy-root.crt"
+          for i in $(seq 1 15); do
+            if docker compose -f "$SMOKE_DIR/compose.deploy.yaml" --env-file "$SMOKE_DIR/.env" \
+              exec -T edge cat /data/caddy/pki/authorities/local/root.crt > "$CADDY_ROOT" 2>/dev/null && [[ -s "$CADDY_ROOT" ]]; then
+              break
+            fi
+            sleep 2
+          done
+
+          # 1. Frontend SPA over HTTPS with security headers
+          APP_HEADERS="$(curl -fsS --cacert "$CADDY_ROOT" --resolve aac.smoke.example:18443:127.0.0.1 -D - -o "$SMOKE_DIR/index.html" https://aac.smoke.example:18443/)"
+          grep -qi "strict-transport-security:" <<< "$APP_HEADERS"
+          grep -qi "Raster Voice" "$SMOKE_DIR/index.html"
+
+          # 2. API readiness (proves external TLS Postgres 18 migrations + avaz_app connectivity)
+          curl -fsS --cacert "$CADDY_ROOT" --resolve aac.smoke.example:18443:127.0.0.1 https://aac.smoke.example:18443/api/health/ready
+
+          # 3. Keycloak OIDC discovery on LOGIN_HOST (proves external TLS Postgres 18 + avaz realm import)
+          OIDC_JSON="$(curl -fsS --cacert "$CADDY_ROOT" --resolve login.aac.smoke.example:18443:127.0.0.1 https://login.aac.smoke.example:18443/realms/avaz/.well-known/openid-configuration)"
+          grep -q '"issuer":"https://login.aac.smoke.example/realms/avaz"' <<< "$OIDC_JSON"
+
+          # 4. Keycloak /admin must be blocked (404) at the Edge
+          ADMIN_STATUS="$(curl -sS -o /dev/null -w '%{http_code}' --cacert "$CADDY_ROOT" --resolve login.aac.smoke.example:18443:127.0.0.1 https://login.aac.smoke.example:18443/admin)"
+          [[ "$ADMIN_STATUS" == "404" ]] || { echo "Expected 404 on /admin, got ${ADMIN_STATUS}" >&2; exit 1; }
+
+          echo "Live external-TLS-PostgreSQL 18 deployment smoke test PASSED!"
 
       - name: Attest release deployment artifacts
         if: vars.ENABLE_ATTESTATIONS != 'false'
@@ -415,6 +546,7 @@ jobs:
           - **Source commit:** \`${RELEASE_COMMIT}\`
           - **Architecture:** \`linux/amd64\`
           - **Database topology:** External PostgreSQL 18 (outside Docker)
+          - **Live deployment smoke test:** Verified against external TLS PostgreSQL 18 (\`verify-full\`), API readiness, Keycloak OIDC discovery, and Edge \`/admin\` denial
 
           ### Pinned GHCR Images
 
@@ -447,7 +579,7 @@ jobs:
             gh release edit "$RELEASE_VERSION" --notes-file "$NOTES_FILE" "${EXTRA_FLAGS[@]}"
             gh release upload "$RELEASE_VERSION" --clobber \
               dist-release/compose.deploy.yaml \
-              dist-release/.env.deploy.example \
+              dist-release/env.deploy.example \
               dist-release/bootstrap-secrets.sh \
               dist-release/init-external-postgres.sh \
               dist-release/release-manifest.json \
@@ -458,7 +590,7 @@ jobs:
               --notes-file "$NOTES_FILE" \
               "${EXTRA_FLAGS[@]}" \
               dist-release/compose.deploy.yaml \
-              dist-release/.env.deploy.example \
+              dist-release/env.deploy.example \
               dist-release/bootstrap-secrets.sh \
               dist-release/init-external-postgres.sh \
               dist-release/release-manifest.json \

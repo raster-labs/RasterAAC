@@ -39,7 +39,7 @@ EOF
 done
 
 if [[ ! -f "$ENV_FILE" ]]; then
-  echo "Environment file not found: $ENV_FILE (copy .env.deploy.example to .env first)." >&2
+  echo "Environment file not found: $ENV_FILE (copy env.deploy.example to .env first)." >&2
   exit 1
 fi
 

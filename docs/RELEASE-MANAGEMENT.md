@@ -33,7 +33,7 @@ No floating `:latest` tags are published. Every image receives its SemVer tag (`
 Downloading the release assets gives the server everything required without cloning the Git repository:
 
 1. `compose.deploy.yaml` — Self-contained Docker Compose file with exact tag + `@sha256:` image digests baked in (generated from [deploy/compose.deploy.template.yaml](../deploy/compose.deploy.template.yaml)).
-2. `.env.deploy.example` — Non-secret server configuration template ([deploy/.env.deploy.example](../deploy/.env.deploy.example)).
+2. `env.deploy.example` — Non-secret server configuration template ([deploy/env.deploy.example](../deploy/env.deploy.example)).
 3. `bootstrap-secrets.sh` — One-time idempotent secret generator requiring only `bash` and `openssl` ([deploy/bootstrap-secrets.sh](../deploy/bootstrap-secrets.sh)).
 4. `init-external-postgres.sh` — Idempotent PostgreSQL 18 least-privilege role & database initializer ([deploy/init-external-postgres.sh](../deploy/init-external-postgres.sh)).
 5. `release-manifest.json` — Machine-readable release metadata, commit SHA, image digests, and Compose checksum.
@@ -150,7 +150,7 @@ echo "$GHCR_READ_PAT" | docker login ghcr.io -u <github-username> --password-std
 ### Step 3: Configure `.env` (non-secret values)
 
 ```sh
-cp .env.deploy.example .env
+cp env.deploy.example .env
 chmod 600 .env
 ```
 
